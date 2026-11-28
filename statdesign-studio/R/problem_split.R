@@ -22,6 +22,9 @@ ps_split_prepare <- function(st, roles) {
   d <- st$d
   d$.wpc <- interaction(d[wp], drop = TRUE, lex.order = TRUE)                       # the whole-plot treatment combination
   if ("block" %in% st$facs) d$.wpu <- interaction(d$block, d$.wpc, drop = TRUE)      # the whole plot itself
+  # Two layouts with a Block column: the replicates cross the whole-plot treatments (every block holds every treatment), or the column
+  # names the whole plots themselves (a classroom, a reactor): each one belongs to a single whole-plot treatment, as in the lecture's example.
+  st$split_nested <- "block" %in% st$facs && all(rowSums(table(d$block, d$.wpc) > 0) == 1)
   st$d <- d; st$split <- TRUE; st$wp <- wp; st$sp <- sp
   st$unrep <- FALSE
   if ("block" %in% st$facs) { st$pool <- FALSE; st$cpool <- FALSE; st$pool_codes <- NULL }
@@ -36,7 +39,10 @@ ps_split_kind <- function(st) {
   if (!isTRUE(st$split) || any(vapply(f, function(r) nlevels(d[[r]]) < 2, TRUE))) return(NA_character_)
   spc <- interaction(d[sp], drop = TRUE)
   has_block <- "block" %in% st$facs
-  if (has_block) {
+  if (has_block && isTRUE(st$split_nested)) {   # whole plots nested in the whole-plot treatments: every subplot treatment once in each whole plot, at least two whole plots per treatment somewhere
+    if (any(c("row", "column", "greek") %in% st$facs)) return(NA_character_)
+    if (any(table(d$block, spc) != 1) || nlevels(d$block) <= nlevels(d$.wpc)) return(NA_character_)
+  } else if (has_block) {
     if (any(c("row", "column", "greek") %in% st$facs)) return(NA_character_)
     tab <- table(d$block, d$.wpc, spc); if (any(tab != 1) || nlevels(d$block) < 2) return(NA_character_)
   } else {
@@ -104,13 +110,17 @@ ps_split_err_role <- function(st, wp_err, sp_err) {
 ps_split_anova <- function(out, kind, st, meta) {
   if (isTRUE(st$cpool)) return(ps_split_anova_contrasts(out, kind, st, meta))
   a <- out$alpha; d <- st$d; ef <- out$ef; N <- nrow(d)
-  fm <- stats::as.formula(paste("y ~", paste(st$ffacs, collapse = " * "), "+ Error(block/.wpc)"))
+  nested <- isTRUE(st$split_nested)
+  fm <- stats::as.formula(paste("y ~", paste(st$ffacs, collapse = " * "), if (nested) "+ Error(block)" else "+ Error(block/.wpc)"))
   fit <- stats::aov(fm, data = d); sm <- summary(fit)
   nm <- names(sm); tabs <- lapply(seq_along(sm), function(i) { t <- as.data.frame(sm[[i]][[1]]); rownames(t) <- trimws(rownames(t)); t })
-  i_b <- 1L; i_w <- grep("\\.wpc", nm)[1]; i_s <- length(sm)
-  tb <- tabs[[i_b]]; tw <- tabs[[i_w]]; ts <- tabs[[i_s]]
+  i_w <- if (nested) 1L else grep("\\.wpc", nm)[1]; i_s <- length(sm)
+  tb <- if (nested) NULL else tabs[[1]]; tw <- tabs[[i_w]]; ts <- tabs[[i_s]]
   err <- function(t) list(ss = t["Residuals", "Sum Sq"], df = t["Residuals", "Df"], ms = t["Residuals", "Mean Sq"])
-  e_w <- err(tw); e_s <- err(ts); e_b <- err(tb)
+  e_w <- err(tw); e_s <- err(ts); e_b <- if (nested) NULL else err(tb)
+  # the error of a plain factorial ANOVA that ignores the strata (as in the lecture's Tukey test, slide 12): a block effect is removed when the replicates cross the treatments
+  pf_fit <- stats::aov(stats::as.formula(paste("y ~", if (!nested) "block +", paste(st$ffacs, collapse = " * "))), data = d); pa <- stats::anova(pf_fit)
+  plain <- list(ms = pa["Residuals", "Mean Sq"], df = pa["Residuals", "Df"])
   rand <- isTRUE(meta$random_wp) && length(st$wp) == 1
   rows <- lapply(names(ef), function(cd) {
     e <- ef[[cd]]; t <- if (identical(e$stratum, "wp")) tw else ts; r <- t[e$term, ]
@@ -125,21 +135,22 @@ ps_split_anova <- function(out, kind, st, meta) {
   effects <- do.call(rbind, rows); rownames(effects) <- NULL
   sst <- sum((d$y - mean(d$y))^2)
   den_lab <- function(e) if (rand && identical(e$stratum, "sp") && !any(e$roles %in% st$wp)) "its interaction with the random whole-plot factor" else if (identical(e$stratum, "wp")) "the whole-plot error" else "the subplot error"
-  blk_row <- c("Replicates (blocks)", e_b$df, ps_fmt(e_b$ss, 6), ps_fmt(e_b$ms, 6), "", "")
   mk <- function(sub) { x <- effects[effects$stratum == sub, , drop = FALSE]; if (!nrow(x)) return(NULL)
     data.frame(Source = sprintf("%s (%s)", x$label, x$code), df = x$df, `Sum of squares` = ps_fmt(x$ss, 6), `Mean square` = ps_fmt(x$ms, 6), F0 = ps_fmt(x$stat, 5), `P-value` = ps_p(x$p), check.names = FALSE, stringsAsFactors = FALSE) }
   line <- function(src, e) data.frame(Source = src, df = e$df, `Sum of squares` = ps_fmt(e$ss, 6), `Mean square` = ps_fmt(e$ms, 6), F0 = "", `P-value` = "", check.names = FALSE, stringsAsFactors = FALSE)
-  tabdf <- rbind(data.frame(Source = "Replicates (blocks)", df = e_b$df, `Sum of squares` = ps_fmt(e_b$ss, 6), `Mean square` = ps_fmt(e_b$ms, 6), F0 = "", `P-value` = "", check.names = FALSE, stringsAsFactors = FALSE),
-                 mk("wp"), line("Whole-plot error", e_w), mk("sp"), line("Subplot error", e_s),
+  tabdf <- rbind(if (!nested) data.frame(Source = "Replicates (blocks)", df = e_b$df, `Sum of squares` = ps_fmt(e_b$ss, 6), `Mean square` = ps_fmt(e_b$ms, 6), F0 = "", `P-value` = "", check.names = FALSE, stringsAsFactors = FALSE),
+                 mk("wp"), line(if (nested) "Whole-plot error (whole plots within the whole-plot treatments)" else "Whole-plot error", e_w), mk("sp"), line("Subplot error", e_s),
                  data.frame(Source = "Total", df = N - 1, `Sum of squares` = ps_fmt(sst, 6), `Mean square` = "", F0 = "", `P-value` = "", check.names = FALSE, stringsAsFactors = FALSE))
   rownames(tabdf) <- NULL
-  an <- list(table = effects, nuis = NULL, sse = e_s$ss, dfe = e_s$df, mse = e_s$ms, sst = sst, dft = N - 1, wp = e_w, sp = e_s, blocks = e_b)
+  an <- list(table = effects, nuis = NULL, sse = e_s$ss, dfe = e_s$df, mse = e_s$ms, sst = sst, dft = N - 1, wp = e_w, sp = e_s, blocks = e_b, plain = plain)
   err_role <- ps_split_err_role(st, e_w, e_s)
   ph_main <- lapply(Filter(function(e) e$main, ef), function(e) { er <- err_role[[e$roles]]; posthoc_all(NULL, d, e$roles, er$ms, er$df, a, out$conf, dunnett = FALSE) })
   f <- function(x, k = 7) ps_fmt(x, k)
-  lines <- c(sprintf("N = %d observations; %d whole plots (%d blocks × %d whole-plot treatments); ȳ... = %s", N, nlevels(d$.wpu), nlevels(d$block), nlevels(d$.wpc), f(mean(d$y), 6)),
+  lines <- c(if (nested) sprintf("N = %d observations; %d whole plots nested in the %d whole-plot treatments; ȳ... = %s", N, nlevels(d$block), nlevels(d$.wpc), f(mean(d$y), 6))
+             else sprintf("N = %d observations; %d whole plots (%d blocks × %d whole-plot treatments); ȳ... = %s", N, nlevels(d$.wpu), nlevels(d$block), nlevels(d$.wpc), f(mean(d$y), 6)),
              sprintf("SS_T = Σ y² − y...²/N = %s − %s = %s", f(sum(d$y^2), 8), f(sum(d$y)^2 / N, 8), f(sst)),
-             "Two errors: the whole-plot error (blocks × whole-plot treatments) tests the whole-plot factors; the subplot error (the within-whole-plot residual) tests the subplot factors and their interactions with the whole-plot factors.",
+             sprintf("Two errors: the whole-plot error (%s) tests the whole-plot factors; the subplot error (the within-whole-plot residual) tests the subplot factors and their interactions with the whole-plot factors.",
+                     if (nested) "whole plots within the whole-plot treatments, a(n − 1) df" else "blocks × whole-plot treatments"),
              sprintf("Whole-plot error: SS = %s on %d df, MS = %s.   Subplot error: SS = %s on %d df, MS = %s.", f(e_w$ss), e_w$df, f(e_w$ms, 6), f(e_s$ss), e_s$df, f(e_s$ms, 6)),
              sprintf("F0 for %s = MS_effect / MS_error: %s", paste(effects$code, collapse = ", "), paste(sprintf("%s: %s / %s = %s", effects$code, f(effects$ms, 6), f(effects$ms / effects$stat, 6), f(effects$stat, 5)), collapse = ";  ")),
              if (rand) "The whole-plot factor is random: a subplot main effect is tested against its interaction with the whole-plot factor.")
@@ -168,7 +179,8 @@ ps_split_anova_contrasts <- function(out, kind, st, meta) {
                  data.frame(Source = "Total", df = N - 1, `Sum of squares` = ps_fmt(sst, 6), `Mean square` = "", F0 = "", `P-value` = "", check.names = FALSE, stringsAsFactors = FALSE))
   rownames(tabdf) <- NULL
   fit <- stats::lm(ps_fact_formula(kind, st), data = d)
-  an <- list(table = effects, nuis = NULL, sse = e_s$ss, dfe = e_s$df, mse = e_s$ms, sst = sst, dft = N - 1, wp = e_w, sp = e_s)
+  an <- list(table = effects, nuis = NULL, sse = e_s$ss, dfe = e_s$df, mse = e_s$ms, sst = sst, dft = N - 1, wp = e_w, sp = e_s,
+             plain = list(ms = (e_w$ss + e_s$ss) / (e_w$df + e_s$df), df = e_w$df + e_s$df))   # all the pooled effects together: the error of an analysis that ignores the strata
   err_role <- ps_split_err_role(st, e_w, e_s)
   ph_main <- lapply(Filter(function(e) e$main, ef), function(e) { er <- err_role[[e$roles]]; posthoc_all(NULL, d, e$roles, er$ms, er$df, a, out$conf, dunnett = FALSE) })
   f <- function(x, k = 7) ps_fmt(x, k)
@@ -202,6 +214,7 @@ ps_split_rank <- function(out, kind, test, st, meta) {
 ps_split_wp_fit <- function(st) {
   d <- st$d; key <- if ("block" %in% st$facs) d$.wpu else d$.wpc; first <- !duplicated(key)
   w <- d[first, , drop = FALSE]; w$y <- as.numeric(tapply(d$y, key, mean)[as.character(key[first])])
+  if (isTRUE(st$split_nested)) return(stats::lm(stats::as.formula(paste("y ~", paste(st$wp, collapse = " * "))), data = w))   # the whole plots are the units
   if ("block" %in% st$facs) return(stats::lm(stats::as.formula(paste("y ~ block +", paste(st$wp, collapse = " * "))), data = w))
   tt <- vapply(Filter(function(e) identical(e$stratum, "wp"), ps_fact_effects(st, NULL)), function(e) e$term, "")
   stats::lm(stats::as.formula(paste("y ~", paste(tt, collapse = " + "))), data = w)
@@ -212,7 +225,7 @@ ps_split_wp_fit <- function(st) {
 # the same five steps, and the rank-transform restart as the same function applied to the ranks.
 ps_split_script <- function(m, st, s, test, ph, hyp) {
   d <- st$d; alpha <- s$alpha; info <- ps_info("split", st, m, s)
-  rank_first <- test %in% PS_NONPAR_TESTS; rep_ <- "block" %in% st$facs
+  rank_first <- test %in% PS_NONPAR_TESTS; rep_ <- "block" %in% st$facs; nested <- isTRUE(st$split_nested)
   out <- character(0); add <- function(...) out <<- c(out, ...)
   sec <- function(title) add("", "# ---", sprintf("# %s", title), "# ---")
   cmt <- function(x) for (l in strsplit(x, "\n", fixed = TRUE)[[1]]) add(paste0("# ", l))
@@ -240,7 +253,8 @@ ps_split_script <- function(m, st, s, test, ph, hyp) {
   sec("Step 4 - Information available")
   add("n <- nrow(dat); n", sprintf("ftable(table(dat[, c(%s)]))   # the treatment combinations", ps_rvec(fs)))
   if (rep_) {
-    add("dat$wpc <- interaction(dat[wp], drop = TRUE)   # the whole-plot treatment", "# Whole-plot error = block x whole-plot treatment; subplot error = the within-whole-plot residual.")
+    if (nested) add("# The block column names the whole plots (each belongs to one whole-plot treatment).", "# Whole-plot error = whole plots within the whole-plot treatments; subplot error = the within-whole-plot residual.")
+    else add("dat$wpc <- interaction(dat[wp], drop = TRUE)   # the whole-plot treatment", "# Whole-plot error = block x whole-plot treatment; subplot error = the within-whole-plot residual.")
   } else {
     add("# A 2^k design with one observation per combination, run as a split-plot: no pure error. In each stratum the effects put into its error",
         "# (chosen from the plots) form that stratum's error. Effects are contrasts of the coded columns (low = -1, high = +1).",
@@ -254,11 +268,11 @@ ps_split_script <- function(m, st, s, test, ph, hyp) {
   if (rep_) {
     rand <- isTRUE(m$random_wp) && length(st$wp) == 1
     add("split_anova <- function(y) {", "  dd <- dat; dd$y <- y",
-        sprintf("  fit <- aov(y ~ %s + Error(block/wpc), data = dd); sm <- summary(fit)", paste(fs, collapse = " * ")),
+        sprintf("  fit <- aov(y ~ %s + Error(%s), data = dd); sm <- summary(fit)", paste(fs, collapse = " * "), if (nested) "block" else "block/wpc"),
         "  tab <- function(t, stratum) { r <- trimws(rownames(t)); k <- r != \"Residuals\"",
         "    data.frame(effect = gsub(\":\", \"\", r[k]), stratum = stratum, df = t[k, \"Df\"], ss = t[k, \"Sum Sq\"], ms = t[k, \"Mean Sq\"],",
         "               df_err = t[\"Residuals\", \"Df\"], ms_err = t[\"Residuals\", \"Mean Sq\"], stringsAsFactors = FALSE) }",
-        "  ef <- rbind(tab(sm[[2]][[1]], \"whole plot\"), tab(sm[[length(sm)]][[1]], \"subplot\"))   # [[2]]: block x whole-plot stratum; last: within")
+        sprintf("  ef <- rbind(tab(sm[[%d]][[1]], \"whole plot\"), tab(sm[[length(sm)]][[1]], \"subplot\"))   # [[%d]]: %s; last: within", if (nested) 1L else 2L, if (nested) 1L else 2L, if (nested) "the whole-plot stratum" else "block x whole-plot stratum"))
     if (rand) add("  # The whole-plot factor is random: a subplot main effect is tested against its interaction with the whole-plot factor.",
                   sprintf("  for (f in %s) { i <- which(ef$effect == f); j <- which(ef$effect == paste(sort(c(f, wp)), collapse = \"\")); ef$ms_err[i] <- ef$ms[j]; ef$df_err[i] <- ef$df[j] }", ps_rvec(spl)))
     add("  ef$F <- ef$ms / ef$ms_err; ef$p <- pf(ef$F, ef$df, ef$df_err, lower.tail = FALSE)", "  ef[match(effect_order, ef$effect), ]", "}",
@@ -281,7 +295,10 @@ ps_split_script <- function(m, st, s, test, ph, hyp) {
     chs <- ps_posthoc_choices("anova", "split", m$control); mth <- if (!is.null(ph) && ph %in% names(chs)) ph else ps_default_ph(s, chs)
     add(sprintf("# method: %s (the error of the factor's stratum: whole-plot error for whole-plot factors, subplot error otherwise)", chs[[mth]]))
     add(PS_SCRIPT_HELPERS$tukey)
-    add("err_of <- function(w, oth) { g <- if (w %in% wp && all(oth %in% wp)) \"whole plot\" else \"subplot\"; e <- ef[ef$stratum == g, ][1, ]; c(mse = e$ms_err, dfe = e$df_err) }",
+    if (identical(mth, "tukeyplain")) add(sprintf("pa <- anova(aov(y ~ %s, data = dat))   # the lecture's Tukey test: the error of a plain ANOVA that ignores the error strata", paste(c(if (!nested) "block", paste(fs, collapse = " * ")), collapse = " + ")),
+                                          "err_of <- function(w, oth) c(mse = pa[\"Residuals\", \"Mean Sq\"], dfe = pa[\"Residuals\", \"Df\"])")
+    else add("err_of <- function(w, oth) { g <- if (w %in% wp && all(oth %in% wp)) \"whole plot\" else \"subplot\"; e <- ef[ef$stratum == g, ][1, ]; c(mse = e$ms_err, dfe = e$df_err) }")
+    add(
         "if (any(ef$p < alpha)) {", "  for (e in ef$effect[ef$p < alpha]) { fsx <- strsplit(e, \"\")[[1]]; cat(\"\\n== \", e, \" ==\\n\")",
         "    for (w in fsx) { oth <- setdiff(fsx, w); er <- err_of(w, oth)",
         "      if (!length(oth)) print(tukey_pairs(dat$y, dat[[w]], er[[\"mse\"]], er[[\"dfe\"]], alpha))",
@@ -292,7 +309,7 @@ ps_split_script <- function(m, st, s, test, ph, hyp) {
   if (rep_) {
     sub_terms <- vapply(Filter(function(e) identical(e$stratum, "sp"), ps_fact_effects_all(st, NULL)), function(e) paste(vapply(e$roles, function(r) fs[match(r, st$ffacs)], ""), collapse = ":"), "")
     add("# The subplot residuals (whole plots as a factor) for normality and constant variance;",
-        sprintf("fit_obs <- lm(y ~ interaction(block, wpc) + %s, data = dat); res_obs <- residuals(fit_obs)", paste(sub_terms, collapse = " + ")))
+        sprintf("fit_obs <- lm(y ~ %s + %s, data = dat); res_obs <- residuals(fit_obs)", if (nested) "block" else "interaction(block, wpc)", paste(sub_terms, collapse = " + ")))
   } else {
     tt <- vapply(ps_fact_effects(st, NULL), function(e) paste(vapply(e$roles, function(r) fs[match(r, st$ffacs)], ""), collapse = ":"), "")
     add("# The residuals of the model with the tested effects (the pooled effects are the error);", sprintf("fit_obs <- lm(y ~ %s, data = cd); res_obs <- residuals(fit_obs)", paste(tt, collapse = " + ")))
@@ -300,9 +317,9 @@ ps_split_script <- function(m, st, s, test, ph, hyp) {
   add("sw <- shapiro.test(res_obs); sw                       # normality",
       "bp <- lmtest::bptest(fit_obs, ~ fv, data = data.frame(fv = fitted(fit_obs))); bp   # constant variance (on the fitted values)",
       "# The subplots of a whole plot share its error, so independence is checked on the whole-plot residuals, in the order the whole plots were run.")
-  if (rep_) add("key <- interaction(dat$block, dat$wpc); first <- !duplicated(key)",
+  if (rep_) add(if (nested) "key <- dat$block; first <- !duplicated(key)" else "key <- interaction(dat$block, dat$wpc); first <- !duplicated(key)",
                 "wm <- dat[first, ]; wm$y <- as.numeric(tapply(dat$y, key, mean)[as.character(key[first])])",
-                sprintf("bg <- lmtest::bgtest(lm(y ~ block + %s, data = wm), order = 1); bg", paste(wpl, collapse = " * ")))
+                sprintf("bg <- lmtest::bgtest(lm(y ~ %s%s, data = wm), order = 1); bg", if (nested) "" else "block + ", paste(wpl, collapse = " * ")))
   else add("key <- interaction(dat[wp], drop = TRUE); first <- !duplicated(key)",
            "wm <- cd[first, ]; wm$y <- as.numeric(tapply(dat$y, key, mean)[as.character(key[first])])",
            sprintf("bg <- lmtest::bgtest(lm(y ~ %s, data = wm), order = 1); bg", paste(vapply(Filter(function(e) identical(e$stratum, "wp"), ps_fact_effects(st, NULL)), function(e) paste(vapply(e$roles, function(r) fs[match(r, st$ffacs)], ""), collapse = ":"), ""), collapse = " + ")))

@@ -21,7 +21,7 @@ PS_KIND_LABEL <- c(one = "One sample", variance = "One sample (variance)", two =
 # Problem type, as used for the categories and filters of the list.
 PS_TYPE <- c(one = "One sample", variance = "One sample", two = "Two sample · independent", paired = "Two sample · paired",
              k = "CRD", rcbd = "RCBD", latin = "Latin square", glsd = "Graeco-Latin square")
-PS_PH_SHORT <- c(tukey = "Tukey HSD", lsd = "Fisher LSD", bonferroni = "Bonferroni", scheffe = "Scheffé", dunnett = "Dunnett",
+PS_PH_SHORT <- c(tukeyplain = "Tukey HSD", tukey = "Tukey HSD", lsd = "Fisher LSD", bonferroni = "Bonferroni", scheffe = "Scheffé", dunnett = "Dunnett",
                  gh = "Games-Howell", dunn = "Dunn", dunnbonf = "Dunn", nemenyi = "Nemenyi", wilcox = "Wilcoxon", wilcoxrs = "Wilcoxon")
 
 # ---------- Formatting ----------
@@ -137,7 +137,7 @@ ps_kind <- function(st, meta) {
 
 ps_kind_problem <- function(kind, st) {
   if (length(st$errors)) return(paste(st$errors, collapse = " "))
-  if (isTRUE(st$split)) return("A split-plot needs at least one whole-plot factor and one subplot factor (tick the whole-plot factors in What each column is), every combination of the factor levels exactly once in each replicate (the Block column), or a 2^k design with one observation per combination and no Block. Check the factor columns and the Block.")
+  if (isTRUE(st$split)) return("A split-plot needs at least one whole-plot factor and one subplot factor (tick the whole-plot factors in What each column is), every combination of the factor levels exactly once in each replicate (the Block column), or whole plots named in the Block column (a classroom, a reactor), each belonging to one whole-plot treatment and holding every subplot treatment once, with at least two whole plots per treatment, or a 2^k design with one observation per combination and no Block. Check the factor columns and the Block.")
   if ("factorB" %in% st$facs) return("A factorial design needs every combination of the factor levels to appear, with replicates: at least two observations per combination, or two blocks. Check the Factor A, Factor B (and C) columns, or add replicates.")
   if ("block" %in% st$facs && !isTRUE(st$complete)) return("Every treatment must appear in every block (a complete block design). Incomplete block designs such as the BIBD are not covered by the course, so this layout is not analysed. Fill in or remove the incomplete blocks.")
   if ("block" %in% st$facs) return("Every block needs at least two observations.")
@@ -485,6 +485,11 @@ ps_reference <- function(res) {
     return(list(dist = "F", stat = t$stat, df1 = res$df1, df2 = res$df2, crit = crit, sym = "F0", approx = FALSE, alt = "greater",
                 rule = sprintf("F0 > F(%g; %s, %s) = %s", a, ps_fmt(res$df1, 4), ps_fmt(res$df2, 4), ps_fmt(crit, 4))))
   }
+  if (res$dist == "perm") {   # a permutation test: the reference is the permutation distribution of the statistic
+    crit <- res$perm_crit
+    return(list(dist = "perm", stat = t$stat, df1 = res$df1, df2 = NA, crit = crit, sym = "H", approx = FALSE, alt = "greater", perm = res$perm_dist,
+                rule = sprintf("H > %s (the %g%% point of the permutation distribution)", ps_fmt(crit, 4), 100 * (1 - a))))
+  }
   if (res$dist == "chisq") {
     alt2 <- if (ps_multi(res$kind)) "greater" else alt
     crit <- switch(alt2, two.sided = c(stats::qchisq(a / 2, res$df1), stats::qchisq(1 - a / 2, res$df1)), greater = stats::qchisq(1 - a, res$df1), less = stats::qchisq(a, res$df1))
@@ -541,8 +546,10 @@ ps_decision <- function(res, h1_text) {
 # Dunnett is offered only when the problem names a control group.
 ps_posthoc_choices <- function(test, kind = "k", control = NULL) switch(test,
   anova = c(tukey = "Tukey HSD", lsd = "Fisher LSD", bonferroni = "Bonferroni", scheffe = "Scheffé",
-            if (!is.null(control)) c(dunnett = sprintf("Dunnett (each treatment vs the control, %s)", control))),
-  welch = c(gh = "Games-Howell"), kw = c(dunn = "Dunn test (Holm adjustment)"), friedman = c(nemenyi = "Nemenyi test"),
+            if (!is.null(control)) c(dunnett = sprintf("Dunnett (each treatment vs the control, %s)", control)),
+            if (identical(kind, "split")) c(tukeyplain = "Tukey HSD as in the lecture (plain ANOVA error, ignoring the error strata)")),
+  welch = c(gh = "Games-Howell"), kw = c(dunn = "Dunn test (Holm adjustment)", dunnbonf = "Dunn test (Bonferroni adjustment)"),
+  friedman = c(nemenyi = "Nemenyi test", wilcox = "Wilcoxon signed-rank test (Bonferroni adjustment)"),
   quade = c(dunn = "Dunn test on the ranked residuals (Holm adjustment)", wilcoxrs = "Wilcoxon rank-sum test on the ranked residuals (Bonferroni adjustment)"),
   kwf = c(dunn = "Dunn test (Holm adjustment)", dunnbonf = "Dunn test (Bonferroni adjustment)"),
   friedmanf = c(nemenyi = "Nemenyi test", wilcox = "Wilcoxon signed-rank test (Bonferroni adjustment)"),
@@ -571,9 +578,13 @@ ps_posthoc <- function(res, method) {
   } else if (res$test == "welch") {
     r <- res$r; tab <- r$posthoc$gh; lt <- r$letters$gh; centre <- tapply(r$data$y, r$data$g, mean)
   } else if (res$test == "kw") {
-    r <- res$r; tab <- r$posthoc$dunn; lt <- r$letters$dunn; centre <- tapply(rank(r$data$y), r$data$g, mean)
+    r <- res$r; centre <- tapply(rank(r$data$y), r$data$g, mean)
+    if (identical(method, "dunnbonf")) {   # Dunn's test with the Bonferroni adjustment (the stricter option of the lecture)
+      tab <- dunn_test(r$data$y, r$data$g, "bonferroni"); tab$signif <- tab$p < a
+      lt <- cld_letters(names(centre), as.numeric(centre), tab$i[tab$signif], tab$j[tab$signif])
+    } else { tab <- r$posthoc$dunn; lt <- r$letters$dunn }
   } else {
-    tab <- if (identical(method, "wilcoxrs") && !is.null(res$np_ph_w)) res$np_ph_w else res$np_ph; centre <- res$centre
+    tab <- if (method %in% c("wilcoxrs", "wilcox") && !is.null(res$np_ph_w)) res$np_ph_w else res$np_ph; centre <- res$centre
     lt <- cld_letters(names(centre), as.numeric(centre), tab$i[tab$p < a], tab$j[tab$p < a])
   }
   tab$signif <- tab$p < a
@@ -603,8 +614,14 @@ ps_assumptions <- function(kind, st, s, test = "anova") {
   sw <- sw_test(res); ad <- if (length(res) >= 8) quiet(nortest::ad.test(res)) else NULL
   nm <- sprintf("Residuals of the %s model", ps_model_name(kind))
   normal_ok <- is.na(sw$p) || sw$p >= a
+  # The standardized residuals of the lecture's R code (rstandard): the plots and the Kolmogorov-Smirnov and Lilliefors tests use them.
+  sres <- tryCatch(unname(stats::rstandard(fit)), error = function(e) NULL)
+  if (is.null(sres) || any(!is.finite(sres))) sres <- res / stats::sd(res)
+  ks <- quiet(stats::ks.test(sres, "pnorm")); ll <- if (length(sres) >= 5) quiet(nortest::lillie.test(sres)) else NULL
   ntab <- data.frame(Sample = nm, n = length(res), `Shapiro-Wilk W` = ps_fmt(sw$W, 4), `Shapiro-Wilk p` = ps_p(sw$p),
-                     `Anderson-Darling p` = if (is.null(ad)) "n < 8" else ps_p(ad$p.value), Result = if (normal_ok) "Normal" else "Not normal", check.names = FALSE)
+                     `Anderson-Darling p` = if (is.null(ad)) "n < 8" else ps_p(ad$p.value),
+                     `Kolmogorov-Smirnov p` = if (is.null(ks)) "—" else ps_p(ks$p.value), `Lilliefors p` = if (is.null(ll)) "—" else ps_p(ll$p.value),
+                     Result = if (normal_ok) "Normal" else "Not normal", check.names = FALSE)
   # Split-plot: the subplots of a whole plot share its error, so their residuals are correlated by design. Independence is checked on the
   # whole-plot residuals, in the order the whole plots were run.
   ord_fit <- if (identical(kind, "split")) ps_split_wp_fit(st) else fit
@@ -613,6 +630,9 @@ ps_assumptions <- function(kind, st, s, test = "anova") {
   itab <- data.frame(Test = if (identical(kind, "split")) "Breusch-Godfrey (lag 1, whole-plot residuals)" else "Breusch-Godfrey (lag 1)", Statistic = sprintf("LM = %s", if (is.null(bg)) "—" else ps_fmt(unname(bg$statistic), 4)),
                      df = if (is.null(bg)) "—" else format(unname(bg$parameter)), `p-value` = ps_p(bg_p),
                      Result = if (is.na(bg_p)) "Not available" else if (bg_p < a) "Dependent" else "Independent", check.names = FALSE)
+  dw <- tryCatch(suppressWarnings(lmtest::dwtest(ord_fit, alternative = "two.sided")), error = function(e) NULL)   # the lecture's other formal test of independence (shown for information; Breusch-Godfrey decides)
+  if (!is.null(dw)) itab <- rbind(itab, data.frame(Test = "Durbin-Watson (for information)", Statistic = sprintf("DW = %s", ps_fmt(unname(dw$statistic), 4)), df = "—", `p-value` = ps_p(dw$p.value),
+                                                  Result = if (dw$p.value < a) "Dependent" else "Independent", check.names = FALSE))
   welch <- identical(kind, "k") && identical(test, "welch")
   # Factorial models have a term for every combination: with two replicates the two residuals of a
   # cell are equal and opposite, so Breusch-Pagan on all the terms rejects whatever the data. It is
@@ -622,11 +642,16 @@ ps_assumptions <- function(kind, st, s, test = "anova") {
   vtab <- if (!welch) data.frame(Test = if (ps_is_fact(kind)) "Breusch-Pagan (on the fitted values)" else "Breusch-Pagan", Statistic = sprintf("BP = %s", if (is.null(bp)) "—" else ps_fmt(unname(bp$statistic), 4)),
                                  df = if (is.null(bp)) "—" else format(unname(bp$parameter)), `p-value` = ps_p(bp_p),
                                  Result = if (is.na(bp_p)) "Not available" else if (bp_p < a) "Not constant" else "Constant", check.names = FALSE)
+  # Levene's test (median) on the groups, the other formal test of the lecture (shown for information; Breusch-Pagan decides)
+  lev_g <- if (kind %in% c("k", PS_BLOCK_KINDS)) st$d$treatment else if (ps_is_fact(kind)) { g <- interaction(st$d[st$ffacs], drop = TRUE); if (nlevels(g) > 1 && all(table(g) >= 2)) g }
+  lv <- if (!welch && !is.null(lev_g) && nlevels(lev_g) > 1) quiet(car::leveneTest(st$d$y, lev_g, center = stats::median)) else NULL
+  if (!is.null(lv) && !is.null(vtab)) vtab <- rbind(vtab, data.frame(Test = "Levene, median (for information)", Statistic = if (is.finite(lv$`F value`[1]) && lv$`F value`[1] < 1e8) sprintf("F = %s", ps_fmt(lv$`F value`[1], 4)) else "F very large (almost no spread inside some groups)", df = paste(lv$Df, collapse = ", "),
+                                                                     `p-value` = ps_p(lv$`Pr(>F)`[1]), Result = if (lv$`Pr(>F)`[1] < a) "Not constant" else "Constant", check.names = FALSE))
   var_ok <- if (welch || is.na(bp_p)) NA else bp_p >= a
   indep_ok <- is.na(bg_p) || bg_p >= a
   failed <- c(Normality = !normal_ok, `Constant variance` = isFALSE(var_ok), Independence = !indep_ok)
   list(normality = ntab, normal_ok = normal_ok, independence = itab, indep_ok = indep_ok, variance = vtab, var_ok = var_ok, welch = welch,
-       all_ok = !any(failed), failed = names(failed)[failed], targets = stats::setNames(list(res), nm), ind_fit = fit, ord_fit = ord_fit,
+       all_ok = !any(failed), failed = names(failed)[failed], targets = stats::setNames(list(res), nm), std_res = sres, ind_fit = fit, ord_fit = ord_fit,
        ord_label = if (identical(kind, "split")) "Whole-plot order (as run)" else "Observation order (as recorded)",
        p = c(normality = sw$p, variance = bp_p, independence = bg_p))
 }
@@ -649,7 +674,26 @@ ps_rank_table <- function(st) {
 
 # ---------- Plots ----------
 
+# The permutation distribution of the statistic, with the observed value and (for the rejection region) the critical value.
+ps_plot_perm <- function(ref, p, alpha, what = "rr") {
+  h <- ref$perm; obs <- ref$stat; cr <- max(ref$crit)
+  d <- data.frame(x = h); lim <- stats::quantile(c(h, obs), 0.995)
+  base <- ggplot(d, aes(x)) + geom_histogram(aes(y = after_stat(density)), bins = 40, fill = "#C9D3D8", colour = "white", boundary = 0)
+  if (what == "rr") {
+    base + geom_vline(xintercept = cr, colour = RED, linetype = "dashed") + geom_vline(xintercept = min(obs, lim * 1.05), colour = GREEN, linewidth = 1.1) +
+      annotate("text", x = cr, y = Inf, label = sprintf("critical %.2f", cr), hjust = -0.1, vjust = 1.6, colour = RED, size = 3.6) +
+      annotate("text", x = min(obs, lim * 1.05), y = Inf, label = sprintf("H = %.2f", obs), hjust = if (obs > cr) 1.1 else -0.1, vjust = 3.2, colour = GREEN, size = 3.8, fontface = "bold") +
+      coord_cartesian(xlim = c(0, lim * 1.08)) + labs(x = "Permutation distribution of H", y = NULL) + theme_sds() + theme(axis.text.y = element_blank())
+  } else {
+    base + geom_histogram(data = d[d$x >= obs - 1e-9, , drop = FALSE], aes(y = after_stat(density)), bins = 40, fill = PETROL, alpha = .55, colour = "white", boundary = 0) +
+      geom_vline(xintercept = min(obs, lim * 1.05), colour = GREEN, linewidth = 1.1) +
+      annotate("text", x = min(obs, lim * 1.05), y = Inf, label = ps_pe(p), hjust = if (obs > stats::median(h)) 1.08 else -0.08, vjust = 1.6, colour = PETROL, size = 4, fontface = "bold") +
+      coord_cartesian(xlim = c(0, lim * 1.08)) + labs(x = "Shaded area = p-value (permutation)", y = NULL) + theme_sds() + theme(axis.text.y = element_blank())
+  }
+}
+
 ps_plot_pvalue <- function(ref, p, alpha) {
+  if (identical(ref$dist, "perm")) return(ps_plot_perm(ref, p, alpha, "p"))
   if (ref$dist %in% c("t", "z")) {
     dn <- if (ref$dist == "z") stats::dnorm else function(x) stats::dt(x, ref$df1)
     lim <- min(max(4, abs(ref$stat) * 1.15), 12); x <- seq(-lim, lim, length.out = 500); d <- data.frame(x = x, y = dn(x))
@@ -669,6 +713,7 @@ ps_plot_pvalue <- function(ref, p, alpha) {
 }
 
 ps_plot_rr <- function(ref, alpha) {
+  if (identical(ref$dist, "perm")) return(ps_plot_perm(ref, NA, alpha, "rr"))
   if (ref$dist %in% c("t", "z")) return(plot_dist_alt(ref$dist, ref$stat, ref$df1, NA, alpha, ref$alt))
   if (ref$dist == "F" || (ref$dist == "chisq" && ref$alt == "greater")) return(plot_dist(ref$dist, ref$stat, ref$df1, ref$df2, alpha))
   # Two-sided or lower-tail chi-squared (the variance test).
@@ -723,9 +768,12 @@ ps_plot_order <- function(fit, xlab = "Observation order (as recorded)") {
     labs(x = xlab, y = "Residuals") + theme_sds()
 }
 
+# As in the lecture (plot(y = rstandard(model), x = fitted(model), ylim = c(-4, 4)); abline(h = c(-3, 0, 3))): standardized residuals with the +-3 limits.
 ps_plot_rvf <- function(fit) {
-  ggplot(data.frame(f = stats::fitted(fit), r = stats::residuals(fit)), aes(f, r)) + geom_hline(yintercept = 0, colour = RED, linetype = "dashed") +
-    geom_point(colour = PETROL, size = 2.6, alpha = .85) + labs(x = "Fitted values", y = "Residuals") + theme_sds()
+  r <- stats::residuals(fit); sr <- tryCatch(stats::rstandard(fit), error = function(e) NULL); if (is.null(sr) || any(!is.finite(sr))) sr <- r / stats::sd(r)
+  lim <- max(4, ceiling(max(abs(sr))))
+  ggplot(data.frame(f = stats::fitted(fit), r = sr), aes(f, r)) + geom_hline(yintercept = c(-3, 3), colour = RED, linewidth = .5) + geom_hline(yintercept = 0, colour = RED, linetype = "dashed") +
+    geom_point(colour = PETROL, size = 2.6, alpha = .85) + coord_cartesian(ylim = c(-lim, lim)) + labs(x = "Fitted values", y = "Standardized residuals") + theme_sds()
 }
 
 # ---------- Defaults and classification for the list ----------

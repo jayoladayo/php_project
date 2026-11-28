@@ -289,19 +289,30 @@ ps_solution_script <- function(m, s = NULL, test = NULL, ph = NULL, hyp = NULL) 
       if (rank_first) "if (TRUE) {" else "if (!ok) {")
   if (kind == "k") {
     need("dunn"); add("  kw <- kruskal.test(y ~ treatment, data = dat); kw", "  results$p_rank <- kw$p.value",
-                      "  if (kw$p.value < alpha) print(dunn_test(dat$y, dat$treatment, \"holm\"))   # Dunn test, Holm adjustment")
+                      "  if (kw$p.value < alpha) {",
+                      "    print(dunn_test(dat$y, dat$treatment, \"holm\"))          # Dunn test, Holm adjustment (recommended)",
+                      "    print(dunn_test(dat$y, dat$treatment, \"bonferroni\")) }  # Dunn test, Bonferroni adjustment (stricter)")
   } else if (kind == "rcbd") {
     need("nemenyi")
     add("  m2 <- aggregate(y ~ treatment + block, data = dat, FUN = mean); full <- names(which(table(m2$block) == nlevels(m2$treatment)))",
         "  m2 <- m2[m2$block %in% full, ]; m2$block <- droplevels(m2$block); m2$treatment <- droplevels(m2$treatment)",
         "  fr <- friedman.test(y ~ treatment | block, data = m2); fr", "  results$p_rank <- fr$p.value",
-        "  if (fr$p.value < alpha) print(nemenyi(m2$y, m2$treatment, m2$block, alpha))   # Nemenyi")
+        "  if (fr$p.value < alpha) {",
+        "    print(nemenyi(m2$y, m2$treatment, m2$block, alpha))   # Nemenyi test",
+        "    m3 <- m2[order(m2$treatment, m2$block), ]            # Wilcoxon signed-rank test on every pair across the blocks, Bonferroni adjustment",
+        "    print(pairwise.wilcox.test(m3$y, m3$treatment, paired = TRUE, p.adjust.method = \"bonferroni\")) }")
   } else if (kind %in% c("latin", "glsd")) {
     need("dunn")
     add(sprintf("  bm <- lm(y ~ %s, data = dat)   # the blocking factors only", paste(setdiff(strsplit(terms, " \\+ ")[[1]], "treatment"), collapse = " + ")),
-        "  rr <- rank(residuals(bm))        # Quade's test: rank the residuals", "  kw <- kruskal.test(rr ~ dat$treatment[!is.na(dat$y)]); kw   # (rows with a missing y are left out)", "  results$p_rank <- kw$p.value",
-        "  g <- droplevels(dat$treatment[!is.na(dat$y)])",
-        "  if (kw$p.value < alpha) { print(dunn_test(rr, g, \"holm\"))                        # Dunn test, Holm adjustment",
+        "  rr <- rank(residuals(bm))        # Quade's test: rank the residuals",
+        "  g <- droplevels(dat$treatment[!is.na(dat$y)])   # (rows with a missing y are left out)",
+        "  kw <- kruskal.test(rr ~ g); kw",
+        "  # The lecture tests the ranked residuals with a permutation test (coin::oneway_test, 10,000 resamples). The same, in base R:",
+        "  set.seed(1); perm <- replicate(10000, kruskal.test(sample(rr) ~ g)$statistic)",
+        "  p_perm <- (1 + sum(perm >= kw$statistic - 1e-9)) / (10000 + 1)",
+        "  cat(sprintf(\"Permutation p-value = %.4f (chi-square approximation: %.4f)\\n\", p_perm, kw$p.value))",
+        "  results$p_rank <- p_perm",
+        "  if (p_perm < alpha) { print(dunn_test(rr, g, \"holm\"))                          # Dunn test, Holm adjustment",
         "    print(pairwise.wilcox.test(rr, g, p.adjust.method = \"bonferroni\")) }             # Wilcoxon rank-sum test, Bonferroni adjustment")
   } else if (fact) {
     need("tukey")
@@ -322,9 +333,24 @@ ps_solution_script <- function(m, s = NULL, test = NULL, ph = NULL, hyp = NULL) 
                                                   "  rk_tab <- data.frame(effect = rn2, H = H, df = ar[, \"Df\"], p = Hp)[rn2 != \"Residuals\", ]")
     else add("  rn2 <- trimws(rownames(ar)); H <- 12 * ar[, \"Sum Sq\"] / (mblk * Tn * (Tn + 1)) / corr; Hp <- pchisq(H, ar[, \"Df\"], lower.tail = FALSE)",
              "  rk_tab <- data.frame(effect = rn2, H = H, df = ar[, \"Df\"], p = Hp)[rn2 != \"Residuals\", ]")
+    if (kind == "fact" && !isTRUE(st$cpool) && !isTRUE(st$pool) && !isTRUE(st$unrep)) {
+      need("dunn")
+      add("  # The lecture tests every effect with the Kruskal-Wallis test on its groups: the levels of a factor, the combinations of the factors for an interaction",
+          "  # (kruskal.test(Y ~ interaction(A, B))). An interaction needs at least 2 observations per combination; otherwise the rank-ANOVA row above is kept.",
+          "  for (i in seq_len(nrow(rk_tab))) { fs_ <- strsplit(rk_tab$effect[i], \":\", fixed = TRUE)[[1]]; g_ <- interaction(dat[fs_], drop = TRUE)",
+          "    if (length(fs_) == 1 || all(table(g_) >= 2)) { kt <- kruskal.test(rk ~ g_); rk_tab$H[i] <- unname(kt$statistic); rk_tab$df[i] <- nlevels(g_) - 1; rk_tab$p[i] <- kt$p.value } }")
+    }
+    if (kind %in% c("factl", "factg")) add("  # The lecture uses permutation p-values for each effect: shuffle the ranked residuals and recompute H (the app uses 10,000 resamples; 2,000 keep this script quick).",
+        "  set.seed(1); B <- 2000", sprintf("  Hperm <- replicate(B, { rp <- sample(rk); a2 <- summary(aov(rp ~ %s, data = dat[!is.na(dat$y), ]))[[1]]; a2[, \"Sum Sq\"] / MST })", drop_nuis(frm_blk)),
+        "  keep <- rn2 != \"Residuals\"; rk_tab$p_chisq <- rk_tab$p",
+        "  rk_tab$p <- (1 + rowSums(Hperm[keep, , drop = FALSE] >= H[keep] - 1e-9)) / (B + 1)   # permutation p-value")
     add(sprintf("  rk_tab <- rk_tab[match(%s, rk_tab$effect), ]   # in the order A, B, ..., AB, AC, ...", ps_rvec(unname(eterms))),
         "  print(rk_tab); results$p_rank <- setNames(rk_tab$p, rk_tab$effect)",
         "  cat(\"Effects with p < alpha:\", paste(rk_tab$effect[rk_tab$p < alpha], collapse = \", \"), \"\\n\")")
+    if (kind == "fact" && !isTRUE(st$cpool) && !isTRUE(st$pool) && !isTRUE(st$unrep))
+      add("  # Dunn's test after each significant effect (Holm is recommended in the lecture; Bonferroni is the stricter option)",
+          "  for (e in rk_tab$effect[rk_tab$p < alpha]) { g_ <- interaction(dat[strsplit(e, \":\", fixed = TRUE)[[1]]], drop = TRUE); cat(\"\\n== Dunn test for\", e, \"==\\n\")",
+          "    print(dunn_test(dat$y, g_, \"holm\")); print(dunn_test(dat$y, g_, \"bonferroni\")) }")
   }
   add("}", "", "# Conclusion: compare each p-value in `results` with alpha, as in steps 6 and 13.",
       "print(results)")

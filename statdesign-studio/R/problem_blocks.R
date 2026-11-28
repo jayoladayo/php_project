@@ -157,6 +157,20 @@ ps_info_block <- function(kind, st, meta, s) {
 
 # ---------- Tests (step 5 and the non-parametric restart) ----------
 
+# The permutation test of the lecture's Quade procedure (coin::oneway_test with 10,000 resamples on the ranked residuals): the Kruskal-Wallis
+# statistic H of the ranks is recomputed for B random re-assignments of the ranks to the treatments. p = (1 + #{H* >= H}) / (B + 1), and the
+# critical value is the (1 - alpha) quantile of the permutation distribution, so the p-value and the rejection region always agree.
+PS_PERM_B <- 10000L
+ps_perm_kw <- function(rr, g, alpha = 0.05, B = PS_PERM_B, seed = 1) {
+  g <- droplevels(as.factor(g)); gi <- as.integer(g); k <- nlevels(g); n <- tabulate(gi, k); N <- length(rr)
+  ties <- table(rr); cf <- 1 - sum(ties^3 - ties) / (N^3 - N)
+  Hf <- function(x) (12 / (N * (N + 1)) * sum(rowsum(x, gi)^2 / n) - 3 * (N + 1)) / cf
+  obs <- Hf(rr); old <- if (exists(".Random.seed", envir = globalenv())) get(".Random.seed", envir = globalenv())
+  set.seed(seed); H <- vapply(seq_len(B), function(b) Hf(rr[sample.int(N)]), 0)
+  if (!is.null(old)) assign(".Random.seed", old, envir = globalenv())
+  list(stat = obs, null = H, p = (1 + sum(H >= obs - 1e-9)) / (B + 1), crit = unname(stats::quantile(H, 1 - alpha, type = 1)), B = B)
+}
+
 # Wilcoxon rank-sum test for every pair of treatments, Bonferroni adjusted (used after Quade's test).
 ps_wilcox_pairs <- function(rr, g, alpha) {
   w <- pairwise_wilcox(rr, g, FALSE, "bonferroni")
@@ -203,7 +217,11 @@ ps_run_block <- function(kind, test, st, meta, s) {
                  df = k - 1, dist = "chisq", about = "Ranks the responses within each block.")
     t$df1 <- k - 1
     nem <- nemenyi_friedman(m$y, m$treatment, m$block); nem$signif <- nem$p < a
-    out <- c(out, list(t = t, d = m, centre = stats::setNames(as.numeric(tapply(R, m$treatment, mean)), levels(m$treatment)), np_ph = nem,
+    # Wilcoxon signed-rank test on every pair of treatments across the blocks (paired), Bonferroni adjusted (lecture slides 299 and 314)
+    mo <- m[order(m$treatment, m$block), ]
+    wsr <- pairwise_wilcox(mo$y, mo$treatment, TRUE, "bonferroni"); cen <- stats::setNames(as.numeric(tapply(R, m$treatment, mean)), levels(m$treatment))
+    wsr$diff <- unname(cen[wsr$j] - cen[wsr$i]); wsr$stat <- NA_real_; wsr$signif <- !is.na(wsr$p) & wsr$p < a
+    out <- c(out, list(t = t, d = m, centre = cen, np_ph = nem, np_ph_w = wsr,
                        formula = c(if (length(dropped)) sprintf("Blocks with a missing value are left out (%s), as the Friedman test needs every treatment in every block.", paste(dropped, collapse = ", ")),
                                    sprintf("Rank the %d treatments within each of the b = %d blocks, then add the ranks of each treatment: %s", k, b,
                                            paste(sprintf("R(%s) = %s", names(Ri), ps_fmt(Ri, 5)), collapse = ",  ")),
@@ -218,17 +236,18 @@ ps_run_block <- function(kind, test, st, meta, s) {
     bm <- stats::lm(stats::as.formula(paste("y ~", paste(bl, collapse = " + "))), data = d)
     rr <- rank(stats::residuals(bm)); g <- d$treatment
     kw <- stats::kruskal.test(rr ~ g); k <- nlevels(g)
-    perm <- tryCatch({ set.seed(1); ot <- coin::oneway_test(rr ~ g, data = data.frame(rr = rr, g = g), distribution = coin::approximate(nresample = 10000)); as.numeric(coin::pvalue(ot)) },
-                     error = function(e) NA_real_)
-    t <- mk_test("quade", "Quade's test", "nonpar", "H", kw$statistic, kw$p.value, NULL, NA, df = k - 1, dist = "chisq",
-                 about = "Removes the blocking factors, ranks the residuals and compares the treatments.")
+    pm <- ps_perm_kw(rr, g, a)
+    t <- mk_test("quade", "Quade's test", "nonpar", "H", kw$statistic, pm$p, NULL, NA, df = k - 1, dist = "perm",
+                 about = "Removes the blocking factors, ranks the residuals and compares the treatments with a permutation test.")
     t$df1 <- k - 1
     dn <- dunn_test(rr, g, "holm"); dn$signif <- dn$p < a
     wr <- ps_wilcox_pairs(rr, g, a)
-    out <- c(out, list(t = t, d = d, centre = stats::setNames(as.numeric(tapply(rr, g, mean)), levels(g)), np_ph = dn, np_ph_w = wr, perm_p = perm,
+    out <- c(out, list(t = t, d = d, centre = stats::setNames(as.numeric(tapply(rr, g, mean)), levels(g)), np_ph = dn, np_ph_w = wr, perm_p = pm$p, chisq_p = kw$p.value, perm_dist = pm$null, perm_crit = pm$crit,
                        formula = c(sprintf("Quade's test: fit the blocking factors only (y ~ %s) and rank the N = %d residuals.", paste(vapply(bl, function(x) ps_lab(meta, x), ""), collapse = " + "), length(rr)),
                                    sprintf("H = 12 / (N(N + 1)) × Σ Rᵢ²/nᵢ − 3(N + 1) on the ranked residuals = %s,   df = k − 1 = %d", ps_fmt(unname(kw$statistic), 5), k - 1),
-                                   if (is.finite(perm)) sprintf("Permutation p-value (10,000 resamples, as in the class script): %s", ps_p(perm))),
+                                   sprintf("Permutation test (as in the lecture): the ranks are shuffled among the treatments %s times and H is recomputed each time; p = (1 + number of H* ≥ H) / (B + 1) = %s, critical value (the %g%% point of the permutation distribution) = %s.",
+                                           format(pm$B, big.mark = ","), ps_p(pm$p), 100 * (1 - a), ps_fmt(pm$crit, 4)),
+                                   sprintf("For comparison, the χ² approximation with k − 1 = %d df gives p = %s.", k - 1, ps_p(kw$p.value))),
                        rank_table = data.frame(Treatment = levels(g), Median = ps_fmt(tapply(d$y, g, stats::median)),
                                                `Mean rank of the residuals` = ps_fmt(tapply(rr, g, mean), 4), check.names = FALSE),
                        rank_title = "Ranks of the residuals by treatment"))

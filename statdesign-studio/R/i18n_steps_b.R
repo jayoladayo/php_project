@@ -89,6 +89,10 @@ ar_tpl(
   "No effect is significant at α = %s, so no post-hoc analysis is carried out." = "لا أثر دالّ عند α = $1، فلا يُجرى تحليل بعدي.",
   "H0 was not rejected (%s ≥ α = %s), so no post-hoc analysis is carried out." = "لم تُرفض H0 ($1 ≥ α = $2)، فلا يُجرى تحليل بعدي.",
   "H0: the residuals come from a normal distribution. p ≥ %s means no evidence against normality." = "H0: البواقي مأخوذة من توزيع طبيعي. القيمة p ≥ $1 تعني عدم وجود دليل ضد الطبيعية.",
-  "H0: the residuals have constant variance (Breusch-Pagan test: the squared residuals regressed on %s). p ≥ %s means the spread can be treated as constant." = "H0: للبواقي تباين ثابت (اختبار بروش-باغان: مربعات البواقي منحدرة على $1). القيمة p ≥ $2 تعني أنه يمكن اعتبار التشتت ثابتًا."
+  "H0: the residuals have constant variance (Breusch-Pagan test: the squared residuals regressed on %s). p ≥ %s means the spread can be treated as constant." = "H0: للبواقي تباين ثابت (اختبار بروش-باغان: مربعات البواقي منحدرة على $1). القيمة p ≥ $2 تعني أنه يمكن اعتبار التشتت ثابتًا.",
+  "H0: the residuals come from a normal distribution. p ≥ %s means no evidence against normality. The Shapiro-Wilk test decides; the Anderson-Darling, Kolmogorov-Smirnov and Lilliefors tests of the lecture are shown for comparison (the last two on the standardized residuals)." =
+    "H0: البواقي مأخوذة من توزيع طبيعي. القيمة p ≥ $1 تعني عدم وجود دليل ضد الطبيعية. يحسم اختبار شابيرو-ويلك؛ وتُعرض اختبارات أندرسون-دارلينغ وكولموغوروف-سميرنوف وليليفورز الواردة في المحاضرة للمقارنة (الأخيران على البواقي المعيارية).",
+  "H0: the residuals have constant variance (Breusch-Pagan test: the squared residuals regressed on %s). p ≥ %s means the spread can be treated as constant. The Breusch-Pagan test decides; Levene's test of the lecture is shown for comparison." =
+    "H0: للبواقي تباين ثابت (اختبار بروش-باغان: مربعات البواقي منحدرة على $1). القيمة p ≥ $2 تعني أنه يمكن اعتبار التشتت ثابتًا. يحسم اختبار بروش-باغان؛ ويُعرض اختبار ليفين الوارد في المحاضرة للمقارنة."
 )
 }

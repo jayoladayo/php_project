@@ -101,9 +101,9 @@ PS_MODES$twok <- list(title = "2^k Factorial", kinds = "fact",
 
 PS_MODES$split <- list(title = "Split-Plot", kinds = "split",
   roles = c("response", "treatment", "factorB", "factorC", "factorD", "factorE", "block"),
-  labels = list(treatment = "Factor A", factorB = "Factor B", factorC = "Factor C (optional)", factorD = "Factor D (optional)", factorE = "Factor E (optional)", block = "Replicate or block (leave (none) for a 2^k with one observation per combination)"),
+  labels = list(treatment = "Factor A", factorB = "Factor B", factorC = "Factor C (optional)", factorD = "Factor D (optional)", factorE = "Factor E (optional)", block = "Replicate, block or whole-plot ID (e.g. the classroom); leave (none) for a 2^k with one observation per combination"),
   sub = "Split-plot designs: whole-plot factors (hard to change) and subplot factors (changed inside a whole plot), each effect tested against the error of its own stratum, then the rank-transform ANOVA if an assumption fails.",
-  need = "A split-plot needs a Response, two or more factor columns (tick below which of them are the whole-plot factors; the others are subplot factors) and, for a replicated design, a Block (replicate) column with every combination once per block. An unreplicated 2^k split-plot has no Block and exactly two levels per factor.")
+  need = "A split-plot needs a Response, two or more factor columns (tick below which of them are the whole-plot factors; the others are subplot factors) and, for a replicated design, a Block column: either the replicates (every whole-plot treatment once in each block) or the whole plots themselves (a classroom, a reactor: each belongs to one whole-plot treatment, as in the lecture's example), with every subplot treatment once in each. An unreplicated 2^k split-plot has no Block and exactly two levels per factor.")
 
 problems_ui <- function(id, mode = NULL) {
   ns <- NS(id); md <- if (!is.null(mode)) PS_MODES[[mode]]
@@ -779,7 +779,10 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
               plot_box("pl_fbox", "Boxplots by treatment combination", 280)),
           eff2k, plan_ui(kind, info()$suggest)))
       }
-      if (kind %in% PS_BLOCK_KINDS) return(tagList(facts, data_block(m, "The data"), plan_ui(kind, info()$suggest)))
+      box4 <- div(class = "col", style = "gap:8px", h3(class = "ct", "Plot of the data"),
+                  p(class = "small", style = "margin:0", "As in the lecture, look at the data before testing: the boxplot of the response for each treatment shows the centre and the spread. Diamond: the mean."),
+                  plot_box("pl_box4", "Boxplot of the response by treatment", 280))
+      if (kind %in% PS_BLOCK_KINDS) return(tagList(facts, data_block(m, "The data"), box4, plan_ui(kind, info()$suggest)))
       norm_card <- if (!is.null(inf$normality)) div(class = "kcard soft ps-card-s", h3(class = "ct", "Normality"),
         tbl(transform(inf$normality, W = ps_fmt(W, 4), p = ps_p(p))),
         p(class = "small", style = "margin:8px 0 0", if (inf$stated) "The problem states the population is normal." else sprintf("Shapiro-Wilk at α = %s: p ≥ α means no evidence against normality.", format(a))))
@@ -816,6 +819,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
             div(class = "col", style = "gap:14px", facts, if (kind %in% c("two", "paired")) ind_card),
             div(class = "col", style = "gap:14px", norm_card, ev_card)),
         data_block(m, "The data"),
+        if (kind == "k") box4,
         verdict)
     })
 
@@ -857,7 +861,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
             tile("Test", r$t$name), tile("Effects tested", as.character(nrow(eff)), paste(eff$code, collapse = ", ")),
             tile("Significant effects", if (length(sg)) paste(sg, collapse = ", ") else "None", sprintf("at α = %s", format(r$alpha))),
             if (identical(r$kind, "split")) tile("Error df (whole plot · subplot)", sprintf("%d · %d", r$an$wp$df, r$an$sp$df), sprintf("MS = %s · %s%s", ps_fmt(r$an$wp$ms, 5), ps_fmt(r$an$sp$ms, 5), if (anova_t) "" else " (on the ranks)"))
-            else tile(if (anova_t) "Error df" else "Statistic", if (anova_t) as.character(r$an$dfe) else sprintf("%s per effect", r$stat_name), if (anova_t) sprintf("MS_E = %s", ps_fmt(r$an$mse, 5)) else "χ² distribution")),
+            else tile(if (anova_t) "Error df" else "Statistic", if (anova_t) as.character(r$an$dfe) else sprintf("%s per effect", r$stat_name), if (anova_t) sprintf("MS_E = %s", ps_fmt(r$an$mse, 5)) else if (identical(r$test, "quadef")) "permutation test" else "χ² distribution")),
         tags$details(class = "ps-calc", tags$summary(icon("chev", 14), "How the statistics are computed", span(class = "small", "show the calculation")), div(class = "am-formula", lapply(r$formula, div))),
         if (!is.null(r$anova_df)) div(class = "col", style = "gap:6px", h3(class = "ct", "ANOVA table"), tbl(r$anova_df),
             p(class = "small", style = "margin:0", if (identical(r$kind, "split") && length(r$pooled)) sprintf("There is one observation per combination, so there is no pure error. Each stratum has its own error line, which pools the effects you put into that error in step 4 (%s); every whole-plot effect is tested against the whole-plot error and every effect that contains a subplot factor against the subplot error.", paste(r$pooled, collapse = ", "))
@@ -1040,14 +1044,14 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
       pn <- ps_param_name(kind, cur$test)
       tagList(
         sec("Normality", a$normal_ok, tbl(a$normality),
-            p(class = "small", sprintf("H0: the residuals come from a normal distribution. p ≥ %s means no evidence against normality.", format(al))),
+            p(class = "small", sprintf("H0: the residuals come from a normal distribution. p ≥ %s means no evidence against normality. The Shapiro-Wilk test decides; the Anderson-Darling, Kolmogorov-Smirnov and Lilliefors tests of the lecture are shown for comparison (the last two on the standardized residuals).", format(al))),
             div(class = "grid g2", plot_box("pl_qq", "Normal QQ plot of the residuals"), plot_box("pl_hist", "Histogram of the residuals"))),
         sec("Constant variance of the residuals", a$var_ok,
             if (isTRUE(a$welch)) note(kind = "i", ic = "info", "Not required: the Welch ANOVA does not assume equal variances, so this check does not apply. The plots are shown for reference.")
-            else tagList(tbl(a$variance), p(class = "small", sprintf("H0: the residuals have constant variance (Breusch-Pagan test: the squared residuals regressed on %s). p ≥ %s means the spread can be treated as constant.",
+            else tagList(tbl(a$variance), p(class = "small", sprintf("H0: the residuals have constant variance (Breusch-Pagan test: the squared residuals regressed on %s). p ≥ %s means the spread can be treated as constant. The Breusch-Pagan test decides; Levene's test of the lecture is shown for comparison.",
                                                                     if (ps_is_fact(kind)) "the fitted values; with a term for every combination and two replicates, the usual version would reject whatever the data" else "the model terms", format(al)))),
             div(class = "grid g2", plot_box("pl_rvf", "Residuals versus fitted values"), plot_box("pl_box", "Spread of each treatment"))),
-        sec("Independence", a$indep_ok, tbl(a$independence),
+        sec("Independence", a$indep_ok, tbl(a$independence), p(class = "small", "The Breusch-Godfrey test decides; the Durbin-Watson test of the lecture is shown for comparison."),
             p(class = "small", if (identical(kind, "split")) "H0: the whole-plot residuals are independent (no correlation between consecutive whole plots). The subplots of one whole plot share its error, so they are correlated by design; independence is checked on the whole plots, in the order they are listed."
               else if (ps_is_fact(kind)) "H0: the residuals are independent (no correlation between consecutive observations). The observations are listed replicate by replicate: every combination once, then the next replicate." else "H0: the residuals are independent (no correlation between consecutive observations, in the order the data are listed)."),
             plot_box("pl_ord", "Residuals in the order listed", 210)),
@@ -1062,7 +1066,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
                  p(sprintf("The %s assumes %s, and the check above says this is not reasonable here, so its result cannot be trusted. The process starts again for the %s, which %s: new hypotheses about the medians, the significance level, the information, the test, the decision and the post-hoc.",
                            pn, paste(tolower(a$failed), collapse = " and "), ps_np_name(kind), np_about(kind)))))
     })
-    output$pl_qq <- renderPlot({ a <- asm(); plot_qq_vec(a$targets[[1]], "Residuals") }, bg = "transparent", res = 88)
+    output$pl_qq <- renderPlot({ a <- asm(); plot_qq_resid(a$std_res) }, bg = "transparent", res = 88)
     output$pl_hist <- renderPlot({ a <- asm(); plot_hist(a$targets[[1]], "Residuals") }, bg = "transparent", res = 88)
     output$pl_ord <- renderPlot({ ps_plot_order(asm()$ord_fit %||% asm()$ind_fit, asm()$ord_label %||% "Observation order (as recorded)") }, bg = "transparent", res = 88)
     output$pl_fmain <- renderPlot({ req(ps_is_fact(cur$kind)); ps_plot_fact_main(cur$st, cur$meta) }, bg = "transparent", res = 88)
@@ -1071,6 +1075,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
     output$pl_fqq <- renderPlot({ req(ps_is_fact(cur$kind), ps_fact_2level(cur$st)); ps_plot_fact_qq(cur$st, cur$meta) }, bg = "transparent", res = 88)
     output$pl_fbox <- renderPlot({ req(ps_is_fact(cur$kind)); ps_plot_data(cur$kind, cur$st, cur$meta) }, bg = "transparent", res = 88)
     output$pl_box <- renderPlot({ ps_plot_data(cur$kind, cur$st, cur$meta) }, bg = "transparent", res = 88)
+    output$pl_box4 <- renderPlot({ req(cur$kind, cur$st); ps_plot_data(cur$kind, cur$st, cur$meta) }, bg = "transparent", res = 88)
     output$pl_rvf <- renderPlot({ ps_plot_rvf(asm()$ind_fit) }, bg = "transparent", res = 88)
 
     # ---------- Steps 9-11: the non-parametric restart ----------
@@ -1124,9 +1129,9 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
         factb = c("A factorial experiment in blocks and an ANOVA assumption fails, so the Friedman test is used for each factor and each interaction.",
                   "The treatment combinations are ranked within each block, so block-to-block differences cannot affect the result, and the rank sums give the statistic of each effect."),
         factl = , factg = c(sprintf("A %s and an ANOVA assumption fails, so Quade's test is used for each factor and each interaction.", tolower(PS_KIND_LABEL[[kind]])),
-                            "The row and column (and Greek-letter) effects are removed, the residuals are ranked, and each effect is tested on the ranks with a χ² statistic (permutation p-values are shown as well)."),
+                            "The row and column (and Greek-letter) effects are removed, the residuals are ranked, and each effect is tested on the ranks with a permutation test, as in the lecture (the χ² p-values are shown for comparison)."),
         c(sprintf("A %s and an ANOVA assumption fails, so Quade's test is used.", tolower(PS_KIND_LABEL[[kind]])),
-          "Quade's test: fit the blocking factors only, rank the residuals, and compare the treatments through these ranks (the Kruskal-Wallis statistic, with the permutation p-value shown as well). Dunn's test with the Holm adjustment, or the Wilcoxon rank-sum test with the Bonferroni adjustment, then finds which treatments differ."))
+          "Quade's test: fit the blocking factors only, rank the residuals, and compare the treatments through these ranks with a permutation test, as in the lecture (the χ² p-value is shown for comparison). Dunn's test with the Holm adjustment, or the Wilcoxon rank-sum test with the Bonferroni adjustment, then finds which treatments differ."))
       tagList(
         div(class = "grid g2 ps-info",
             div(h3(class = "ct", "What we know"), div(style = "margin-top:6px", lapply(seq_len(nrow(facts)), function(i) div(class = "kv-row ps-fact", span(facts$What[i]), span(facts$Information[i]))))),
@@ -1652,7 +1657,7 @@ ps_guess_roles_mode <- function(df, mode, paired = FALSE) {
     twok = { cand <- pool[vapply(pool, function(cn) { u <- unique(trimws(as.character(df[[cn]]))); length(u[!is.na(u) & nzchar(u)]) == 2 }, TRUE)]
              cand <- cand[!grepl("rep|run|order|block", tolower(cand))]
              fk <- c("treatment", "factorB", "factorC", "factorD", "factorE"); for (i in seq_len(min(5, length(cand)))) out[[fk[i]]] <- cand[i] },
-    split = { out$block <- take("^block|^rep|^day|^shift|^replicate")
+    split = { out$block <- take("^block|^rep|^day|^shift|^replicate|^class|whole|^plot|^reactor|^field|^unit")
               cand <- pool[!grepl("run|order|std|standard", tolower(pool)) & vapply(pool, function(cn) { u <- unique(trimws(as.character(df[[cn]]))); u <- u[!is.na(u) & nzchar(u)]; length(u) >= 2 && length(u) <= 8 }, TRUE)]
               cand <- setdiff(cand, out$block); fk <- c("treatment", "factorB", "factorC", "factorD", "factorE"); for (i in seq_len(min(5, length(cand)))) out[[fk[i]]] <- cand[i] },
     fact = { out$treatment <- nextcol(); out$factorB <- nextcol()

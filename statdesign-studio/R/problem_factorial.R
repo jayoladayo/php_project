@@ -133,12 +133,13 @@ ps_fact_model_text <- function(kind, st) {
           else sprintf("y = μ + %s + all the interactions (two-factor up to the %d-factor interaction) + ε", mainsum, n)
   switch(kind, fact = core, factb = paste(core, "plus a block effect"), factl = paste(core, "plus row and column effects"),
          factg = paste(core, "plus row, column and Greek-letter effects"),
-         split = if (isTRUE(st$cpool)) core else "yᵢⱼₖ = μ + τᵢ (block) + αⱼ (whole-plot factor) + (τα)ᵢⱼ (whole-plot error) + βₖ (subplot factor) + (αβ)ⱼₖ + εᵢⱼₖ (subplot error)")
+         split = if (isTRUE(st$cpool)) core else if (isTRUE(st$split_nested)) "yᵢⱼₖ = μ + αᵢ (whole-plot factor) + Wₖ₍ᵢ₎ (whole plot within αᵢ: the whole-plot error) + βⱼ (subplot factor) + (αβ)ᵢⱼ + εᵢⱼₖ (subplot error)"
+                 else "yᵢⱼₖ = μ + τᵢ (block) + αⱼ (whole-plot factor) + (τα)ᵢⱼ (whole-plot error) + βₖ (subplot factor) + (αβ)ⱼₖ + εᵢⱼₖ (subplot error)")
 }
 
 ps_info_fact <- function(kind, st, meta, s) {
   d <- st$d; f <- st$ffacs; nf <- length(f); lv <- vapply(f, function(r) nlevels(d[[r]]), 0L)
-  ncell <- prod(lv); r <- unique(st$cellreps)
+  ncell <- prod(lv); r <- unique(st$cellreps); nested <- isTRUE(st$split_nested)
   flab <- function(r) ucfirst(ps_lab(meta, r))
   design <- switch(kind,
     fact = sprintf("Factorial design in a completely randomized layout: the %d factors are crossed, so every combination of their levels is a treatment%s.", nf,
@@ -149,20 +150,23 @@ ps_info_fact <- function(kind, st, meta, s) {
     split = sprintf("Split-plot design: %d whole-plot %s (hard to change: a level is set once for a whole plot) and %d subplot %s (changed within each whole plot). There are two errors: the whole-plot error and the subplot error.",
                     length(st$wp), if (length(st$wp) == 1) "factor" else "factors", length(st$sp), if (length(st$sp) == 1) "factor" else "factors"))
   fl <- vapply(seq_along(f), function(i) sprintf("%s · %s: %d levels (%s)", LETTERS[i], flab(f[i]), lv[i], ps_list(levels(d[[f[i]]]), 6)), "")
-  reps <- if (identical(kind, "split") && "block" %in% st$facs) sprintf("%d replicates (blocks): in each one every whole-plot treatment is run once, and each whole plot is split into %d subplots", nlevels(d$block), prod(lv[match(st$sp, f)]))
+  reps <- if (identical(kind, "split") && nested) sprintf("%d whole plots in all, nested in the %d whole-plot treatments; each whole plot is split into %d subplots, one for each subplot treatment", nlevels(d$block), nlevels(d$.wpc), prod(lv[match(st$sp, f)]))
+          else if (identical(kind, "split") && "block" %in% st$facs) sprintf("%d replicates (blocks): in each one every whole-plot treatment is run once, and each whole plot is split into %d subplots", nlevels(d$block), prod(lv[match(st$sp, f)]))
           else if (isTRUE(st$pool)) "1 observation per combination (unreplicated): there is no pure error, so some effects must be put into the error. Choose them below, from the plots."
           else if (isTRUE(st$unrep)) "1 observation per combination: there is no replicate, so the interaction cannot be separated from error."
           else if (kind == "factb") sprintf("%d (one per block)", nlevels(d$block))
           else if (length(r) == 1) sprintf("%d per combination (balanced)", r) else sprintf("%d to %d per combination (unbalanced; sequential sums of squares)", min(r), max(r))
-  nuis <- intersect(c("block", "row", "column", "greek"), st$facs)
+  nuis <- intersect(c("block", "row", "column", "greek"), st$facs); nested <- isTRUE(st$split_nested)
   rows <- list(c("Design", design), c("Response", sprintf("%s (%s%s)", st$roles$response, ps_lab(meta, "response"), if (nzchar(meta$labels$unit %||% "")) paste0(", ", meta$labels$unit) else "")),
                c("Factors", paste(fl, collapse = "; ")),
                c("Treatment combinations", sprintf("%s = %d", paste(lv, collapse = " × "), ncell)), c("Replicates", reps))
-  if (length(nuis)) rows[[length(rows) + 1]] <- c("Blocking factors", paste(vapply(nuis, function(k) sprintf("%s: %d levels", flab(k), nlevels(d[[k]])), ""), collapse = "; "))
+  if (length(nuis) && nested) rows[[length(rows) + 1]] <- c("Whole plots", sprintf("%s: %d whole plots, each assigned to one whole-plot treatment (%d per treatment)", flab("block"), nlevels(d$block), round(nlevels(d$block) / nlevels(d$.wpc))))
+  else if (length(nuis)) rows[[length(rows) + 1]] <- c("Blocking factors", paste(vapply(nuis, function(k) sprintf("%s: %d levels", flab(k), nlevels(d[[k]])), ""), collapse = "; "))
   if (identical(kind, "split")) {
     rows[[length(rows) + 1]] <- c("Whole-plot factors", paste(vapply(st$wp, function(r) sprintf("%s (%s)", flab(r), LETTERS[match(r, f)]), ""), collapse = ", "))
     rows[[length(rows) + 1]] <- c("Subplot factors", paste(vapply(st$sp, function(r) sprintf("%s (%s)", flab(r), LETTERS[match(r, f)]), ""), collapse = ", "))
-    rows[[length(rows) + 1]] <- c("Errors", if ("block" %in% st$facs) "Whole-plot error = blocks × whole-plot treatments (tests the whole-plot factors). Subplot error = the within-whole-plot residual (tests the subplot factors and their interactions with the whole-plot factors)."
+    rows[[length(rows) + 1]] <- c("Errors", if (nested) "Whole-plot error = whole plots within the whole-plot treatments (tests the whole-plot factors). Subplot error = the within-whole-plot residual (tests the subplot factors and their interactions with the whole-plot factors)."
+                                          else if ("block" %in% st$facs) "Whole-plot error = blocks × whole-plot treatments (tests the whole-plot factors). Subplot error = the within-whole-plot residual (tests the subplot factors and their interactions with the whole-plot factors)."
                                           else "No pure error: in each stratum, the effects put into the error (chosen below) form that stratum's error.")
   }
   rows[[length(rows) + 1]] <- c("Observations", as.character(st$n))
@@ -179,12 +183,12 @@ ps_info_fact <- function(kind, st, meta, s) {
 
 # ---------- The tests ----------
 
-ps_fact_effects_df <- function(eff, np_stat = NULL) {
+ps_fact_effects_df <- function(eff, np_stat = NULL, perm = FALSE) {
   stat <- if (is.null(np_stat)) "F0" else np_stat
   out <- data.frame(Effect = sprintf("%s (%s)", eff$label, eff$code), stat = ps_fmt(eff$stat, 5),
                     df = if (is.null(np_stat)) paste0(eff$df, ", ", eff$df2) else as.character(eff$df),
                     crit = ps_fmt(eff$crit, 4), p = ps_p(eff$p), Result = ifelse(eff$p < eff$alpha, "Significant", "Not significant"), stringsAsFactors = FALSE)
-  names(out) <- c("Effect", stat, "df", if (is.null(np_stat)) "F critical" else "χ² critical", "P-value", "Result")
+  names(out) <- c("Effect", stat, "df", if (is.null(np_stat)) "F critical" else if (perm) "Critical value (permutation)" else "χ² critical", if (perm) "P-value (permutation)" else "P-value", "Result")
   out
 }
 
@@ -200,7 +204,7 @@ ps_run_fact <- function(kind, test, st, meta, s) {
   eff <- out$effects; best <- eff[which.min(eff$p), ]
   ft <- test %in% c("anova", "splitrank")   # tests that are F tests (the rank-transform ANOVA is an F test on the ranks)
   out$p <- best$p; out$reject <- any(eff$p < a)
-  out$dist <- if (ft) "F" else "chisq"; out$df1 <- best$df; out$df2 <- if (ft) best$df2 else NA
+  out$dist <- if (ft) "F" else if (identical(test, "quadef")) "perm" else "chisq"; out$df1 <- best$df; out$df2 <- if (ft) best$df2 else NA
   out$summary_msg <- paste0(if (test == "anova") paste0(ps_param_name(kind), ": ") else paste0(ps_np_short(kind), ": "),
                             paste(sprintf("%s %s", eff$code, ps_pe(eff$p)), collapse = ";  "), ".")
   out
@@ -293,24 +297,43 @@ ps_fact_rank <- function(out, kind, test, st, meta) {
     rk <- rank(d$y); mst <- sum((rk - mean(rk))^2) / (N - 1)
     ss <- ps_fact_ss(rk, d, fm_y); H <- ss[, "Sum Sq"] / mst; names(H) <- rownames(ss)
     units <- d; units$score <- rk; extra$units <- units; extra$N <- N
+    # The lecture (slides 150-151, 94, 100, 169): a Kruskal-Wallis test on the groups of every effect, the levels of a factor for a main effect and
+    # the combinations of the factors for an interaction (kruskal.test(Y ~ interaction(A, B))). With one observation per combination the combinations
+    # cannot be compared this way, so the interaction is then taken from the rank ANOVA (the sum of squares of the interaction on the ranks).
+    direct <- lapply(stats::setNames(codes, codes), function(cd) { e <- ef[[cd]]; grp <- interaction(d[e$roles], drop = TRUE)
+      ok <- nlevels(grp) > 1 && (length(e$roles) == 1 || (!isTRUE(unrep) && !isTRUE(out$pool) && all(table(grp) >= 2)))
+      if (!ok) return(NULL); kt <- stats::kruskal.test(rk, grp); list(H = unname(kt$statistic), df = nlevels(grp) - 1, groups = nlevels(grp)) })
+    extra$direct <- direct
+    inter <- Filter(function(cd) !ef[[cd]]$main && !is.null(direct[[cd]]), codes)
     lines <- c(sprintf("Rank all N = %d observations together (ties get the average rank); the variance of the ranks is MS_T = %s.", N, ps_fmt(mst, 6)),
-               "H for an effect = (sum of squares of the ranks for that effect) / MS_T, compared with the χ² distribution with the effect's df.",
-               "For a main effect this is the Kruskal-Wallis statistic H = 12 / (N(N + 1)) Σ Rᵢ²/nᵢ − 3(N + 1) on the levels of that factor (no ties).")
+               "Every effect is tested with the Kruskal-Wallis statistic H = 12 / (N(N + 1)) Σ Rᵢ²/nᵢ − 3(N + 1) (corrected for ties) on the groups of that effect: the levels of a factor for a main effect, the combinations of the factors for an interaction, as in the lecture's R code (kruskal.test(Y ~ interaction(A, B))). H is compared with the χ² distribution with (number of groups − 1) df.",
+               if (length(inter)) { hi <- vapply(inter, function(cd) unname(H[ef[[cd]]$term]), 0); di <- vapply(inter, function(cd) unname(ss[ef[[cd]]$term, "Df"]), 0)
+                 sprintf("An interaction tested this way compares all its combinations together, so it also contains the main effects. For reference, the interaction alone (rank ANOVA): %s.",
+                         paste(sprintf("%s H = %s on %d df, p = %s", inter, ps_fmt(hi, 4), as.integer(di), ps_p(stats::pchisq(hi, di, lower.tail = FALSE))), collapse = ";  ")) })
     rank_src <- list(kind = "obs", score = rk)
   } else if (test == "quadef") {
     bm <- stats::lm(stats::as.formula(paste("y ~", paste(ps_fact_nuis(kind), collapse = " + "))), data = d)
     rk <- rank(stats::residuals(bm)); mst <- sum((rk - mean(rk))^2) / (N - 1)
     ss <- ps_fact_ss(rk, d, fm_y); H <- ss[, "Sum Sq"] / mst; names(H) <- rownames(ss)
     units <- d; units$score <- rk; extra$units <- units; extra$N <- N
-    set.seed(1); B <- 2000; X <- stats::model.matrix(fm_y, data = d); qx <- qr(X); asg <- attr(X, "assign")
+    B <- PS_PERM_B; old <- if (exists(".Random.seed", envir = globalenv())) get(".Random.seed", envir = globalenv()); set.seed(1)
+    X <- stats::model.matrix(fm_y, data = d); qx <- qr(X); asg <- attr(X, "assign")
     termlab <- attr(stats::terms(fm_y), "term.labels")
     cnt <- vapply(seq_len(B), function(b) { q <- qr.qty(qx, sample(rk))[seq_len(qx$rank)]; vapply(seq_along(termlab), function(i) sum(q[asg[qx$pivot[seq_len(qx$rank)]] == i]^2), 0) }, numeric(length(termlab)))
     obs <- vapply(seq_along(termlab), function(i) sum(qr.qty(qx, rk)[seq_len(qx$rank)][asg[qx$pivot[seq_len(qx$rank)]] == i]^2), 0)
-    permp <- stats::setNames(rowMeans(cnt >= obs - 1e-9), termlab)
-    extra$perm <- permp
+    if (!is.null(old)) assign(".Random.seed", old, envir = globalenv())
+    nullH <- cnt / mst; obsH <- obs / mst      # the permutation distribution of H of every effect (the ranks are shuffled among the units)
+    permp <- stats::setNames((1 + rowSums(nullH >= obsH - 1e-9)) / (B + 1), termlab)
+    extra$perm <- permp; extra$perm_B <- B
+    extra$perm_crit <- stats::setNames(apply(nullH, 1, stats::quantile, probs = 1 - a, type = 1, names = FALSE), termlab)
+    extra$perm_null <- stats::setNames(lapply(seq_along(termlab), function(i) nullH[i, ]), termlab)
+    cd_term <- vapply(codes, function(cd) ef[[cd]]$term, "")
     lines <- c(sprintf("Fit the blocking factors only (%s) and rank the N = %d residuals; MS_T = variance of these ranks = %s.", paste(vapply(ps_fact_nuis(kind), function(r) ps_lab(meta, r), ""), collapse = ", "), N, ps_fmt(mst, 6)),
-               "H for an effect = (sum of squares of the ranked residuals for that effect) / MS_T, compared with the χ² distribution (class approach: Quade).",
-               sprintf("Permutation p-values (%d resamples of the ranked residuals): %s", B, paste(sprintf("%s %s", codes, ps_p(permp[vapply(codes, function(cd) ef[[cd]]$term, "")])), collapse = ";  ")))
+               "H for an effect = (sum of squares of the ranked residuals for that effect) / MS_T (class approach: Quade).",
+               sprintf("Permutation test (as in the lecture): the ranked residuals are shuffled among the units %s times and H of each effect is recomputed; p = (1 + number of H* ≥ H) / (B + 1). Permutation p-values: %s",
+                       format(B, big.mark = ","), paste(sprintf("%s %s", codes, ps_p(permp[cd_term])), collapse = ";  ")),
+               sprintf("The critical value of each effect is the %g%% point of its permutation distribution. For comparison, the χ² approximation gives: %s", 100 * (1 - a),
+                       paste(sprintf("%s %s", codes, ps_p(stats::pchisq(H[cd_term], ss[cd_term, "Df"], lower.tail = FALSE))), collapse = ";  ")))
     rank_src <- list(kind = "obs", score = rk)
   } else {
     cells <- interaction(d[st$ffacs], drop = TRUE, lex.order = FALSE)
@@ -333,8 +356,12 @@ ps_fact_rank <- function(out, kind, test, st, meta) {
     data.frame(code = cd, term = e$term, label = e$label, main = e$main, df = df, df2 = NA_real_, ss = ss[e$term, "Sum Sq"], ms = NA_real_, stat = unname(H[e$term]),
                p = stats::pchisq(unname(H[e$term]), df, lower.tail = FALSE), crit = stats::qchisq(1 - a, df), alpha = a, stringsAsFactors = FALSE) }))
   rownames(eff) <- NULL
+  perm <- identical(test, "quadef")
+  if (identical(test, "kwf")) for (i in seq_len(nrow(eff))) { dd <- extra$direct[[eff$code[i]]]
+    if (!is.null(dd)) { eff$stat[i] <- dd$H; eff$df[i] <- dd$df; eff$p[i] <- stats::pchisq(dd$H, dd$df, lower.tail = FALSE); eff$crit[i] <- stats::qchisq(1 - a, dd$df) } }
+  if (perm) { eff$chisq_p <- eff$p; eff$p <- unname(extra$perm[eff$term]); eff$crit <- unname(extra$perm_crit[eff$term]) }
   best <- eff[which.min(eff$p), ]
-  t <- mk_test(test, ps_np_name(kind), "nonpar", stat_name, best$stat, best$p, NULL, NA, df = best$df, dist = "chisq", about = "Rank test for each effect.")
+  t <- mk_test(test, ps_np_name(kind), "nonpar", stat_name, best$stat, best$p, NULL, NA, df = best$df, dist = if (perm) "perm" else "chisq", about = "Rank test for each effect.")
   t$df1 <- best$df
   # mean-rank tables: one per main effect, plus the combinations
   src <- if (test == "friedmanf") extra$cells else extra$units
@@ -342,7 +369,7 @@ ps_fact_rank <- function(out, kind, test, st, meta) {
     g <- src[[e$roles]]; sc <- src$score
     if (test == "friedmanf") data.frame(Level = levels(g), `Combinations` = as.integer(table(g)), `Rank sum` = ps_fmt(tapply(sc, g, sum), 6), `Mean rank` = ps_fmt(tapply(sc, g, sum) / (extra$m * as.integer(table(g))), 4), check.names = FALSE)
     else data.frame(Level = levels(g), n = as.integer(table(g)), `Rank sum` = ps_fmt(tapply(sc, g, sum), 6), `Mean rank` = ps_fmt(tapply(sc, g, mean), 4), check.names = FALSE) })
-  c(out, list(t = t, effects = eff, effects_df = ps_fact_effects_df(eff, stat_name), formula = lines, rank_tables = rt, rank = c(extra, list(src = src, test = test)),
+  c(out, list(t = t, effects = eff, effects_df = ps_fact_effects_df(eff, stat_name, perm), formula = lines, rank_tables = rt, rank = c(extra, list(src = src, test = test)),
               stat_name = stat_name))
 }
 
@@ -353,8 +380,9 @@ ps_fact_effect_res <- function(res, code) {
   r <- res; anova_t <- res$test %in% c("anova", "splitrank")
   name <- if (identical(res$test, "anova")) sprintf("F test for %s", e$label) else sprintf("%s for %s", ps_np_short(res$kind), e$label)
   r$t <- mk_test(res$test, name, if (identical(res$test, "anova")) "param" else "nonpar", if (anova_t) "F" else res$stat_name, e$stat, e$p, NULL, NA,
-                 df = if (anova_t) sprintf("%d, %s", e$df, format(e$df2)) else e$df, dist = if (anova_t) "F" else "chisq")
+                 df = if (anova_t) sprintf("%d, %s", e$df, format(e$df2)) else e$df, dist = if (anova_t) "F" else if (identical(res$test, "quadef")) "perm" else "chisq")
   r$dist <- r$t$dist; r$df1 <- e$df; r$df2 <- if (anova_t) e$df2 else NA; r$t$df1 <- e$df; r$t$df2 <- r$df2
+  if (identical(r$dist, "perm")) { r$perm_dist <- res$rank$perm_null[[e$term]]; r$perm_crit <- res$rank$perm_crit[[e$term]] }
   r$p <- e$p; r$reject <- e$p < res$alpha
   ph <- if (identical(res$test, "anova") && e$main) res$ph_main[[code]] else NULL
   r$ci_tab <- if (!is.null(ph)) ph$methods$tukey else NULL; r$ci_name <- "Tukey"
@@ -410,9 +438,10 @@ ps_fact_subset <- function(d, others, combo) if (!length(others)) d else d[Reduc
 
 # Split-plot: the error of one family of comparisons. A whole-plot factor compared within whole-plot factors only uses the
 # whole-plot error; anything that involves a subplot factor uses the subplot error.
-ps_split_family_error <- function(res, fm) {
+ps_split_family_error <- function(res, fm, plain = FALSE) {
   an <- res$an
-  if (isTRUE(res$split) && fm$w %in% res$wp && all(fm$others %in% res$wp)) list(ms = an$wp$ms, df = an$wp$df, which = "whole-plot error")
+  if (isTRUE(res$split) && plain && !is.null(an$plain)) list(ms = an$plain$ms, df = an$plain$df, which = "plain ANOVA error, as in the lecture")
+  else if (isTRUE(res$split) && fm$w %in% res$wp && all(fm$others %in% res$wp)) list(ms = an$wp$ms, df = an$wp$df, which = "whole-plot error")
   else if (isTRUE(res$split)) list(ms = an$sp$ms, df = an$sp$df, which = "subplot error")
   else list(ms = an$mse, df = an$dfe, which = "error")
 }
@@ -423,19 +452,19 @@ ps_fact_posthoc <- function(res, code, method) {
     an <- res$an; split_rank <- identical(res$test, "splitrank"); fams <- ps_fact_families(res, code); note <- NULL
     ctrl <- res$control; ctrl_role <- if (!is.null(ctrl)) { h <- res$ffacs[vapply(res$ffacs, function(r) ctrl %in% levels(d[[r]]), TRUE)]; if (length(h)) h[1] else NULL }
     blocks <- lapply(fams, function(fm) {
-      w <- fm$w; use <- method; fb <- FALSE
+      w <- fm$w; use <- if (identical(method, "tukeyplain")) "tukey" else method; fb <- FALSE; plain <- identical(method, "tukeyplain")
       if (method == "dunnett" && !identical(w, ctrl_role)) { use <- "tukey"; fb <- TRUE }
       parts <- lapply(seq_len(nrow(fm$combos)), function(i) {
         combo <- fm$combos[i, , drop = FALSE]; dsub <- ps_fact_subset(d, fm$others, combo); dsub[[w]] <- droplevels(dsub[[w]])
         within <- ps_fact_within_label(res, fm$others, combo)
         if (use == "dunnett") {
           lev <- levels(dsub[[w]]); mn <- tapply(dsub$y, dsub[[w]], mean); n <- tapply(dsub$y, dsub[[w]], length)
-          er <- ps_split_family_error(res, fm); tab <- ps_dunnett_family(lev, mn, n, ctrl, er$ms, er$df, a, conf)
+          er <- ps_split_family_error(res, fm, plain); tab <- ps_dunnett_family(lev, mn, n, ctrl, er$ms, er$df, a, conf)
           f <- ps_fact_ph_format(tab, mn, NULL, conf, a, "dunnett", within = if (!is.null(within)) rep(within, nrow(tab)))
           f$groups <- data.frame(Level = lev, Mean = ps_fmt(mn[lev]), `Compared with the control` = ifelse(lev == ctrl, "Control", ifelse(lev %in% tab$j[tab$p < a], "Differs from the control", "Same as the control")), check.names = FALSE)
           if (!is.null(within)) f$groups <- cbind(Within = rep(within, nrow(f$groups)), f$groups)
         } else {
-          er <- ps_split_family_error(res, fm)
+          er <- ps_split_family_error(res, fm, plain)
           ph <- posthoc_all(res$fit, dsub, w, er$ms, er$df, a, conf, dunnett = FALSE)
           tab <- ph$methods[[use]]; mn <- stats::setNames(ph$means$mean, ph$means$level)
           f <- ps_fact_ph_format(tab, mn, ph$letters[[use]], conf, a, use, within = if (!is.null(within)) rep(within, nrow(tab)), centre_name = if (split_rank) "Mean rank" else "Mean")
@@ -446,7 +475,7 @@ ps_fact_posthoc <- function(res, code, method) {
       tabs <- do.call(rbind, lapply(parts, function(p) p$table)); raw <- do.call(rbind, lapply(parts, function(p) p$raw))
       grp <- do.call(rbind, lapply(parts, function(p) { g <- p$groups; names(g) <- names(parts[[1]]$groups); g }))
       list(title = paste0(if (length(fm$others)) sprintf("%s compared within each combination of %s", res$flabs[[w]], paste(res$flabs[fm$others], collapse = " × "))
-                   else sprintf("Levels of %s", res$flabs[[w]]), if (isTRUE(res$split)) { er <- ps_split_family_error(res, fm); sprintf(" (%s, df = %d)", er$which, er$df) } else ""),
+                   else sprintf("Levels of %s", res$flabs[[w]]), if (isTRUE(res$split)) { er <- ps_split_family_error(res, fm, identical(method, "tukeyplain")); sprintf(" (%s, df = %d)", er$which, er$df) } else ""),
            table = tabs, groups = grp, raw = raw, fallback = fb, role = w)
     })
     return(list(code = code, label = e$label, main = e$main, blocks = blocks, method = method))
@@ -493,6 +522,17 @@ ps_fact_np_posthoc <- function(res, code, method) {
          table = do.call(rbind, lapply(parts, function(p) p$table)), groups = do.call(rbind, lapply(parts, function(p) { g <- p$groups; names(g) <- names(parts[[1]]$groups); g })),
          raw = do.call(rbind, lapply(parts, function(p) p$raw)), fallback = FALSE, role = w)
   })
+  # Kruskal-Wallis interaction (the lecture's dunnTest(Y ~ Interaction)): Dunn's test on every pair of the combinations of the factors
+  if (identical(test, "kwf") && !e$main && !is.null(rk$direct[[code]])) {
+    grp <- interaction(U[e$roles], drop = TRUE, sep = " · "); lev <- levels(grp); k <- length(lev); P <- pair_index(k); sc <- U$score; N <- rk$N
+    Rbar <- tapply(sc, grp, mean); n <- tapply(sc, grp, length); ties <- table(sc); tc <- sum(ties^3 - ties) / (12 * (N - 1))
+    z <- unname((Rbar[P$j] - Rbar[P$i]) / sqrt((N * (N + 1) / 12 - tc) * (1 / n[P$i] + 1 / n[P$j]))); p <- stats::p.adjust(2 * stats::pnorm(-abs(z)), adj)
+    tab <- data.frame(pair = paste(lev[P$j], "−", lev[P$i]), i = lev[P$i], j = lev[P$j], diff = unname(Rbar[P$j] - Rbar[P$i]), p = p, stringsAsFactors = FALSE)
+    lt <- cld_letters(lev, as.numeric(Rbar), tab$i[tab$p < a], tab$j[tab$p < a])
+    f <- ps_fact_ph_format(tab, Rbar, lt, res$conf, a, method, rank_based = TRUE, centre_name = "Mean rank")
+    blocks <- c(list(list(title = sprintf("All pairs of the %d combinations of %s (Dunn's test, as in the lecture)", k, paste(res$flabs[e$roles], collapse = " × ")), table = f$table, groups = f$groups,
+                          raw = f$raw, fallback = FALSE, role = ".cells")), blocks)
+  }
   list(code = code, label = e$label, main = e$main, blocks = blocks, method = method)
 }
 

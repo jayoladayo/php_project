@@ -111,7 +111,7 @@ ps_solution_blocks <- function(m, s = NULL, test = NULL, ph = NULL, lang = "en")
     a <- ps_assumptions(kind, st, s, if (rank_first) info$suggest else test)
     add("tbl", df = a$normality, caption = tr("Normality")); add("tbl", df = a$variance %||% data.frame(Note = "Not required (Welch ANOVA)"), caption = tr("Constant variance"))
     add("tbl", df = a$independence, caption = tr("Independence"))
-    add("plot", plot = plot_qq_vec(a$targets[[1]], "Residuals"), h = 58, caption = tr("Normal QQ plot of the residuals"))
+    add("plot", plot = plot_qq_resid(a$std_res), h = 58, caption = tr("Normal QQ plot of the residuals"))
     add("plot", plot = ps_plot_rvf(a$ind_fit), h = 58, caption = tr("Residuals versus fitted values"))
     if (a$all_ok) { add("note", kind = "k", text = tr("All the assumptions hold: the analysis stops here.")) }
     else if (rank_first) add("note", kind = "w", text = sprintf(tr("%s failed, so the rank test chosen in step 5 is the appropriate analysis."), paste(a$failed, collapse = " and ")))

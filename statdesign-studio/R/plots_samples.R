@@ -102,6 +102,17 @@ plot_qq_vec <- function(x, ylab = "Sample quantiles") {
     geom_point(colour = PETROL, size = 2.6) + labs(x = "Theoretical quantiles", y = ylab) + theme_sds()
 }
 
+# Normal Q-Q plot of the standardized residuals with the reference line through the quartiles (qqline) and the pointwise 95 % envelope of car::qqPlot.
+plot_qq_resid <- function(z, ylab = "Standardized residuals") {
+  z <- sort(z[is.finite(z)]); n <- length(z); p <- stats::ppoints(n); q <- stats::qnorm(p)
+  yq <- stats::quantile(z, c(.25, .75), names = FALSE); xq <- stats::qnorm(c(.25, .75)); slope <- diff(yq) / diff(xq); int <- yq[1] - slope * xq[1]
+  se <- (slope / stats::dnorm(q)) * sqrt(p * (1 - p) / n); fit <- int + slope * q; zc <- stats::qnorm(.975)
+  d <- data.frame(q = q, z = z, fit = fit, lwr = fit - zc * se, upr = fit + zc * se)
+  ggplot(d, aes(q, z)) + geom_ribbon(aes(ymin = lwr, ymax = upr), fill = "#D5E4DA", alpha = .7) + geom_line(aes(y = fit), colour = GREEN, linewidth = .9) +
+    geom_point(colour = PETROL, size = 2.6) + coord_cartesian(ylim = range(c(z, d$lwr[is.finite(d$lwr)], d$upr[is.finite(d$upr)]))) +
+    labs(x = "Theoretical quantiles", y = ylab) + theme_sds()
+}
+
 plot_box_by <- function(y, g, ylab) {
   d <- data.frame(y = y, g = g); d <- d[is.finite(d$y) & !is.na(d$g), ]
   cols <- setNames(sample_cols(nlevels(d$g)), levels(d$g))
