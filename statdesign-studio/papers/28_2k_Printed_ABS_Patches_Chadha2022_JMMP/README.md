@@ -20,7 +20,7 @@ Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one
 | Mean force at 10 mm/s | 2122.50 N | 2122.50 N | Yes |
 | Mean force at 50 mm/s | 1843.25 N | 1843.25 N | Yes |
 | Pure error, force at failure | 21,382 N² on 8 df | 21,382 N² on 8 df | Yes |
-| Table 4 p-values | Need the paper's Box-Cox transform | Not reproduced (raw scale) | Not done |
+| Table 4 p-values (Box-Cox scale) | No values in the catalog | Raw-scale ANOVA given; not compared | Not compared |
 
 The checks against the paper are limited to what the practice catalog states: the paper PDFs are not part of the pack, so the printed tables of the papers were not consulted, and every comparison below is with the numbers in the catalog.
 
