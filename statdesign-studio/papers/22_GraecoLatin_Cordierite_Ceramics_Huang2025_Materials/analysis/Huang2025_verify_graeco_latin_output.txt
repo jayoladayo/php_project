@@ -1,0 +1,28 @@
+Sintering temperature (°C) Holding time (h) : distinct level pairs = 16 
+Sintering temperature (°C) Pore former (%) : distinct level pairs = 16 
+Sintering temperature (°C) Sintering aid (%) : distinct level pairs = 16 
+Holding time (h) Pore former (%) : distinct level pairs = 16 
+Holding time (h) Sintering aid (%) : distinct level pairs = 16 
+Pore former (%) Sintering aid (%) : distinct level pairs = 16 
+
+## Porosity (%) 
+            Df Sum Sq Mean Sq F value Pr(>F)  
+T            3  139.1   46.37   3.754 0.1530  
+H            3  369.2  123.07   9.963 0.0455 *
+P            3   98.9   32.96   2.668 0.2208  
+S            3  127.6   42.55   3.444 0.1684  
+Residuals    3   37.1   12.35                 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+## Compressive strength (MPa) 
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+T            3 15.507   5.169 368.116 0.000239 ***
+H            3  0.647   0.216  15.357 0.025186 *  
+P            3  0.443   0.148  10.517 0.042286 *  
+S            3  0.033   0.011   0.789 0.575019    
+Residuals    3  0.042   0.014                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Catalog: porosity, holding time p = 0.0455 with 3 residual df.

@@ -1,0 +1,222 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Rios2021_initial_16_run_fraction",
+  "note": "The 16 initial runs form a 2^(6-2) fraction (I = ABCE = ABDF = CDEF, resolution IV): every main effect is aliased with three-factor interactions only. The main effects A to D and the sets AB, AC and AD are significant against the error pooled from the small effects (E and F, aliased with three-factor interactions, are among them). The two-factor interactions are confounded with the blocks of the original experiment, which the page cannot model.",
+  "page": "frac",
+  "problem_id": "custom",
+  "title": "Rios et al. (2021) – the initial 16-run 2^(6-2) fraction of Table 4, main effects and aliased interactions (blocks not modelled)",
+  "edited": false,
+  "meta": {
+    "title": "Rios et al. (2021) – the initial 16-run 2^(6-2) fraction of Table 4, main effects and aliased interactions (blocks not modelled)",
+    "statement": "Table 4 gives a 16-run resolution IV fraction of six two-level factors (A to F), run in eight blocks of two, and then 10 added runs; the response is a published simulation. This analysis uses the first 16 runs as a 2^(6-2) fraction with defining relation I = ABCE = ABDF = CDEF. The two-factor interactions are aliased with each other and are the effects the blocks are confounded with, so the block-to-block variation cannot be separated from them here; the block structure and the effect of the added runs are examined in the independent check (rank of the model matrix). Test at the 5 % level.",
+    "parts": [],
+    "roles": {
+      "response": "Response (simulated)",
+      "treatment": "A",
+      "factorB": "B",
+      "factorC": "C",
+      "factorD": "D",
+      "factorE": "E",
+      "block": "",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "extra": "F",
+      "levels": {
+        "treatment": ["-1", "1"],
+        "factorB": ["-1", "1"],
+        "factorC": ["-1", "1"],
+        "factorD": ["-1", "1"],
+        "factorE": ["-1", "1"],
+        "F": ["-1", "1"]
+      }
+    },
+    "labels": {
+      "response": "response",
+      "unit": "",
+      "treatment": "A",
+      "factorB": "B",
+      "factorC": "C",
+      "factorD": "D",
+      "factorE": "E"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "A": ["-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1"],
+    "B": ["-1", "-1", "1", "1", "-1", "-1", "1", "1", "-1", "-1", "1", "1", "-1", "-1", "1", "1"],
+    "C": ["-1", "-1", "-1", "-1", "1", "1", "1", "1", "-1", "-1", "-1", "-1", "1", "1", "1", "1"],
+    "D": ["-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "1", "1", "1", "1", "1", "1", "1", "1"],
+    "E": ["-1", "1", "1", "-1", "1", "-1", "-1", "1", "-1", "1", "1", "-1", "1", "-1", "-1", "1"],
+    "F": ["-1", "1", "1", "-1", "-1", "1", "1", "-1", "1", "-1", "-1", "1", "1", "-1", "-1", "1"],
+    "Response (simulated)": [18.74, 34.16, -1.32, 30.36, 44.63, 46.45, 21.85, 41.92, 14.43, 20.16, -7.37, 16.33, 37.56, 29.78, 18.6, 29.89]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "The effect A + BCE + BDF is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, A).",
+        "h1": "The effect A + BCE + BDF is not zero: it changes the mean response."
+      },
+      "B": {
+        "h0": "The effect B + ACE + ADF is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, B).",
+        "h1": "The effect B + ACE + ADF is not zero: it changes the mean response."
+      },
+      "C": {
+        "h0": "The effect C + ABE + DEF is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, C).",
+        "h1": "The effect C + ABE + DEF is not zero: it changes the mean response."
+      },
+      "D": {
+        "h0": "The effect D + ABF + CEF is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, D).",
+        "h1": "The effect D + ABF + CEF is not zero: it changes the mean response."
+      },
+      "AB": {
+        "h0": "The effect AB + CE + DF is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AB).",
+        "h1": "The effect AB + CE + DF is not zero: it changes the mean response."
+      },
+      "AC": {
+        "h0": "The effect AC + BE is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AC).",
+        "h1": "The effect AC + BE is not zero: it changes the mean response."
+      },
+      "AD": {
+        "h0": "The effect AD + BF is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AD).",
+        "h1": "The effect AD + BF is not zero: it changes the mean response."
+      },
+      "AE": {
+        "h0": "The effect AE + BC is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AE).",
+        "h1": "The effect AE + BC is not zero: it changes the mean response."
+      },
+      "AF": {
+        "h0": "The effect AF + BD is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AF).",
+        "h1": "The effect AF + BD is not zero: it changes the mean response."
+      },
+      "CD": {
+        "h0": "The effect CD + EF is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, CD).",
+        "h1": "The effect CD + EF is not zero: it changes the mean response."
+      },
+      "E": {
+        "h0": "The effect E + ABC + CDF is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, E).",
+        "h1": "The effect E + ABC + CDF is not zero: it changes the mean response."
+      },
+      "F": {
+        "h0": "The effect F + ABD + CDE is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, F).",
+        "h1": "The effect F + ABD + CDE is not zero: it changes the mean response."
+      },
+      "ACD": {
+        "h0": "The effect ACD + AEF + BCF + BDE is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, ACD).",
+        "h1": "The effect ACD + AEF + BCF + BDE is not zero: it changes the mean response."
+      },
+      "ACF": {
+        "h0": "The effect ACF + ADE + BCD + BEF is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, ACF).",
+        "h1": "The effect ACF + ADE + BCD + BEF is not zero: it changes the mean response."
+      },
+      "CF": {
+        "h0": "The effect CF + DE is zero: it does not change the mean response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, CF).",
+        "h1": "The effect CF + DE is not zero: it changes the mean response."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "The effect A + BCE + BDF is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, A).",
+        "h1": "The effect A + BCE + BDF is not zero: it changes the median response."
+      },
+      "B": {
+        "h0": "The effect B + ACE + ADF is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, B).",
+        "h1": "The effect B + ACE + ADF is not zero: it changes the median response."
+      },
+      "C": {
+        "h0": "The effect C + ABE + DEF is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, C).",
+        "h1": "The effect C + ABE + DEF is not zero: it changes the median response."
+      },
+      "D": {
+        "h0": "The effect D + ABF + CEF is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, D).",
+        "h1": "The effect D + ABF + CEF is not zero: it changes the median response."
+      },
+      "AB": {
+        "h0": "The effect AB + CE + DF is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AB).",
+        "h1": "The effect AB + CE + DF is not zero: it changes the median response."
+      },
+      "AC": {
+        "h0": "The effect AC + BE is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AC).",
+        "h1": "The effect AC + BE is not zero: it changes the median response."
+      },
+      "AD": {
+        "h0": "The effect AD + BF is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AD).",
+        "h1": "The effect AD + BF is not zero: it changes the median response."
+      },
+      "AE": {
+        "h0": "The effect AE + BC is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AE).",
+        "h1": "The effect AE + BC is not zero: it changes the median response."
+      },
+      "AF": {
+        "h0": "The effect AF + BD is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AF).",
+        "h1": "The effect AF + BD is not zero: it changes the median response."
+      },
+      "CD": {
+        "h0": "The effect CD + EF is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, CD).",
+        "h1": "The effect CD + EF is not zero: it changes the median response."
+      },
+      "E": {
+        "h0": "The effect E + ABC + CDF is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, E).",
+        "h1": "The effect E + ABC + CDF is not zero: it changes the median response."
+      },
+      "F": {
+        "h0": "The effect F + ABD + CDE is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, F).",
+        "h1": "The effect F + ABD + CDE is not zero: it changes the median response."
+      },
+      "ACD": {
+        "h0": "The effect ACD + AEF + BCF + BDE is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, ACD).",
+        "h1": "The effect ACD + AEF + BCF + BDE is not zero: it changes the median response."
+      },
+      "ACF": {
+        "h0": "The effect ACF + ADE + BCD + BEF is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, ACF).",
+        "h1": "The effect ACF + ADE + BCD + BEF is not zero: it changes the median response."
+      },
+      "CF": {
+        "h0": "The effect CF + DE is zero: it does not change the median response (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, CF).",
+        "h1": "The effect CF + DE is not zero: it changes the median response."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Factorial design (CRD)",
+    "test": "CRD ANOVA (F test)",
+    "p": [2.22282035472067e-08, 3.66664984812005e-08, 1.35285927349088e-09, 1.92182952222009e-07, 3.54431925844835e-07, 4.64918967244322e-06, 6.07583523819855e-05],
+    "reject": true,
+    "assumptions_ok": true,
+    "failed": []
+  }
+}

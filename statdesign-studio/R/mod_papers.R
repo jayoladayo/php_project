@@ -23,7 +23,7 @@ papers_ui <- function(id) {
     tabPanelBody("list",
       page_head("Paper Replications",
                 "Published experiments re-created with StatDesign Studio: the paper, its data, the analysis run in the app with the same five steps, and whether the printed results tally.",
-                tags$a(class = "btn-k bs bsm", href = "paperfiles/StatDesign_15_papers_all_datasets.sdproj", download = "StatDesign_15_papers_all_datasets.sdproj",
+                tags$a(class = "btn-k bs bsm", href = "paperfiles/StatDesign_29_papers_all_datasets.sdproj", download = "StatDesign_29_papers_all_datasets.sdproj",
                        `data-tip` = "The project file of the replication pack", icon("download", 15), "Project file"),
                 btn(ns("load_all"), "Load all datasets", "database", "bp", "bsm")),
       uiOutput(ns("overview")),
@@ -84,7 +84,7 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
       div(class = "pp-stats",
           tile(length(P), "papers", sprintf("published %d to %d", min(vapply(P, `[[`, 0, "year")), max(vapply(P, `[[`, 0, "year")))),
           tile(n_an, "saved analyses", "each re-run on this version"),
-          tile(length(unique(vapply(P, `[[`, "", "design"))), "designs", "one sample, CRD, RCBD, Latin, Graeco-Latin, factorial, 2^k"),
+          tile(length(unique(vapply(P, `[[`, "", "design"))), "designs", "one sample, CRD, RCBD, Latin, Graeco-Latin, factorial, 2^k, confounded, fractional, split-plot"),
           tile(sum(ty == "yes"), "reproduce exactly", sprintf("%d partly · %d with discrepancies", sum(ty == "partly"), sum(ty == "no"))))
     })
     output$design_blurb <- renderUI({
@@ -141,7 +141,7 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
       }))
     })
     observeEvent(input$load_all, {
-      f <- file.path(PAPERS_DIR, "StatDesign_15_papers_all_datasets.sdproj")
+      f <- file.path(PAPERS_DIR, "StatDesign_29_papers_all_datasets.sdproj")
       if (!file.exists(f)) { showNotification("The project file of the replication pack is missing from the papers folder.", type = "error"); return() }
       open_project(f)
     })
@@ -256,7 +256,7 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
           {
             vf <- p$files[p$files$dir == "analysis" & grepl("_verify_.*output\\.txt$", p$files$name), ]
             if (nrow(vf)) tags$details(class = "kcard soft pp-verify", tags$summary(icon("code", 15), tags$b("Independent check"), span(class = "small", " · the printed output of ", vf$name[1])),
-              p(class = "small", "The scripts in the scripts folder recompute every analysis without the app: with numpy, pandas and scipy (papers 01 to 09) or with base R (papers 10 to 15)."),
+              p(class = "small", "The scripts in the scripts folder recompute every analysis without the app: with numpy, pandas and scipy (papers 01 to 09) or with base R (papers 10 to 30)."),
               tags$pre(class = "pp-pre", paste(readLines(file.path(PAPERS_DIR, p$folder, vf$path[1]), warn = FALSE, encoding = "UTF-8"), collapse = "\n")))
           })),
         # 5. Insights

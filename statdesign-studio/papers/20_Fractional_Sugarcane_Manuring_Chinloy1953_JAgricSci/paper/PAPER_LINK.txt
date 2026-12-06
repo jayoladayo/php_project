@@ -1,0 +1,3 @@
+Chinloy, Innes & Finney (1953). The Journal of Agricultural Science. https://www.cambridge.org/core/journals/journal-of-agricultural-science/article/abs/an-example-of-fractional-replication-in-an-experiment-on-sugar-cane-manuring/8740BA96CAA75DD5965C0609829C2742
+Full text (publisher page; see the journal for the licence): https://www.cambridge.org/core/journals/journal-of-agricultural-science/article/abs/an-example-of-fractional-replication-in-an-experiment-on-sugar-cane-manuring/8740BA96CAA75DD5965C0609829C2742
+Plot-level CSV: https://vincentarelbundock.github.io/Rdatasets/csv/agridat/chinloy.fractionalfactorial.csv

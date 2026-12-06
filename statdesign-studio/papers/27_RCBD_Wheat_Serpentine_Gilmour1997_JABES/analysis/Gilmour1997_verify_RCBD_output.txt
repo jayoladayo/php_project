@@ -1,0 +1,23 @@
+plots: 330  distinct varieties: 107 (the catalog says 108)
+t
+  1   2 
+312   9 
+varieties with more than one plot in a replicate: TINCURRIN, VF655, WW1477 
+
+RCBD part: 312 plots, 104 varieties, one plot per variety in each replicate: TRUE 
+Analysis of Variance Table
+
+Response: Yield
+           Df  Sum Sq Mean Sq F value  Pr(>F)    
+Replicate   2 2507810 1253905 91.6770 < 2e-16 ***
+Variety   103 1943978   18874  1.3799 0.02662 *  
+Residuals 206 2817551   13677                    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Mean residual by replicate and field column (a pattern here is what the spatial analysis models):
+     1      2      3      4      5      6      7      8      9     10     11 
+ -92.7  -64.8   26.5   90.5   59.6    3.6   -0.4   64.8  -75.3    7.1   83.8 
+    12     13     14     15 
+ 109.1  -81.8  -17.1 -100.8 
+correlation of the residual with the field column: -0.019  with the row: 0.084 

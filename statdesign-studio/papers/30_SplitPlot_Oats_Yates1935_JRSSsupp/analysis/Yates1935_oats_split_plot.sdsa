@@ -1,0 +1,116 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Yates1935_oats_split_plot",
+  "note": "The error degrees of freedom are 10 (block × variety) and 45 (subplots), as in the catalog. Nitrogen is highly significant (F = 37.7, p < 0.0001); the variety (F = 1.49, p = 0.272) and the variety × nitrogen interaction (F = 0.30, p = 0.932) are not.",
+  "page": "split",
+  "problem_id": "custom",
+  "title": "Yates (1935) – oat grain yield, split-plot: three varieties (whole plots) × four nitrogen doses (subplots) in six blocks",
+  "edited": false,
+  "meta": {
+    "title": "Yates (1935) – oat grain yield, split-plot: three varieties (whole plots) × four nitrogen doses (subplots) in six blocks",
+    "statement": "In the Rothamsted oats experiment (Yates, 1935) six blocks each held three whole plots, one per oat variety (Golden Rain, Marvellous, Victory), and each whole plot was split into four subplots receiving 0, 0.2, 0.4 and 0.6 cwt of nitrogen per acre (72 subplots). The response is the yield in quarter-pounds per subplot. The variety is the whole-plot factor and is tested against the block × variety error; nitrogen and the variety × nitrogen interaction are tested against the subplot error. Test at the 5 % level.",
+    "parts": [],
+    "roles": {
+      "response": "Yield (quarter-lb per subplot)",
+      "treatment": "Variety",
+      "factorB": "Nitrogen (cwt/acre)",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "Block",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "wp": "Variety",
+      "levels": {
+        "factorB": ["0", "0.2", "0.4", "0.6"]
+      }
+    },
+    "labels": {
+      "response": "yield",
+      "unit": "quarter-lb per subplot",
+      "treatment": "variety",
+      "factorB": "nitrogen dose",
+      "block": "block"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Variety": ["GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "GoldenRain", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Marvellous", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory", "Victory"],
+    "Nitrogen (cwt/acre)": ["0", "0", "0", "0", "0", "0", "0.2", "0.2", "0.2", "0.2", "0.2", "0.2", "0.4", "0.4", "0.4", "0.4", "0.4", "0.4", "0.6", "0.6", "0.6", "0.6", "0.6", "0.6", "0", "0", "0", "0", "0", "0", "0.2", "0.2", "0.2", "0.2", "0.2", "0.2", "0.4", "0.4", "0.4", "0.4", "0.4", "0.4", "0.6", "0.6", "0.6", "0.6", "0.6", "0.6", "0", "0", "0", "0", "0", "0", "0.2", "0.2", "0.2", "0.2", "0.2", "0.2", "0.4", "0.4", "0.4", "0.4", "0.4", "0.4", "0.6", "0.6", "0.6", "0.6", "0.6", "0.6"],
+    "Block": ["B1", "B2", "B3", "B4", "B5", "B6", "B1", "B2", "B3", "B4", "B5", "B6", "B1", "B2", "B3", "B4", "B5", "B6", "B1", "B2", "B3", "B4", "B5", "B6", "B1", "B2", "B3", "B4", "B5", "B6", "B1", "B2", "B3", "B4", "B5", "B6", "B1", "B2", "B3", "B4", "B5", "B6", "B1", "B2", "B3", "B4", "B5", "B6", "B1", "B2", "B3", "B4", "B5", "B6", "B1", "B2", "B3", "B4", "B5", "B6", "B1", "B2", "B3", "B4", "B5", "B6", "B1", "B2", "B3", "B4", "B5", "B6"],
+    "Yield (quarter-lb per subplot)": [80, 60, 89, 117, 64, 70, 82, 102, 82, 114, 103, 108, 94, 89, 86, 161, 132, 126, 126, 96, 104, 141, 133, 149, 63, 89, 97, 105, 70, 96, 70, 129, 99, 140, 89, 124, 109, 132, 119, 118, 104, 121, 99, 124, 121, 156, 117, 144, 62, 68, 53, 111, 74, 61, 90, 64, 74, 130, 89, 91, 100, 112, 118, 157, 81, 97, 116, 86, 113, 174, 122, 100]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "Variety has no effect: the mean yield is the same at every level of variety (GoldenRain, Marvellous, Victory).",
+        "h1": "Variety affects the mean yield: at least one level of variety gives a different mean."
+      },
+      "B": {
+        "h0": "Nitrogen dose has no effect: the mean yield is the same at every level of nitrogen dose (0, 0.2, 0.4, 0.6).",
+        "h1": "Nitrogen dose affects the mean yield: at least one level of nitrogen dose gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between variety and nitrogen dose: the effect of variety on the mean yield is the same at every level of nitrogen dose.",
+        "h1": "Variety and nitrogen dose interact: the effect of variety on the mean yield depends on the level of nitrogen dose."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "Variety has no effect: the median yield is the same at every level of variety (GoldenRain, Marvellous, Victory).",
+        "h1": "Variety affects the median yield: at least one level of variety gives a different median."
+      },
+      "B": {
+        "h0": "Nitrogen dose has no effect: the median yield is the same at every level of nitrogen dose (0, 0.2, 0.4, 0.6).",
+        "h1": "Nitrogen dose affects the median yield: at least one level of nitrogen dose gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between variety and nitrogen dose: the effect of variety on the median yield is the same at every level of nitrogen dose.",
+        "h1": "Variety and nitrogen dose interact: the effect of variety on the median yield depends on the level of nitrogen dose."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Split-plot design",
+    "test": "Split-plot ANOVA (F test)",
+    "p": [0.272386856735206, 2.45770955456173e-12, 0.932198758999225],
+    "reject": true,
+    "assumptions_ok": true,
+    "failed": []
+  }
+}

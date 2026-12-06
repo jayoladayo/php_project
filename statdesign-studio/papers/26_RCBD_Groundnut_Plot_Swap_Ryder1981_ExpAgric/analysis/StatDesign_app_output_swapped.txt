@@ -1,0 +1,23 @@
+StatDesign Studio output - Ryder (1981) – groundnut dry yield, RCBD, after swapping the dry yields of A and B in block 3 (sensitivity analysis)
+Layout: Randomized complete block design. Test: RCBD ANOVA (F test). alpha = 0.05
+
+ANOVA table
+               Source df Sum of squares Mean square     F0 P-value
+ Variety (treatments)  5        9.86708     1.97342 10.825  0.0001
+       Block (blocks)  3       0.637917    0.212639 1.1664  0.3553
+                Error 15        2.73458    0.182306               
+                Total 23        13.2396                           
+
+Assumption checks on the residuals
+                      Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the RCBD model 24         0.9639         0.5212
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
+             0.3445               0.9129       0.5953 Normal
+                             Test  Statistic    df p-value   Result
+                    Breusch-Pagan BP = 13.77     8  0.0879 Constant
+ Levene, median (for information) F = 0.9039 5, 18  0.4999 Constant
+                            Test      Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 0.0001541  1  0.9901 Independent
+ Durbin-Watson (for information)     DW = 1.981  —  0.4653 Independent
+
+All assumptions hold: TRUE

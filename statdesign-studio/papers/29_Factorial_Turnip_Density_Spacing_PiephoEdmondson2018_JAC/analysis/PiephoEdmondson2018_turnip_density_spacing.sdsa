@@ -1,0 +1,118 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "PiephoEdmondson2018_turnip_density_spacing",
+  "note": "Degrees of freedom as expected: density 4, spacing 3, density × spacing 12, error 38. All three are significant: density F = 163.7, spacing F = 7.80 (p = 0.0004) and the interaction F = 2.12 (p = 0.039).",
+  "page": "fact",
+  "problem_id": "custom",
+  "title": "Piepho & Edmondson (2018) – turnip log yield, 5 seeding densities × 4 row spacings in 3 blocks (Mead 1988, Example 12.3)",
+  "edited": false,
+  "meta": {
+    "title": "Piepho & Edmondson (2018) – turnip log yield, 5 seeding densities × 4 row spacings in 3 blocks (Mead 1988, Example 12.3)",
+    "statement": "Turnips were grown at five seeding densities (0.5, 2, 8, 20 and 32) and four row spacings (4, 8, 16 and 32) in three randomized complete blocks (60 plots). The response is the log of the yield (the column already holds the log yield). Test the density, the spacing and their interaction at the 5 % level.",
+    "parts": [],
+    "roles": {
+      "response": "Log yield",
+      "treatment": "Density",
+      "factorB": "Spacing",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "Block",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "levels": {
+        "treatment": ["0.5", "2", "8", "20", "32"],
+        "factorB": ["4", "8", "16", "32"]
+      }
+    },
+    "labels": {
+      "response": "log yield",
+      "unit": "",
+      "treatment": "seeding density",
+      "factorB": "row spacing",
+      "block": "block"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Block": ["B1", "B1", "B1", "B1", "B1", "B1", "B1", "B1", "B1", "B1", "B1", "B1", "B1", "B1", "B1", "B1", "B1", "B1", "B1", "B1", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B2", "B3", "B3", "B3", "B3", "B3", "B3", "B3", "B3", "B3", "B3", "B3", "B3", "B3", "B3", "B3", "B3", "B3", "B3", "B3", "B3"],
+    "Density": ["0.5", "2", "8", "20", "32", "0.5", "2", "8", "20", "32", "0.5", "2", "8", "20", "32", "0.5", "2", "8", "20", "32", "0.5", "2", "8", "20", "32", "0.5", "2", "8", "20", "32", "0.5", "2", "8", "20", "32", "0.5", "2", "8", "20", "32", "0.5", "2", "8", "20", "32", "0.5", "2", "8", "20", "32", "0.5", "2", "8", "20", "32", "0.5", "2", "8", "20", "32"],
+    "Spacing": ["4", "4", "4", "4", "4", "8", "8", "8", "8", "8", "16", "16", "16", "16", "16", "32", "32", "32", "32", "32", "4", "4", "4", "4", "4", "8", "8", "8", "8", "8", "16", "16", "16", "16", "16", "32", "32", "32", "32", "32", "4", "4", "4", "4", "4", "8", "8", "8", "8", "8", "16", "16", "16", "16", "16", "32", "32", "32", "32", "32"],
+    "Log yield": [0, 1.39, 2.4, 2.56, 2.48, 0.81, 1.66, 2.33, 2.56, 2.53, 0.69, 1.5, 2.01, 2.56, 2.3, 0.92, 1.56, 1.95, 1.87, 2.01, 0.69, 1.79, 2.6, 2.89, 2.76, 1.25, 2.22, 2.63, 2.69, 2.98, 0.69, 1.95, 2.37, 3.04, 2.71, 1.01, 1.95, 2.17, 2.4, 2.48, 1.18, 2.22, 2.67, 2.71, 3.14, 1.01, 2.4, 2.98, 3.21, 2.89, 1.75, 2.63, 2.56, 2.83, 2.8, 0.92, 2.22, 2.46, 2.53, 2.56]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "Seeding density has no effect: the mean log yield is the same at every level of seeding density (0.5, 2, 8, 20, 32).",
+        "h1": "Seeding density affects the mean log yield: at least one level of seeding density gives a different mean."
+      },
+      "B": {
+        "h0": "Row spacing has no effect: the mean log yield is the same at every level of row spacing (4, 8, 16, 32).",
+        "h1": "Row spacing affects the mean log yield: at least one level of row spacing gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between seeding density and row spacing: the effect of seeding density on the mean log yield is the same at every level of row spacing.",
+        "h1": "Seeding density and row spacing interact: the effect of seeding density on the mean log yield depends on the level of row spacing."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "Seeding density has no effect: the median log yield is the same at every level of seeding density (0.5, 2, 8, 20, 32).",
+        "h1": "Seeding density affects the median log yield: at least one level of seeding density gives a different median."
+      },
+      "B": {
+        "h0": "Row spacing has no effect: the median log yield is the same at every level of row spacing (4, 8, 16, 32).",
+        "h1": "Row spacing affects the median log yield: at least one level of row spacing gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between seeding density and row spacing: the effect of seeding density on the median log yield is the same at every level of row spacing.",
+        "h1": "Seeding density and row spacing interact: the effect of seeding density on the median log yield depends on the level of row spacing."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Factorial design in blocks (RCBD)",
+    "test": "RCBD ANOVA (F test)",
+    "p": [2.09903328999185e-23, 0.000352975340306754, 0.0389100954851449],
+    "reject": true,
+    "assumptions_ok": false,
+    "failed": "Constant variance",
+    "rank_test": "Friedman test (factorial RCBD)",
+    "rank_p": [5.07313034292424e-09, 0.171528794659305, 0.974439181786379]
+  }
+}

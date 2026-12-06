@@ -1,0 +1,151 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Chadha2022_force_at_failure_2cubed",
+  "note": "The mean force is 2122.50 N at 10 mm/s and 1843.25 N at 50 mm/s. All seven effects are in the model and the pure-error sum of squares is 21 382 N² on 8 df, as in the catalog. Print speed, deposition temperature and their interaction are significant on the raw scale; the paper's p-values require its Box-Cox transformation, which is not reproduced here.",
+  "page": "twok",
+  "problem_id": "custom",
+  "title": "Chadha, James, Jasiuk & Patterson (2022) – force at failure of printed patches on cracked ABS bars, replicated 2^3",
+  "edited": false,
+  "meta": {
+    "title": "Chadha, James, Jasiuk & Patterson (2022) – force at failure of printed patches on cracked ABS bars, replicated 2^3",
+    "statement": "Printed patches on cracked ABS bars were made at eight settings of print speed (10 or 50 mm/s), raster angle (0/90° or 45/135°) and deposition temperature (220 or 240 °C), with two specimens at each setting (16 specimens). The response is the force at failure (N); the published control means are outside the factorial. The repeats give 8 df of pure error. Test at the 5 % level. The paper's Table 4 uses a Box-Cox transformation; this analysis is on the raw scale.",
+    "parts": [],
+    "roles": {
+      "response": "Force at failure (N)",
+      "treatment": "Print speed (mm/s)",
+      "factorB": "Raster angle (°)",
+      "factorC": "Deposition temperature (°C)",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "levels": {
+        "treatment": ["10", "50"],
+        "factorB": ["0/90", "45/135"],
+        "factorC": ["220", "240"]
+      }
+    },
+    "labels": {
+      "response": "force at failure",
+      "unit": "N",
+      "treatment": "print speed",
+      "factorB": "raster angle",
+      "factorC": "deposition temperature"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Print speed (mm/s)": ["10", "10", "50", "50", "10", "10", "50", "50", "10", "10", "50", "50", "10", "10", "50", "50"],
+    "Raster angle (°)": ["0/90", "0/90", "0/90", "0/90", "45/135", "45/135", "45/135", "45/135", "0/90", "0/90", "0/90", "0/90", "45/135", "45/135", "45/135", "45/135"],
+    "Deposition temperature (°C)": ["220", "220", "220", "220", "220", "220", "220", "220", "240", "240", "240", "240", "240", "240", "240", "240"],
+    "Force at failure (N)": [2187, 2186, 1677, 1613, 2136, 2160, 1553, 1700, 2050, 2077, 1984, 2004, 2036, 2148, 2134, 2081]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "Print speed has no effect: the mean force at failure is the same at every level of print speed (10, 50).",
+        "h1": "Print speed affects the mean force at failure: at least one level of print speed gives a different mean."
+      },
+      "B": {
+        "h0": "Raster angle has no effect: the mean force at failure is the same at every level of raster angle (0/90, 45/135).",
+        "h1": "Raster angle affects the mean force at failure: at least one level of raster angle gives a different mean."
+      },
+      "C": {
+        "h0": "Deposition temperature has no effect: the mean force at failure is the same at every level of deposition temperature (220, 240).",
+        "h1": "Deposition temperature affects the mean force at failure: at least one level of deposition temperature gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between print speed and raster angle: the effect of print speed on the mean force at failure is the same at every level of raster angle.",
+        "h1": "Print speed and raster angle interact: the effect of print speed on the mean force at failure depends on the level of raster angle."
+      },
+      "AC": {
+        "h0": "There is no interaction between print speed and deposition temperature: the effect of print speed on the mean force at failure is the same at every level of deposition temperature.",
+        "h1": "Print speed and deposition temperature interact: the effect of print speed on the mean force at failure depends on the level of deposition temperature."
+      },
+      "BC": {
+        "h0": "There is no interaction between raster angle and deposition temperature: the effect of raster angle on the mean force at failure is the same at every level of deposition temperature.",
+        "h1": "Raster angle and deposition temperature interact: the effect of raster angle on the mean force at failure depends on the level of deposition temperature."
+      },
+      "ABC": {
+        "h0": "There is no print speed × raster angle × deposition temperature interaction: the print speed × raster angle interaction on the mean force at failure is the same at every level of deposition temperature.",
+        "h1": "The print speed × raster angle × deposition temperature interaction is present: the print speed × raster angle interaction on the mean force at failure depends on the level of deposition temperature."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "Print speed has no effect: the median force at failure is the same at every level of print speed (10, 50).",
+        "h1": "Print speed affects the median force at failure: at least one level of print speed gives a different median."
+      },
+      "B": {
+        "h0": "Raster angle has no effect: the median force at failure is the same at every level of raster angle (0/90, 45/135).",
+        "h1": "Raster angle affects the median force at failure: at least one level of raster angle gives a different median."
+      },
+      "C": {
+        "h0": "Deposition temperature has no effect: the median force at failure is the same at every level of deposition temperature (220, 240).",
+        "h1": "Deposition temperature affects the median force at failure: at least one level of deposition temperature gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between print speed and raster angle: the effect of print speed on the median force at failure is the same at every level of raster angle.",
+        "h1": "Print speed and raster angle interact: the effect of print speed on the median force at failure depends on the level of raster angle."
+      },
+      "AC": {
+        "h0": "There is no interaction between print speed and deposition temperature: the effect of print speed on the median force at failure is the same at every level of deposition temperature.",
+        "h1": "Print speed and deposition temperature interact: the effect of print speed on the median force at failure depends on the level of deposition temperature."
+      },
+      "BC": {
+        "h0": "There is no interaction between raster angle and deposition temperature: the effect of raster angle on the median force at failure is the same at every level of deposition temperature.",
+        "h1": "Raster angle and deposition temperature interact: the effect of raster angle on the median force at failure depends on the level of deposition temperature."
+      },
+      "ABC": {
+        "h0": "There is no print speed × raster angle × deposition temperature interaction: the print speed × raster angle interaction on the median force at failure is the same at every level of deposition temperature.",
+        "h1": "The print speed × raster angle × deposition temperature interaction is present: the print speed × raster angle interaction on the median force at failure depends on the level of deposition temperature."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Factorial design (CRD)",
+    "test": "CRD ANOVA (F test)",
+    "p": [4.75497308580856e-06, 0.434851015802198, 0.000233766837877278, 0.33959207351206, 1.01849291396286e-05, 0.0904692108538386, 0.547107620976123],
+    "reject": true,
+    "assumptions_ok": false,
+    "failed": ["Constant variance", "Independence"],
+    "rank_test": "Kruskal-Wallis test (factorial)",
+    "rank_p": [0.00632294769581096, 0.674424072235291, 0.9163591402735, 0.0454077479509407, 0.00633152304829238, 0.781691048421265, 0.0546879790098097]
+  }
+}

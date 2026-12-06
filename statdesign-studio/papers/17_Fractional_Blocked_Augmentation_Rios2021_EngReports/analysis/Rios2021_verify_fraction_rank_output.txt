@@ -1,0 +1,19 @@
+defining word ABCE = +1
+defining word ABDF = +1
+defining word CDEF = +1
+rank of [1, AB, AC, AD, Z1, Z2, Z3]: initial 16 runs = 4 ; with the 10 added runs = 7 (catalog: 4 and 7)
+block df in the initial design = 7 
+2FI columns confounded with the 8 initial blocks: 15 of 15
+Analysis of Variance Table
+
+Response: y
+          Df  Sum Sq Mean Sq F value   Pr(>F)   
+A          1  649.36  649.36 10.1689 0.011027 * 
+B          1  571.81  571.81  8.9544 0.015142 * 
+C          1 1317.51 1317.51 20.6320 0.001401 **
+D          1  374.52  374.52  5.8649 0.038499 * 
+E          1    0.60    0.60  0.0093 0.925107   
+F          1    0.40    0.40  0.0063 0.938645   
+Residuals  9  574.72   63.86                    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1

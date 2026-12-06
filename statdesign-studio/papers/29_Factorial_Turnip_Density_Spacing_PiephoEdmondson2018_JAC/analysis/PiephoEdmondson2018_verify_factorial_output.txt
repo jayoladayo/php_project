@@ -1,0 +1,25 @@
+     
+      4 8 16 32
+  0.5 3 3  3  3
+  2   3 3  3  3
+  8   3 3  3  3
+  20  3 3  3  3
+  32  3 3  3  3
+Analysis of Variance Table
+
+Response: Log yield
+                Df  Sum Sq Mean Sq  F value    Pr(>F)    
+Block            2  3.4168  1.7084  43.6173 1.443e-10 ***
+Density          4 25.6476  6.4119 163.7023 < 2.2e-16 ***
+Spacing          3  0.9167  0.3056   7.8011  0.000353 ***
+Density:Spacing 12  0.9976  0.0831   2.1224  0.038910 *  
+Residuals       38  1.4884  0.0392                       
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+expected df: density 4, spacing 3, interaction 12, error 38; found (block first): 2, 4, 3, 12, 38 
+       4    8   16   32
+0.5 0.62 1.02 1.04 0.95
+2   1.80 2.09 2.03 1.91
+8   2.56 2.65 2.31 2.19
+20  2.72 2.82 2.81 2.27
+32  2.79 2.80 2.60 2.35

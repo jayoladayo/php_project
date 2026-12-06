@@ -1,0 +1,4 @@
+Piepho & Edmondson (2018). Journal of Agronomy and Crop Science. https://doi.org/10.1111/jac.12267 (the example dataset is also documented in Mead 1988, Example 12.3)
+Full text (publisher page; see the journal for the licence): https://doi.org/10.1111/jac.12267
+Plot-level CSV: https://vincentarelbundock.github.io/Rdatasets/csv/agridat/mead.turnip.csv
+data dictionary: https://search.r-project.org/CRAN/refmans/agridat/html/mead.turnip.html

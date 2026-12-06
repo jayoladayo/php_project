@@ -1,0 +1,147 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Dabdoub2011_lentil_complete_confounding",
+  "note": "ABC is confounded with the blocks in all seven replicates, so it cannot be estimated: 6 of the 7 factorial contrasts are estimable. With 14 block intercepts the error has 36 df. B (F = 6330.8), C, A, AB and BC are significant; AC is not (p = 0.192).",
+  "page": "confounded",
+  "problem_id": "custom",
+  "title": "Dabdoub (2011) – lentil dry weight, 2^3 in 14 blocks of four, ABC confounded in every replicate (complete confounding)",
+  "edited": false,
+  "meta": {
+    "title": "Dabdoub (2011) – lentil dry weight, 2^3 in 14 blocks of four, ABC confounded in every replicate (complete confounding)",
+    "statement": "A 2^3 factorial (factors A, B and C at two levels) was run in seven replicates. Each replicate is split into two blocks of four plots and the same effect, ABC, is confounded with the blocks in every replicate. The response is the dry weight of lentil (mg per 10 plants). The author rearranged the measured observations of the original RCBD to show several block schemes; this is the complete-confounding layout (Appendix 4). Analyse with the 14 within-replicate blocks as blocks. Test at the 5 % level.",
+    "parts": [],
+    "roles": {
+      "response": "Dry weight (mg per 10 plants)",
+      "treatment": "A",
+      "factorB": "B",
+      "factorC": "C",
+      "factorD": "",
+      "factorE": "",
+      "block": "Block",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "levels": {
+        "treatment": ["-1", "1"],
+        "factorB": ["-1", "1"],
+        "factorC": ["-1", "1"]
+      }
+    },
+    "labels": {
+      "response": "dry weight",
+      "unit": "mg per 10 plants",
+      "treatment": "A",
+      "factorB": "B",
+      "factorC": "C",
+      "block": "block"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Replicate": ["R1", "R1", "R1", "R1", "R1", "R1", "R1", "R1", "R2", "R2", "R2", "R2", "R2", "R2", "R2", "R2", "R3", "R3", "R3", "R3", "R3", "R3", "R3", "R3", "R4", "R4", "R4", "R4", "R4", "R4", "R4", "R4", "R5", "R5", "R5", "R5", "R5", "R5", "R5", "R5", "R6", "R6", "R6", "R6", "R6", "R6", "R6", "R6", "R7", "R7", "R7", "R7", "R7", "R7", "R7", "R7"],
+    "Block": ["R1 B1", "R1 B1", "R1 B1", "R1 B1", "R1 B2", "R1 B2", "R1 B2", "R1 B2", "R2 B1", "R2 B1", "R2 B1", "R2 B1", "R2 B2", "R2 B2", "R2 B2", "R2 B2", "R3 B1", "R3 B1", "R3 B1", "R3 B1", "R3 B2", "R3 B2", "R3 B2", "R3 B2", "R4 B1", "R4 B1", "R4 B1", "R4 B1", "R4 B2", "R4 B2", "R4 B2", "R4 B2", "R5 B1", "R5 B1", "R5 B1", "R5 B1", "R5 B2", "R5 B2", "R5 B2", "R5 B2", "R6 B1", "R6 B1", "R6 B1", "R6 B1", "R6 B2", "R6 B2", "R6 B2", "R6 B2", "R7 B1", "R7 B1", "R7 B1", "R7 B1", "R7 B2", "R7 B2", "R7 B2", "R7 B2"],
+    "Treatment combination": ["(1)", "ab", "ac", "bc", "a", "b", "c", "abc", "ab", "ac", "(1)", "bc", "c", "b", "a", "abc", "ac", "(1)", "ab", "bc", "abc", "a", "c", "b", "bc", "(1)", "ab", "ac", "c", "abc", "b", "a", "ab", "ac", "(1)", "bc", "c", "a", "abc", "b", "bc", "ab", "ac", "(1)", "abc", "a", "c", "b", "(1)", "ab", "ac", "bc", "abc", "c", "b", "a"],
+    "A": ["-1", "1", "1", "-1", "1", "-1", "-1", "1", "1", "1", "-1", "-1", "-1", "-1", "1", "1", "1", "-1", "1", "-1", "1", "1", "-1", "-1", "-1", "-1", "1", "1", "-1", "1", "-1", "1", "1", "1", "-1", "-1", "-1", "1", "1", "-1", "-1", "1", "1", "-1", "1", "1", "-1", "-1", "-1", "1", "1", "-1", "1", "-1", "-1", "1"],
+    "B": ["-1", "1", "-1", "1", "-1", "1", "-1", "1", "1", "-1", "-1", "1", "-1", "1", "-1", "1", "-1", "-1", "1", "1", "1", "-1", "-1", "1", "1", "-1", "1", "-1", "-1", "1", "1", "-1", "1", "-1", "-1", "1", "-1", "-1", "1", "1", "1", "1", "-1", "-1", "1", "-1", "-1", "1", "-1", "1", "-1", "1", "1", "-1", "1", "-1"],
+    "C": ["-1", "-1", "1", "1", "-1", "-1", "1", "1", "-1", "1", "-1", "1", "1", "-1", "-1", "1", "1", "-1", "-1", "1", "1", "-1", "1", "-1", "1", "-1", "-1", "1", "1", "1", "-1", "-1", "-1", "1", "-1", "1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "-1", "-1", "1", "1", "1", "1", "-1", "-1"],
+    "Dry weight (mg per 10 plants)": [8.8, 2.1, 11.2, 3.9, 10.3, 3.6, 9.9, 2.3, 2.1, 11.1, 8.5, 3.9, 9, 3.4, 10.3, 2.3, 11.3, 7, 2.2, 3.8, 2.4, 10.2, 9.8, 3.5, 3.8, 8.8, 2.3, 11.4, 9.9, 2.1, 3.6, 10.2, 2.2, 11.5, 8.7, 3.9, 8.9, 10.3, 2.2, 3.5, 4, 2.1, 11.1, 8.6, 2.1, 10.4, 8.8, 3.5, 7.6, 2.3, 11.1, 4, 2.3, 9, 3.4, 10.5]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "A has no effect: the mean dry weight is the same at every level of a (-1, 1).",
+        "h1": "A affects the mean dry weight: at least one level of a gives a different mean."
+      },
+      "B": {
+        "h0": "B has no effect: the mean dry weight is the same at every level of b (-1, 1).",
+        "h1": "B affects the mean dry weight: at least one level of b gives a different mean."
+      },
+      "C": {
+        "h0": "C has no effect: the mean dry weight is the same at every level of c (-1, 1).",
+        "h1": "C affects the mean dry weight: at least one level of c gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between a and b: the effect of a on the mean dry weight is the same at every level of b.",
+        "h1": "A and b interact: the effect of a on the mean dry weight depends on the level of b."
+      },
+      "AC": {
+        "h0": "There is no interaction between a and c: the effect of a on the mean dry weight is the same at every level of c.",
+        "h1": "A and c interact: the effect of a on the mean dry weight depends on the level of c."
+      },
+      "BC": {
+        "h0": "There is no interaction between b and c: the effect of b on the mean dry weight is the same at every level of c.",
+        "h1": "B and c interact: the effect of b on the mean dry weight depends on the level of c."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "A has no effect: the median dry weight is the same at every level of a (-1, 1).",
+        "h1": "A affects the median dry weight: at least one level of a gives a different median."
+      },
+      "B": {
+        "h0": "B has no effect: the median dry weight is the same at every level of b (-1, 1).",
+        "h1": "B affects the median dry weight: at least one level of b gives a different median."
+      },
+      "C": {
+        "h0": "C has no effect: the median dry weight is the same at every level of c (-1, 1).",
+        "h1": "C affects the median dry weight: at least one level of c gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between a and b: the effect of a on the median dry weight is the same at every level of b.",
+        "h1": "A and b interact: the effect of a on the median dry weight depends on the level of b."
+      },
+      "AC": {
+        "h0": "There is no interaction between a and c: the effect of a on the median dry weight is the same at every level of c.",
+        "h1": "A and c interact: the effect of a on the median dry weight depends on the level of c."
+      },
+      "BC": {
+        "h0": "There is no interaction between b and c: the effect of b on the median dry weight is the same at every level of c.",
+        "h1": "B and c interact: the effect of b on the median dry weight depends on the level of c."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Confounded 2^k design (incomplete blocks)",
+    "test": "Blocked 2^k ANOVA (F test)",
+    "p": [0.00762818310796334, 4.62232031786852e-42, 2.68197328363183e-08, 3.58921101397304e-21, 0.191799591948202, 9.06148202181962e-05],
+    "reject": true,
+    "assumptions_ok": false,
+    "failed": ["Normality", "Independence"],
+    "rank_test": "Quade's test (blocks removed)",
+    "rank_p": [1, 9.99900009999e-05, 0.196080391960804, 0.0016998300169983, 0.821717828217178, 0.764723527647235]
+  }
+}

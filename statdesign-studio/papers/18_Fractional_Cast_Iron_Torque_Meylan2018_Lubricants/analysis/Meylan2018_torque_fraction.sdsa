@@ -1,0 +1,158 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Meylan2018_torque_fraction",
+  "note": "I = ABCD is verified (resolution IV) and AB = CD. With D, AC and AD pooled into the error (3 df), the AB (= CD) alias set gives F(1, 3) = 16.96, p = 0.0259, the value in the practice catalog; A, B and C are not significant (p = 0.16, 0.14, 0.14).",
+  "page": "frac",
+  "problem_id": "custom",
+  "title": "Meylan, Saeidi & Wasmer (2018) – average maximum torque on textured cast iron, a 2^(4-1) fraction with I = ABCD",
+  "edited": false,
+  "meta": {
+    "title": "Meylan, Saeidi & Wasmer (2018) – average maximum torque on textured cast iron, a 2^(4-1) fraction with I = ABCD",
+    "statement": "Eight texture runs (Table 2) form a half fraction of a 2^4 design: feature depth (A, 10 or 50 µm), feature diameter (B, 100 or 300 µm), area fraction (C, 5 or 10 %) and sliding direction (D, 15° or 90°). The response is the run-level average maximum torque (N·m). The defining relation is I = ABCD (resolution IV), so each two-factor interaction is aliased with another (AB = CD, AC = BD, AD = BC). The paper's reduced model has A, B, C and AB; the three remaining contrasts (D, AC, AD) are pooled into the error (3 df). Test at the 5 % level.",
+    "parts": [],
+    "roles": {
+      "response": "Average maximum torque (N·m)",
+      "treatment": "Feature depth (µm)",
+      "factorB": "Feature diameter (µm)",
+      "factorC": "Area fraction (%)",
+      "factorD": "Sliding direction (°)",
+      "factorE": "",
+      "block": "",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "levels": {
+        "treatment": ["10", "50"],
+        "factorB": ["100", "300"],
+        "factorC": ["5", "10"],
+        "factorD": ["15", "90"]
+      }
+    },
+    "labels": {
+      "response": "average maximum torque",
+      "unit": "N·m",
+      "treatment": "feature depth",
+      "factorB": "feature diameter",
+      "factorC": "area fraction",
+      "factorD": "sliding direction"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "pool_sel": ["D", "AC", "AD"]
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Texture": ["Tx 1", "Tx 2", "Tx 3", "Tx 4", "Tx 5", "Tx 6", "Tx 7", "Tx 8"],
+    "Run order": ["5", "8", "1", "4", "3", "7", "6", "2"],
+    "Feature depth (µm)": ["50", "50", "50", "50", "10", "10", "10", "10"],
+    "Feature diameter (µm)": ["300", "100", "300", "100", "300", "100", "300", "100"],
+    "Area fraction (%)": ["5", "5", "10", "10", "5", "5", "10", "10"],
+    "Sliding direction (°)": ["15", "90", "90", "15", "90", "15", "15", "90"],
+    "Average maximum torque (N·m)": [301, 324, 227, 334, 518, 280, 380, 238]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey",
+      "pool_sel": ["D", "AC", "AD"]
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "The effect A + BCD is zero: it does not change the mean average maximum torque (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, A).",
+        "h1": "The effect A + BCD is not zero: it changes the mean average maximum torque."
+      },
+      "B": {
+        "h0": "The effect B + ACD is zero: it does not change the mean average maximum torque (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, B).",
+        "h1": "The effect B + ACD is not zero: it changes the mean average maximum torque."
+      },
+      "C": {
+        "h0": "The effect C + ABD is zero: it does not change the mean average maximum torque (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, C).",
+        "h1": "The effect C + ABD is not zero: it changes the mean average maximum torque."
+      },
+      "AB": {
+        "h0": "The effect AB + CD is zero: it does not change the mean average maximum torque (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AB).",
+        "h1": "The effect AB + CD is not zero: it changes the mean average maximum torque."
+      },
+      "AC": {
+        "h0": "The effect AC + BD is zero: it does not change the mean average maximum torque (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AC).",
+        "h1": "The effect AC + BD is not zero: it changes the mean average maximum torque."
+      },
+      "AD": {
+        "h0": "The effect AD + BC is zero: it does not change the mean average maximum torque (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AD).",
+        "h1": "The effect AD + BC is not zero: it changes the mean average maximum torque."
+      },
+      "D": {
+        "h0": "The effect D + ABC is zero: it does not change the mean average maximum torque (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, D).",
+        "h1": "The effect D + ABC is not zero: it changes the mean average maximum torque."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "The effect A + BCD is zero: it does not change the median average maximum torque (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, A).",
+        "h1": "The effect A + BCD is not zero: it changes the median average maximum torque."
+      },
+      "B": {
+        "h0": "The effect B + ACD is zero: it does not change the median average maximum torque (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, B).",
+        "h1": "The effect B + ACD is not zero: it changes the median average maximum torque."
+      },
+      "C": {
+        "h0": "The effect C + ABD is zero: it does not change the median average maximum torque (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, C).",
+        "h1": "The effect C + ABD is not zero: it changes the median average maximum torque."
+      },
+      "AB": {
+        "h0": "The effect AB + CD is zero: it does not change the median average maximum torque (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AB).",
+        "h1": "The effect AB + CD is not zero: it changes the median average maximum torque."
+      },
+      "AC": {
+        "h0": "The effect AC + BD is zero: it does not change the median average maximum torque (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AC).",
+        "h1": "The effect AC + BD is not zero: it changes the median average maximum torque."
+      },
+      "AD": {
+        "h0": "The effect AD + BC is zero: it does not change the median average maximum torque (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AD).",
+        "h1": "The effect AD + BC is not zero: it changes the median average maximum torque."
+      },
+      "D": {
+        "h0": "The effect D + ABC is zero: it does not change the median average maximum torque (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, D).",
+        "h1": "The effect D + ABC is not zero: it changes the median average maximum torque."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Factorial design (CRD)",
+    "test": "CRD ANOVA (F test)",
+    "p": [0.160240022843981, 0.136797207981882, 0.143380095744799, 0.0259388874046165],
+    "reject": true,
+    "assumptions_ok": false,
+    "failed": "Constant variance",
+    "rank_test": "Kruskal-Wallis test (factorial)",
+    "rank_p": [0.563702861650774, 0.563702861650774, 0.563702861650774, 0.020921335337794]
+  }
+}

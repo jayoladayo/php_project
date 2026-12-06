@@ -1,0 +1,9 @@
+texture,run_order,depth_um,diameter_um,area_fraction_pct,direction_deg,average_max_torque_nm
+Tx 1,5,50,300,5,15,301
+Tx 2,8,50,100,5,90,324
+Tx 3,1,50,300,10,90,227
+Tx 4,4,50,100,10,15,334
+Tx 5,3,10,300,5,90,518
+Tx 6,7,10,100,5,15,280
+Tx 7,6,10,300,10,15,380
+Tx 8,2,10,100,10,90,238

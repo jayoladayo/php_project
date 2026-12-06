@@ -1,0 +1,4 @@
+Ryder, K. (1981). Experimental Agriculture. https://doi.org/10.1017/S0014479700011601
+Full text (publisher page; see the journal for the licence): https://doi.org/10.1017/S0014479700011601
+Plot-level CSV: https://vincentarelbundock.github.io/Rdatasets/csv/agridat/ryder.groundnut.csv
+data dictionary and sensitivity analysis: https://search.r-project.org/CRAN/refmans/agridat/html/ryder.groundnut.html

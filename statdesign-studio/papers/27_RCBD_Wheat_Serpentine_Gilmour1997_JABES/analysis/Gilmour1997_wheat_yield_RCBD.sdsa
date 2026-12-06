@@ -1,0 +1,86 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Gilmour1997_wheat_yield_RCBD",
+  "note": "Treated as an RCBD with the three replicates as blocks, the 104 varieties differ (F = 1.38, p = 0.027, 103 and 206 df; the replicates differ strongly, F = 91.7), but the residual checks flag non-constant variance and dependence between neighbouring plots. The spatial layout (rows and columns of the serpentine) is not used by the page: the residuals can be mapped in the independent check.",
+  "page": "rcbd",
+  "problem_id": "custom",
+  "title": "Gilmour, Cullis & Verbyla (1997) – wheat yield of 104 varieties in 3 replicates, additive RCBD",
+  "edited": false,
+  "meta": {
+    "title": "Gilmour, Cullis & Verbyla (1997) – wheat yield of 104 varieties in 3 replicates, additive RCBD",
+    "statement": "A wheat variety trial was laid out in three replicates of 110 plots in a serpentine field (330 plots, field coordinates row and column). Three check varieties (TINCURRIN, VF655 and WW1477) are sown twice in every replicate; the other 104 varieties appear exactly once in each replicate. For the simple RCBD exercise only these 104 varieties (312 plots) are kept, with the replicate as the block. Test at the 5 % level. The paper applies a fuller spatial analysis.",
+    "parts": [],
+    "roles": {
+      "response": "Yield",
+      "treatment": "Variety",
+      "factorB": "",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "Replicate",
+      "row": "",
+      "column": "",
+      "greek": ""
+    },
+    "labels": {
+      "response": "yield",
+      "unit": "",
+      "treatment": "variety",
+      "block": "replicate"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Variety": ["(WqKPWmH*3Ag", "(WqKPWmH*3Ag", "(WqKPWmH*3Ag", "(WWH*MM)*WR*", "(WWH*MM)*WR*", "(WWH*MM)*WR*", "AMERY", "AMERY", "AMERY", "ANGAS", "ANGAS", "ANGAS", "AROONA", "AROONA", "AROONA", "BATAVIA", "BATAVIA", "BATAVIA", "BD231", "BD231", "BD231", "BEULAH", "BEULAH", "BEULAH", "BLADE", "BLADE", "BLADE", "BT_SCHOMBURG", "BT_SCHOMBURG", "BT_SCHOMBURG", "CADOUX", "CADOUX", "CADOUX", "CONDOR", "CONDOR", "CONDOR", "CORRIGIN", "CORRIGIN", "CORRIGIN", "CUNNINGHAM", "CUNNINGHAM", "CUNNINGHAM", "DGR/MNX-9-9e", "DGR/MNX-9-9e", "DGR/MNX-9-9e", "DOLLARBIRD", "DOLLARBIRD", "DOLLARBIRD", "EXCALIBUR", "EXCALIBUR", "EXCALIBUR", "GOROKE", "GOROKE", "GOROKE", "HALBERD", "HALBERD", "HALBERD", "HOUTMAN", "HOUTMAN", "HOUTMAN", "JANZ", "JANZ", "JANZ", "K2011-5*", "K2011-5*", "K2011-5*", "KATUNGA", "KATUNGA", "KATUNGA", "KIATA", "KIATA", "KIATA", "KITE", "KITE", "KITE", "KULIN", "KULIN", "KULIN", "LARK", "LARK", "LARK", "LOWAN", "LOWAN", "LOWAN", "M4997", "M4997", "M4997", "M5075", "M5075", "M5075", "M5097", "M5097", "M5097", "MACHETE", "MACHETE", "MACHETE", "MEERING", "MEERING", "MEERING", "MOLINEUX", "MOLINEUX", "MOLINEUX", "OSPREY", "OSPREY", "OSPREY", "OUYEN", "OUYEN", "OUYEN", "OXLEY", "OXLEY", "OXLEY", "PELSART", "PELSART", "PELSART", "PEROUSE", "PEROUSE", "PEROUSE", "RAC655", "RAC655", "RAC655", "RAC655'S'", "RAC655'S'", "RAC655'S'", "RAC696", "RAC696", "RAC696", "RAC710", "RAC710", "RAC710", "RAC750", "RAC750", "RAC750", "RAC759", "RAC759", "RAC759", "RAC772", "RAC772", "RAC772", "RAC777", "RAC777", "RAC777", "RAC779", "RAC779", "RAC779", "RAC787", "RAC787", "RAC787", "RAC791", "RAC791", "RAC791", "RAC792", "RAC792", "RAC792", "RAC798", "RAC798", "RAC798", "RAC804", "RAC804", "RAC804", "RAC805", "RAC805", "RAC805", "RAC806", "RAC806", "RAC806", "RAC807", "RAC807", "RAC807", "RAC808", "RAC808", "RAC808", "RAC809", "RAC809", "RAC809", "RAC810", "RAC810", "RAC810", "RAC811", "RAC811", "RAC811", "RAC812", "RAC812", "RAC812", "RAC813", "RAC813", "RAC813", "RAC814", "RAC814", "RAC814", "RAC815", "RAC815", "RAC815", "RAC816", "RAC816", "RAC816", "RAC817", "RAC817", "RAC817", "RAC818", "RAC818", "RAC818", "RAC819", "RAC819", "RAC819", "RAC820", "RAC820", "RAC820", "RAC821", "RAC821", "RAC821", "ROSELLA", "ROSELLA", "ROSELLA", "SCHOMBURGK", "SCHOMBURGK", "SCHOMBURGK", "SHRIKE", "SHRIKE", "SHRIKE", "SPEAR", "SPEAR", "SPEAR", "STILETTO", "STILETTO", "STILETTO", "SUNBRI", "SUNBRI", "SUNBRI", "SUNFIELD", "SUNFIELD", "SUNFIELD", "SUNLAND", "SUNLAND", "SUNLAND", "SWIFT", "SWIFT", "SWIFT", "TASMAN", "TASMAN", "TASMAN", "TATIARA", "TATIARA", "TATIARA", "TRIDENT", "TRIDENT", "TRIDENT", "VF299", "VF299", "VF299", "VF300", "VF300", "VF300", "VF302", "VF302", "VF302", "VF508", "VF508", "VF508", "VF519", "VF519", "VF519", "VF664", "VF664", "VF664", "VG127", "VG127", "VG127", "VG503", "VG503", "VG503", "VG506", "VG506", "VG506", "VG701", "VG701", "VG701", "VG714", "VG714", "VG714", "VG878", "VG878", "VG878", "WARBLER", "WARBLER", "WARBLER", "WI216", "WI216", "WI216", "WI221", "WI221", "WI221", "WI231", "WI231", "WI231", "WI232", "WI232", "WI232", "WILGOYNE", "WILGOYNE", "WILGOYNE", "WW1402", "WW1402", "WW1402", "WW1831", "WW1831", "WW1831", "WYUNA", "WYUNA", "WYUNA", "YARRALINKA", "YARRALINKA", "YARRALINKA"],
+    "Replicate": ["R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3", "R1", "R2", "R3"],
+    "Yield": [758, 736, 706, 774, 845, 508, 445, 803, 599, 483, 738, 508, 447, 651, 568, 400, 763, 438, 637, 712, 567, 460, 593, 553, 371, 618, 328, 526, 791, 663, 420, 661, 376, 684, 516, 554, 453, 624, 397, 400, 535, 428, 557, 754, 673, 442, 536, 547, 564, 847, 551, 444, 687, 571, 557, 749, 661, 446, 734, 319, 498, 635, 350, 629, 619, 617, 470, 785, 541, 515, 754, 361, 364, 696, 527, 477, 662, 715, 377, 443, 298, 525, 782, 363, 689, 754, 246, 405, 757, 381, 614, 740, 465, 510, 638, 285, 344, 617, 423, 600, 637, 393, 408, 655, 578, 605, 716, 396, 437, 708, 317, 440, 556, 530, 446, 592, 238, 750, 785, 254, 714, 729, 343, 710, 680, 726, 773, 743, 458, 747, 767, 381, 683, 594, 724, 701, 813, 628, 658, 758, 194, 682, 819, 637, 667, 818, 288, 699, 741, 469, 585, 569, 666, 645, 850, 627, 642, 650, 700, 630, 711, 657, 729, 845, 447, 714, 781, 358, 651, 696, 618, 820, 875, 302, 734, 611, 387, 767, 906, 581, 693, 724, 428, 790, 665, 422, 714, 635, 561, 747, 651, 396, 815, 626, 487, 762, 613, 452, 684, 727, 395, 827, 608, 328, 819, 637, 668, 689, 625, 518, 534, 509, 531, 466, 584, 680, 510, 687, 546, 370, 678, 315, 448, 910, 298, 603, 534, 335, 442, 572, 493, 506, 704, 369, 569, 596, 371, 514, 657, 473, 513, 735, 686, 481, 802, 446, 656, 706, 566, 792, 558, 442, 633, 620, 549, 684, 821, 657, 758, 793, 573, 726, 702, 379, 595, 644, 559, 684, 715, 599, 744, 750, 307, 740, 844, 485, 705, 710, 387, 734, 817, 733, 487, 733, 256, 799, 644, 696, 837, 747, 491, 657, 532, 283, 765, 690, 503, 557, 631, 546, 705, 719, 351, 633, 776, 458, 430, 709, 458, 355, 780, 257]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": "The mean yield is the same for all 104 varieties.",
+    "h1": "At least one variety has a different mean yield.",
+    "hs0": "The mean yield is the same for all 104 varieties.",
+    "hs1": "At least one variety has a different mean yield.",
+    "h0n": "The median yield is the same for all 104 varieties.",
+    "h1n": "At least one variety has a different median yield.",
+    "hs0n": "The median yield is the same for all 104 varieties.",
+    "hs1n": "At least one variety has a different median yield.",
+    "fh": null,
+    "fhn": null,
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Randomized complete block design",
+    "test": "RCBD ANOVA (F test)",
+    "p": 0.0266155471525453,
+    "reject": true,
+    "assumptions_ok": false,
+    "failed": ["Constant variance", "Independence"],
+    "rank_test": "Friedman test",
+    "rank_p": 0.0744754991374177
+  }
+}

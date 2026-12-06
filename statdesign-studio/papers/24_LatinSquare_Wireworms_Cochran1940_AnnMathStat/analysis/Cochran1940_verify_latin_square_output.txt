@@ -1,0 +1,37 @@
+Latin square: TRUE 
+
+raw counts
+            Df Sum Sq Mean Sq F value Pr(>F)  
+Row          4  84.56  21.140   2.374 0.1105  
+Column       4  22.16   5.540   0.622 0.6556  
+Trt          4 103.36  25.840   2.901 0.0682 .
+Residuals   12 106.88   8.907                 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+sqrt(count + 1)
+            Df Sum Sq Mean Sq F value Pr(>F)  
+Row          4  2.358  0.5895   1.804 0.1929  
+Column       4  0.779  0.1947   0.596 0.6725  
+Trt          4  5.762  1.4404   4.409 0.0201 *
+Residuals   12  3.920  0.3267                 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Poisson model with row and column effects (the extension in the catalog)
+Analysis of Deviance Table
+
+Model: poisson, link: log
+
+Response: Count
+
+Terms added sequentially (first to last)
+
+
+       Df Deviance Resid. Df Resid. Dev Pr(>Chi)    
+NULL                      24     64.555             
+Row     4  15.6955        20     48.860 0.003456 ** 
+Column  4   4.1584        16     44.701 0.384991    
+Trt     4  25.1934        12     19.508  4.6e-05 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1

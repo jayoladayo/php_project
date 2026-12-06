@@ -4,7 +4,7 @@
 #   paper/     the open-access PDF, or a link file when the PDF is large
 #   data/      the labelled CSV files used in the app (source_supplement/ keeps the authors' own file)
 #   analysis/  the saved analyses (.sdsa, made with Share analysis), the app's text output and the printed output of the check
-#   scripts/   the independent re-computation (Python for papers 01 to 09, base R for 10 to 15)
+#   scripts/   the independent re-computation (Python for papers 01 to 09, base R for 10 to 30)
 #   README.md  citation, licence, what the paper did, how it was replicated, the tally table and the insights
 #
 # The curated facts below (design, field, verdict, short title) drive the cards and the filters; everything else is
@@ -22,7 +22,10 @@ PAPER_DESIGNS <- list(
   lsd  = list(label = "Latin Square", icon = "grid", page = "lsd", desc = "Two blocking factors (rows and columns); here L9 orthogonal arrays read as 3 × 3 Latin squares."),
   glsd = list(label = "Graeco-Latin Square", icon = "grid4", page = "glsd", desc = "Two treatment factors laid over two blocking factors."),
   fact = list(label = "Factorial", icon = "cross", page = "fact", desc = "Crossed factors with interactions, in blocks or in a row-column layout."),
-  twok = list(label = "2^k Factorial", icon = "cross", page = "twok", desc = "Two-level designs, unreplicated (pooled error) or replicated (pure error)."))
+  twok = list(label = "2^k Factorial", icon = "cross", page = "twok", desc = "Two-level designs, unreplicated (pooled error) or replicated (pure error)."),
+  confounded = list(label = "Confounded 2^k", icon = "cross", page = "confounded", desc = "A 2^k run in blocks too small to hold every run: some effects are confounded with the blocks (completely or, across replicates, partially)."),
+  frac = list(label = "Fractional Factorial", icon = "cross", page = "frac", desc = "Only 2^(k-p) of the 2^k runs: effects are aliased, and the alias structure and the resolution tell which can be told apart."),
+  split = list(label = "Split-Plot", icon = "layers", page = "split", desc = "Whole plots and subplots with two error terms: the whole-plot factor and the subplot factors are tested against different errors."))
 
 # Do the paper's printed numbers come out of the app?
 PAPER_TALLY <- c(yes = "Values tally", partly = "Values partly tally", no = "Discrepancies found")
@@ -77,7 +80,49 @@ PAPER_META <- list(
        tally_note = "Yes, all three F ratios (0.172, 1.168, 3.910)", finding = "Order of injection has no effect; rabbits differ (F = 3.91, p = 0.012). The paper's own raw data."),
   list(num = "15", folder = "15_Factorial_Fruit_Shelf_Life_ChanAsrah2026_EKST", design = "fact", field = "Agriculture", tally = "yes",
        title = "Preservative, moisture control and storage on fruit shelf life", who = "Chan & Asrah", year = 2026, journal = "EKST",
-       tally_note = "Yes (total SS 2522.1 and the ANOVA table)", finding = "Preservative and storage dominate; Preservative × Storage and Moisture × Storage interact. The paper's own raw data."))
+       tally_note = "Yes (total SS 2522.1 and the ANOVA table)", finding = "Preservative and storage dominate; Preservative × Storage and Moisture × Storage interact. The paper's own raw data."),
+  list(num = "16", folder = "16_Confounded_Lentil_Dry_Weight_Dabdoub2011_IJSS", design = "confounded", field = "Agriculture", tally = "yes",
+       title = "Confounding in a lentil 2^3 experiment: complete and partial", who = "Dabdoub", year = 2011, journal = "Iraqi Journal of Statistical Sciences",
+       tally_note = "Yes: the confounding pattern, 6 of 7 and 7 of 7 estimable contrasts (catalog)", finding = "ABC cannot be estimated in the complete layout; partial confounding recovers it (and AC) from the other replicates."),
+  list(num = "17", folder = "17_Fractional_Blocked_Augmentation_Rios2021_EngReports", design = "frac", field = "Manufacturing & electronics", tally = "yes",
+       title = "Separating interactions from blocks by adding runs", who = "Ríos et al.", year = 2021, journal = "Engineering Reports",
+       tally_note = "Yes: the ranks 4 (initial) and 7 (with the added runs)", finding = "The 16 initial runs are a 2^(6-2) fraction with I = ABCE = ABDF = CDEF; the added runs lift the rank from 4 to 7."),
+  list(num = "18", folder = "18_Fractional_Cast_Iron_Torque_Meylan2018_Lubricants", design = "frac", field = "Manufacturing & electronics", tally = "yes",
+       title = "Torque on textured cast iron", who = "Meylan et al.", year = 2018, journal = "Lubricants",
+       tally_note = "Yes: I = ABCD, AB = CD, F(1, 3) = 16.96, p = 0.0259", finding = "Only the AB (= CD) alias set is significant, and its two interpretations cannot be told apart in the fraction."),
+  list(num = "19", folder = "19_Fractional_CNC_Spinning_Thinning_AbdAlrazzaq2018_JMMP", design = "frac", field = "Manufacturing & electronics", tally = "partly",
+       title = "Aluminum cup geometry from CNC sheet spinning", who = "Abd-Alrazzaq et al.", year = 2018, journal = "Journal of Manufacturing and Materials Processing",
+       tally_note = "Pure error SS 109.02395 on 16 df yes; the generator signs ADEF and BCDF come out +1, not −1", finding = "Feed, spinning ratio-type effects and many aliased interactions are significant; lubrication is not."),
+  list(num = "20", folder = "20_Fractional_Sugarcane_Manuring_Chinloy1953_JAgricSci", design = "fact", field = "Agriculture", tally = "partly",
+       title = "Sugarcane yield in a blocked three-level fraction", who = "Chinloy et al.", year = 1953, journal = "The Journal of Agricultural Science",
+       tally_note = "Design facts yes; the Table 6 model is only in the R check and was not compared with the paper's printed values", finding = "Phosphate dominates; the paper's model also shows block, B and M effects that the N × P × K analysis leaves in the error."),
+  list(num = "21", folder = "21_GraecoLatin_Alumina_Film_Loss_Shuyi2002_Benelux", design = "glsd", field = "Manufacturing & electronics", tally = "partly",
+       title = "Optical loss of aluminum oxide films", who = "Shuyi et al.", year = 2002, journal = "IEEE/LEOS Benelux Chapter Symposium",
+       tally_note = "Decisions yes (all p > 0.05); the total SS is 20.33, not the 68.666 printed in Table 3", finding = "No factor is significant; the recomputed total sum of squares differs from the printed one."),
+  list(num = "22", folder = "22_GraecoLatin_Cordierite_Ceramics_Huang2025_Materials", design = "glsd", field = "Civil & materials", tally = "yes",
+       title = "Porosity and strength of honeycomb cordierite ceramics", who = "Huang et al.", year = 2025, journal = "Materials",
+       tally_note = "Yes: holding time p = 0.0455 for the porosity, 3 residual df (the paper prints no ANOVA)", finding = "The factor ranking changes between the porosity (holding time) and the strength (sintering temperature)."),
+  list(num = "23", folder = "23_LatinSquare_Potato_Potash_EdenFisher1929_JAgricSci", design = "lsd", field = "Agriculture", tally = "partly",
+       title = "Potato yield and potash source", who = "Eden & Fisher", year = 1929, journal = "The Journal of Agricultural Science",
+       tally_note = "Latin squares and ANOVA fits done; the paper's Tables 2 and 4 are not in the pack, so the values are not compared", finding = "Potash treatment is significant in both squares; the rows matter in 1926a and the columns in 1925a."),
+  list(num = "24", folder = "24_LatinSquare_Wireworms_Cochran1940_AnnMathStat", design = "lsd", field = "Agriculture", tally = "yes",
+       title = "Wireworm counts under fumigant treatments", who = "Cochran", year = 1940, journal = "The Annals of Mathematical Statistics",
+       tally_note = "Yes: 12 residual df; the square-root transform changes the decision", finding = "Raw counts: treatment p = 0.068; sqrt(count + 1): p = 0.020."),
+  list(num = "26", folder = "26_RCBD_Groundnut_Plot_Swap_Ryder1981_ExpAgric", design = "rcbd", field = "Agriculture", tally = "yes",
+       title = "Groundnut yields and a suspected plot-label swap", who = "Ryder", year = 1981, journal = "Experimental Agriculture",
+       tally_note = "Yes: the two largest residuals are the block-3 plots of A and B (−1.12, +1.30)", finding = "Swapping the two yields cuts the error mean square from 0.439 to 0.182 and makes the variety effect significant."),
+  list(num = "27", folder = "27_RCBD_Wheat_Serpentine_Gilmour1997_JABES", design = "rcbd", field = "Agriculture", tally = "partly",
+       title = "Wheat variety yields and a serpentine field pattern", who = "Gilmour et al.", year = 1997, journal = "Journal of Agricultural, Biological, and Environmental Statistics",
+       tally_note = "RCBD done; the file has 107 distinct varieties, not the 108 of the catalog, and the residual checks fail", finding = "The varieties differ (p = 0.027), but the residuals are dependent and heteroscedastic: the spatial pattern the paper models."),
+  list(num = "28", folder = "28_2k_Printed_ABS_Patches_Chadha2022_JMMP", design = "twok", field = "Manufacturing & electronics", tally = "partly",
+       title = "Strength of printed patches on cracked ABS bars", who = "Chadha et al.", year = 2022, journal = "Journal of Manufacturing and Materials Processing",
+       tally_note = "Raw-scale means and pure error yes; the paper's Table 4 p-values (Box-Cox scale) are not reproduced", finding = "Print speed, deposition temperature and their interaction are significant on the raw scale."),
+  list(num = "29", folder = "29_Factorial_Turnip_Density_Spacing_PiephoEdmondson2018_JAC", design = "fact", field = "Agriculture", tally = "yes",
+       title = "Turnip yield by seeding density and row spacing", who = "Piepho & Edmondson", year = 2018, journal = "Journal of Agronomy and Crop Science",
+       tally_note = "Yes: df 4, 3, 12 and 38", finding = "Density, spacing and their interaction are all significant on the log scale."),
+  list(num = "30", folder = "30_SplitPlot_Oats_Yates1935_JRSSsupp", design = "split", field = "Agriculture", tally = "yes",
+       title = "Oat grain yields by variety and nitrogen", who = "Yates", year = 1935, journal = "Supplement to the Journal of the Royal Statistical Society",
+       tally_note = "Yes: error df 10 and 45", finding = "Nitrogen is highly significant; variety and the variety × nitrogen interaction are not."))
 
 # ---------- Reading a paper's folder ----------
 
@@ -166,7 +211,7 @@ paper_roles <- function(x) {
   data.frame(Role = vapply(keep, function(k) sub(" \\(.*$", "", md$labels[[k]] %||% lab[[k]]), ""), Column = unname(unlist(r[keep])), stringsAsFactors = FALSE, row.names = NULL)
 }
 
-# The papers, read once (the registry is small: fifteen folders).
+# The papers, read once (the registry is small: a folder for each paper).
 papers_all <- local({
   cache <- NULL
   function() {

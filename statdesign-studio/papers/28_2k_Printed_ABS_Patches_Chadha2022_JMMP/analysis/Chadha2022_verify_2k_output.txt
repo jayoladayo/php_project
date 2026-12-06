@@ -1,0 +1,16 @@
+     10      50 
+2122.50 1843.25 
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+S            1 311922  311922 116.705 4.75e-06 ***
+R            1   1806    1806   0.676 0.434851    
+T            1 105950  105950  39.641 0.000234 ***
+S:R          1   2756    2756   1.031 0.339592    
+S:T          1 254520  254520  95.228 1.02e-05 ***
+R:T          1   9900    9900   3.704 0.090469 .  
+S:R:T        1   1056    1056   0.395 0.547108    
+Residuals    8  21382    2673                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+pure error SS = 21382 on 8 df (catalog: 21,382 on 8)
+
+The paper reports a Box-Cox transformation for its Table 4 p-values; it is not reproduced here.

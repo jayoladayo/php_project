@@ -1,0 +1,4 @@
+Cochran, W. G. (1940). The Annals of Mathematical Statistics. https://www.jstor.org/stable/2235680 (the same dataset is documented in connection with Cochran 1938 and Snee 1980)
+Full text (publisher page; see the journal for the licence): https://www.jstor.org/stable/2235680
+Plot-level CSV: https://vincentarelbundock.github.io/Rdatasets/csv/agridat/cochran.wireworms.csv
+data dictionary: https://search.r-project.org/CRAN/refmans/agridat/html/cochran.wireworms.html

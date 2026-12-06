@@ -1,0 +1,92 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Shuyi2002_optical_loss_graeco_latin",
+  "note": "No effect is significant: argon p = 0.651, oxygen p = 0.903, power p = 0.286, temperature p = 0.280, with 3 residual df, as in the paper's decisions. The total sum of squares recomputed from the printed responses is 20.3346; Table 3 of the paper prints 68.666.",
+  "page": "glsd",
+  "problem_id": "custom",
+  "title": "Shuyi et al. (2002) – optical loss of aluminum oxide films, an L16 array read as a 4 × 4 Graeco-Latin square",
+  "edited": false,
+  "meta": {
+    "title": "Shuyi et al. (2002) – optical loss of aluminum oxide films, an L16 array read as a 4 × 4 Graeco-Latin square",
+    "statement": "Sixteen aluminum oxide films were made at four levels (L1 to L4) of four factors: argon flow, oxygen flow, sputtering power and substrate temperature (Table 2), and the optical loss (dB/cm) was measured. The 16 runs form an orthogonal array in which every pair of factors has all 16 ordered level pairs once, so they are analysed as a Graeco-Latin square: argon in the rows, oxygen in the columns, power as the Latin treatment and temperature as the Greek treatment. The levels are the printed design matrix (one row's printed physical settings look inconsistent with its code). Test at the 5 % level.",
+    "parts": [],
+    "roles": {
+      "response": "Optical loss (dB/cm)",
+      "treatment": "Power",
+      "factorB": "",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "Argon",
+      "column": "Oxygen",
+      "greek": "Temperature"
+    },
+    "labels": {
+      "response": "optical loss",
+      "unit": "dB/cm",
+      "treatment": "power",
+      "greek": "temperature",
+      "row": "argon flow",
+      "column": "oxygen flow"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Table row": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"],
+    "Run order": ["4", "9", "2", "12", "8", "10", "11", "3", "13", "1", "5", "6", "14", "7", "16", "15"],
+    "Argon": ["L1", "L1", "L1", "L1", "L2", "L2", "L2", "L2", "L3", "L3", "L3", "L3", "L4", "L4", "L4", "L4"],
+    "Oxygen": ["L1", "L2", "L3", "L4", "L1", "L2", "L3", "L4", "L1", "L2", "L3", "L4", "L1", "L2", "L3", "L4"],
+    "Power": ["L1", "L2", "L3", "L4", "L2", "L1", "L4", "L3", "L3", "L4", "L1", "L2", "L4", "L3", "L2", "L1"],
+    "Temperature": ["L1", "L3", "L4", "L2", "L2", "L4", "L3", "L1", "L3", "L1", "L2", "L4", "L4", "L2", "L1", "L3"],
+    "Optical loss (dB/cm)": [5.086, 0.853, 2.052, 1.597, 1.002, 1.543, 0.541, 3.133, 0.854, 1.814, 2.435, 1.296, 1.091, 2.908, 0.825, 1.299]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": "The mean optical loss is the same for all 4 powers.",
+    "h1": "At least one power has a different mean optical loss.",
+    "hs0": "The mean optical loss is the same for all 4 powers.",
+    "hs1": "At least one power has a different mean optical loss.",
+    "h0n": "The median optical loss is the same for all 4 powers.",
+    "h1n": "At least one power has a different median optical loss.",
+    "hs0n": "The median optical loss is the same for all 4 powers.",
+    "hs1n": "At least one power has a different median optical loss.",
+    "fh": null,
+    "fhn": null,
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Graeco-Latin square",
+    "test": "GLSD ANOVA (F test)",
+    "p": 0.285598943683673,
+    "reject": false,
+    "assumptions_ok": false,
+    "failed": "Normality",
+    "rank_test": "Quade's test",
+    "rank_p": 0.0027997200279972
+  }
+}

@@ -1,0 +1,37 @@
+plots: 81  blocks: 9  plots per N x P x K combination: 3 
+distinct treatments: 81  (a one-third fraction of 3^5 = 243)
+Analysis of Variance Table
+
+Response: yield
+          Df  Sum Sq Mean Sq F value    Pr(>F)    
+block      8 10.6223  1.3278  2.9797  0.008942 ** 
+n          2  4.5399  2.2699  5.0940  0.010037 *  
+p          2 11.9864  5.9932 13.4496 2.517e-05 ***
+k          2  2.5091  1.2546  2.8154  0.070230 .  
+b          2  5.2851  2.6426  5.9303  0.005112 ** 
+m          2 13.9405  6.9702 15.6422 6.566e-06 ***
+n:p        4  5.0740  1.2685  2.8467  0.034366 *  
+n:k        4  1.2432  0.3108  0.6975  0.597636    
+n:b        4  1.9243  0.4811  1.0796  0.377618    
+n:m        4  2.1110  0.5277  1.1843  0.330265    
+Residuals 46 20.4979  0.4456                      
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+rank of the Table 6 model = 35 
+rank of the saturated model = 81 of 81 plots; coefficients not estimable: 170 
+
+The model of the app analysis (N x P x K, no blocks):
+Analysis of Variance Table
+
+Response: yield
+          Df Sum Sq Mean Sq F value   Pr(>F)   
+n          2  4.540  2.2699  2.4415 0.096587 . 
+p          2 11.986  5.9932  6.4461 0.003087 **
+k          2  2.509  1.2546  1.3494 0.268010   
+n:p        4  5.074  1.2685  1.3644 0.258483   
+n:k        4  1.243  0.3108  0.3343 0.853695   
+p:k        4  1.426  0.3565  0.3834 0.819540   
+n:p:k      8  2.749  0.3436  0.3696 0.932105   
+Residuals 54 50.206  0.9297                    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1

@@ -131,7 +131,7 @@
       return [
         { t: '.tab-pane[data-value="papers"] .page-head', place: 'bottom', title: 'Paper Replications', text: 'Published experiments that the group re-created with the app. <b>Load all datasets</b> puts every paper\u2019s data into Data Studio; <b>Project file</b> downloads the same data as a project.' },
         { t: '.pp-stats', place: 'bottom', title: 'At a glance', text: 'How many papers and saved analyses there are, the designs they cover, and how many reproduce exactly.' },
-        { t: '#papers-design', place: 'bottom', title: 'Choose a design', text: 'Show every paper, or only those of one design: one sample, CRD, RCBD, Latin square, Graeco-Latin square, factorial or 2<sup>k</sup> factorial.' },
+        { t: '#papers-design', place: 'bottom', title: 'Choose a design', text: 'Show every paper, or only those of one design: one sample, CRD, RCBD, Latin square, Graeco-Latin square, factorial, 2<sup>k</sup> factorial, confounded 2<sup>k</sup>, fractional factorial or split-plot.' },
         { t: '.pp-filters', place: 'bottom', title: 'Filters and grouping', text: 'Filter by <b>whether the values tally</b> and by <b>field</b>, change the order, and group the papers. Click a group heading to collapse it.' },
         { t: '.tab-pane[data-value="papers"] .pp-card', place: 'right', title: 'A paper', text: 'Each card shows the design, the verdict, the main finding and the number of saved analyses. Click it to go through the paper step by step.' }
       ];

@@ -1,0 +1,86 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Cochran1940_wireworms_raw_counts",
+  "note": "On the raw counts the treatment effect is not significant (F = 2.90, p = 0.068); rows p = 0.11, columns p = 0.66.",
+  "page": "lsd",
+  "problem_id": "custom",
+  "title": "Cochran (1940) – wireworm counts, 5 × 5 Latin square, raw counts",
+  "edited": false,
+  "meta": {
+    "title": "Cochran (1940) – wireworm counts, 5 × 5 Latin square, raw counts",
+    "statement": "The number of wireworms in 25 plots was counted in a 5 × 5 Latin square with five fumigant treatments (K, M, N, O, P), each once in every row and column. The residual has 12 df. Test at the 5 % level. The response is the raw count.",
+    "parts": [],
+    "roles": {
+      "response": "Wireworm count",
+      "treatment": "Treatment",
+      "factorB": "",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "Row",
+      "column": "Column",
+      "greek": ""
+    },
+    "labels": {
+      "response": "wireworm count",
+      "unit": "",
+      "treatment": "fumigant treatment",
+      "row": "row",
+      "column": "column"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Row": ["1", "2", "3", "4", "5", "1", "2", "3", "4", "5", "1", "2", "3", "4", "5", "1", "2", "3", "4", "5", "1", "2", "3", "4", "5"],
+    "Column": ["1", "1", "1", "1", "1", "2", "2", "2", "2", "2", "3", "3", "3", "3", "3", "4", "4", "4", "4", "4", "5", "5", "5", "5", "5"],
+    "Treatment": ["P", "M", "O", "N", "K", "O", "K", "M", "P", "N", "N", "O", "K", "M", "P", "K", "N", "P", "O", "M", "M", "P", "N", "K", "O"],
+    "Wireworm count": [3, 6, 4, 17, 4, 2, 0, 9, 8, 4, 5, 6, 1, 8, 2, 1, 4, 6, 9, 4, 4, 4, 5, 0, 8]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": "The mean wireworm count is the same for all 5 fumigant treatments.",
+    "h1": "At least one fumigant treatment has a different mean wireworm count.",
+    "hs0": "The mean wireworm count is the same for all 5 fumigant treatments.",
+    "hs1": "At least one fumigant treatment has a different mean wireworm count.",
+    "h0n": "The median wireworm count is the same for all 5 fumigant treatments.",
+    "h1n": "At least one fumigant treatment has a different median wireworm count.",
+    "hs0n": "The median wireworm count is the same for all 5 fumigant treatments.",
+    "hs1n": "At least one fumigant treatment has a different median wireworm count.",
+    "fh": null,
+    "fhn": null,
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Latin square",
+    "test": "LSD ANOVA (F test)",
+    "p": 0.0681802479261322,
+    "reject": false,
+    "assumptions_ok": true,
+    "failed": []
+  }
+}

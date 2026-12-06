@@ -1,0 +1,4 @@
+Yates, F. (1935). Complex Experiments. Supplement to the Journal of the Royal Statistical Society, 2(2), 181–247. https://academic.oup.com/jrsssb/article/2/2/181/7026418
+Full text (publisher page; see the journal for the licence): https://academic.oup.com/jrsssb/article/2/2/181/7026418
+Plot-level CSV: https://vincentarelbundock.github.io/Rdatasets/csv/agridat/yates.oats.csv
+data dictionary: https://search.r-project.org/CRAN/refmans/agridat/html/yates.oats.html

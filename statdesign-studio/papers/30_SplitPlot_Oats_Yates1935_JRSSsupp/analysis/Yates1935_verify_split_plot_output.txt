@@ -1,0 +1,20 @@
+
+Error: Block
+          Df Sum Sq Mean Sq F value Pr(>F)
+Residuals  5  15875    3175               
+
+Error: Block:Variety
+          Df Sum Sq Mean Sq F value Pr(>F)
+Variety    2   1786   893.2   1.485  0.272
+Residuals 10   6013   601.3               
+
+Error: Within
+          Df Sum Sq Mean Sq F value   Pr(>F)    
+N          3  20020    6673  37.686 2.46e-12 ***
+Variety:N  6    322      54   0.303    0.932    
+Residuals 45   7969     177                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+error df: whole plots 10, subplots 45 (catalog)
+
+Grain in lb per subplot is the same data divided by 4: TRUE 

@@ -1,0 +1,28 @@
+StatDesign Studio output - Huang et al. (2025) – porosity (%) of cordierite ceramics, 4 × 4 Graeco-Latin square
+Layout: Graeco-Latin square. Test: GLSD ANOVA (F test). alpha = 0.05
+
+ANOVA table
+                        Source df Sum of squares Mean square     F0 P-value
+      Pore former (treatments)  3        98.8736     32.9579 2.6681  0.2208
+  Sintering temperature (rows)  3        139.106     46.3686 3.7537  0.1530
+        Holding time (columns)  3        369.219     123.073 9.9632  0.0455
+ Sintering aid (Greek letters)  3        127.645     42.5484 3.4445  0.1684
+                         Error  3        37.0582     12.3527               
+                         Total 15        771.902                           
+
+Assumption checks on the residuals
+                                     Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the Graeco-Latin square model 16         0.8553         0.0163
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p     Result
+             0.0244               0.4811       0.0742 Not normal
+                             Test                               Statistic    df
+                    Breusch-Pagan BP = 0.00000000000000000000000000001473    12
+ Levene, median (for information)                              F = 0.6141 3, 12
+ p-value   Result
+  1.0000 Constant
+  0.6188 Constant
+                            Test   Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 0.2522  1  0.6155 Independent
+ Durbin-Watson (for information)  DW = 1.952  —  0.7131 Independent
+
+All assumptions hold: FALSE (not satisfied: Normality)

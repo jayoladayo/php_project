@@ -1,0 +1,157 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Chinloy1953_sugar_cane_N_P_K_factorial",
+  "note": "A simplification: N, P and K as a 3 × 3 × 3 factorial in a CRD, ignoring the blocks, B and M. Phosphate is significant (p = 0.003) and nitrogen almost (p = 0.097); the block, B and M effects (all significant in the paper's model) fall into the error here. See the README: this is not the paper's Table 6 model.",
+  "page": "fact",
+  "problem_id": "custom",
+  "title": "Chinloy, Innes & Finney (1953) – sugar-cane yield of the 81 plots of the one-third fraction, nitrogen × phosphate × potash (blocks and the factors B and M not modelled)",
+  "edited": false,
+  "meta": {
+    "title": "Chinloy, Innes & Finney (1953) – sugar-cane yield of the 81 plots of the one-third fraction, nitrogen × phosphate × potash (blocks and the factors B and M not modelled)",
+    "statement": "A one-third fraction (81 plots in 9 blocks of 9) of a five-factor, three-level manuring experiment: nitrogen (N), phosphate (P), potash (K) and two more factors, B and M, each at levels 0, 1 and 2. The fraction is balanced: every combination of N, P and K occurs exactly three times. This analysis treats the three factors N, P and K as a 3 × 3 × 3 factorial with three replicates per cell (81 plots); the blocks and the factors B and M are not in this model (the page does not fit a fraction of three-level factors or blocks that do not hold every treatment). The paper's own model, with blocks, the five main effects and the four N × other interactions, is fitted in the independent check. Test at the 5 % level.",
+    "parts": [],
+    "roles": {
+      "response": "Yield",
+      "treatment": "Nitrogen (N)",
+      "factorB": "Phosphate (P)",
+      "factorC": "Potash (K)",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "levels": {
+        "treatment": ["0", "1", "2"],
+        "factorB": ["0", "1", "2"],
+        "factorC": ["0", "1", "2"]
+      }
+    },
+    "labels": {
+      "response": "yield",
+      "unit": "",
+      "treatment": "nitrogen",
+      "factorB": "phosphate",
+      "factorC": "potash"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Block": ["B1", "B1", "B1", "B2", "B2", "B2", "B3", "B3", "B3", "B1", "B1", "B1", "B2", "B2", "B2", "B3", "B3", "B3", "B1", "B1", "B1", "B2", "B2", "B2", "B3", "B3", "B3", "B4", "B4", "B4", "B5", "B5", "B5", "B6", "B6", "B6", "B4", "B4", "B4", "B5", "B5", "B5", "B6", "B6", "B6", "B4", "B4", "B4", "B5", "B5", "B5", "B6", "B6", "B6", "B7", "B7", "B7", "B8", "B8", "B8", "B9", "B9", "B9", "B7", "B7", "B7", "B8", "B8", "B8", "B9", "B9", "B9", "B7", "B7", "B7", "B8", "B8", "B8", "B9", "B9", "B9"],
+    "Row": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "1", "2", "3", "4", "5", "6", "7", "8", "9", "1", "2", "3", "4", "5", "6", "7", "8", "9", "1", "2", "3", "4", "5", "6", "7", "8", "9", "1", "2", "3", "4", "5", "6", "7", "8", "9", "1", "2", "3", "4", "5", "6", "7", "8", "9", "1", "2", "3", "4", "5", "6", "7", "8", "9", "1", "2", "3", "4", "5", "6", "7", "8", "9", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
+    "Column": ["1", "1", "1", "1", "1", "1", "1", "1", "1", "2", "2", "2", "2", "2", "2", "2", "2", "2", "3", "3", "3", "3", "3", "3", "3", "3", "3", "4", "4", "4", "4", "4", "4", "4", "4", "4", "5", "5", "5", "5", "5", "5", "5", "5", "5", "6", "6", "6", "6", "6", "6", "6", "6", "6", "7", "7", "7", "7", "7", "7", "7", "7", "7", "8", "8", "8", "8", "8", "8", "8", "8", "8", "9", "9", "9", "9", "9", "9", "9", "9", "9"],
+    "Treatment": ["112", "22222", "20101", "210", "11100", "22020", "10000", "21220", "11212", "10120", "12211", "11002", "1122", "12012", "21111", "22", "12121", "2110", "1021", "2200", "21010", "10221", "20202", "2001", "20011", "1201", "22102", "21201", "20022", "11220", "22200", "21021", "1002", "21002", "2222", "1010", "22110", "1212", "0", "120", "11010", "12222", "10112", "101", "12200", "2121", "12102", "10011", "20112", "10101", "2211", "20120", "11021", "22211", "10210", "11122", "21100", "12020", "21122", "20210", "1220", "2102", "10022", "22012", "2020", "20221", "221", "11111", "10202", "11201", "21212", "11", "1111", "202", "12001", "1100", "2012", "22001", "22121", "20000", "12110"],
+    "Nitrogen (N)": ["0", "2", "2", "0", "1", "2", "1", "2", "1", "1", "1", "1", "0", "1", "2", "0", "1", "0", "0", "0", "2", "1", "2", "0", "2", "0", "2", "2", "2", "1", "2", "2", "0", "2", "0", "0", "2", "0", "0", "0", "1", "1", "1", "0", "1", "0", "1", "1", "2", "1", "0", "2", "1", "2", "1", "1", "2", "1", "2", "2", "0", "0", "1", "2", "0", "2", "0", "1", "1", "1", "2", "0", "0", "0", "1", "0", "0", "2", "2", "2", "1"],
+    "Phosphate (P)": ["0", "2", "0", "0", "1", "2", "0", "1", "1", "0", "2", "1", "1", "2", "1", "0", "2", "2", "1", "2", "1", "0", "0", "2", "0", "1", "2", "1", "0", "1", "2", "1", "1", "1", "2", "1", "2", "1", "0", "0", "1", "2", "0", "0", "2", "2", "2", "0", "0", "0", "2", "0", "1", "2", "0", "1", "1", "2", "1", "0", "1", "2", "0", "2", "2", "0", "0", "1", "0", "1", "1", "0", "1", "0", "2", "1", "2", "2", "2", "0", "2"],
+    "Potash (K)": ["1", "2", "1", "2", "1", "0", "0", "2", "2", "1", "2", "0", "1", "0", "1", "0", "1", "1", "0", "2", "0", "2", "2", "0", "0", "2", "1", "2", "0", "2", "2", "0", "0", "0", "2", "0", "1", "2", "0", "1", "0", "2", "1", "1", "2", "1", "1", "0", "1", "1", "2", "1", "0", "2", "2", "1", "1", "0", "1", "2", "2", "1", "0", "0", "0", "2", "2", "1", "2", "2", "2", "0", "1", "2", "0", "1", "0", "0", "1", "0", "1"],
+    "Factor B": ["1", "2", "0", "1", "0", "2", "0", "2", "1", "2", "1", "0", "2", "1", "1", "2", "2", "1", "2", "0", "1", "2", "0", "0", "1", "0", "0", "0", "2", "2", "0", "2", "0", "0", "2", "1", "1", "1", "0", "2", "1", "2", "1", "0", "0", "2", "0", "1", "1", "0", "1", "2", "2", "1", "1", "2", "0", "2", "2", "1", "2", "0", "2", "1", "2", "2", "2", "1", "0", "0", "1", "1", "1", "0", "0", "0", "1", "0", "2", "0", "1"],
+    "Factor M": ["2", "2", "1", "0", "0", "0", "0", "0", "2", "0", "1", "2", "2", "2", "1", "2", "1", "0", "1", "0", "0", "1", "2", "1", "1", "1", "2", "1", "2", "0", "0", "1", "2", "2", "2", "0", "0", "2", "0", "0", "0", "2", "2", "1", "0", "1", "2", "1", "2", "1", "1", "0", "1", "1", "0", "2", "0", "0", "2", "0", "0", "2", "2", "2", "0", "1", "1", "1", "2", "1", "2", "1", "1", "2", "1", "0", "2", "1", "1", "0", "0"],
+    "Yield": [5.91, 5.93, 4.11, 3.94, 4.69, 5.25, 2.68, 5.71, 6.27, 4.1, 6.44, 5.21, 5.51, 5.53, 5.14, 6.05, 6.12, 4.16, 5.01, 5.1, 4.84, 4.73, 4.9, 4.99, 3.4, 4.37, 5.59, 5.23, 6.05, 5.41, 5.16, 5.49, 3.82, 4.47, 4.79, 1.86, 5.86, 5.85, 2.58, 4.96, 5.18, 5.41, 5.18, 3.69, 4.69, 5.84, 5.27, 5.6, 4.91, 4.69, 4.73, 3.28, 5.1, 5.14, 2.63, 5.73, 5.1, 4.95, 5.25, 2.68, 2.83, 4.33, 4.87, 5.76, 4.61, 6.22, 3.55, 6.33, 3.24, 5.68, 4.98, 3.98, 4.93, 4.85, 4.93, 4.44, 4.14, 4.68, 5.15, 2.54, 4.87]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "Nitrogen has no effect: the mean yield is the same at every level of nitrogen (0, 1, 2).",
+        "h1": "Nitrogen affects the mean yield: at least one level of nitrogen gives a different mean."
+      },
+      "B": {
+        "h0": "Phosphate has no effect: the mean yield is the same at every level of phosphate (0, 1, 2).",
+        "h1": "Phosphate affects the mean yield: at least one level of phosphate gives a different mean."
+      },
+      "C": {
+        "h0": "Potash has no effect: the mean yield is the same at every level of potash (0, 1, 2).",
+        "h1": "Potash affects the mean yield: at least one level of potash gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between nitrogen and phosphate: the effect of nitrogen on the mean yield is the same at every level of phosphate.",
+        "h1": "Nitrogen and phosphate interact: the effect of nitrogen on the mean yield depends on the level of phosphate."
+      },
+      "AC": {
+        "h0": "There is no interaction between nitrogen and potash: the effect of nitrogen on the mean yield is the same at every level of potash.",
+        "h1": "Nitrogen and potash interact: the effect of nitrogen on the mean yield depends on the level of potash."
+      },
+      "BC": {
+        "h0": "There is no interaction between phosphate and potash: the effect of phosphate on the mean yield is the same at every level of potash.",
+        "h1": "Phosphate and potash interact: the effect of phosphate on the mean yield depends on the level of potash."
+      },
+      "ABC": {
+        "h0": "There is no nitrogen × phosphate × potash interaction: the nitrogen × phosphate interaction on the mean yield is the same at every level of potash.",
+        "h1": "The nitrogen × phosphate × potash interaction is present: the nitrogen × phosphate interaction on the mean yield depends on the level of potash."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "Nitrogen has no effect: the median yield is the same at every level of nitrogen (0, 1, 2).",
+        "h1": "Nitrogen affects the median yield: at least one level of nitrogen gives a different median."
+      },
+      "B": {
+        "h0": "Phosphate has no effect: the median yield is the same at every level of phosphate (0, 1, 2).",
+        "h1": "Phosphate affects the median yield: at least one level of phosphate gives a different median."
+      },
+      "C": {
+        "h0": "Potash has no effect: the median yield is the same at every level of potash (0, 1, 2).",
+        "h1": "Potash affects the median yield: at least one level of potash gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between nitrogen and phosphate: the effect of nitrogen on the median yield is the same at every level of phosphate.",
+        "h1": "Nitrogen and phosphate interact: the effect of nitrogen on the median yield depends on the level of phosphate."
+      },
+      "AC": {
+        "h0": "There is no interaction between nitrogen and potash: the effect of nitrogen on the median yield is the same at every level of potash.",
+        "h1": "Nitrogen and potash interact: the effect of nitrogen on the median yield depends on the level of potash."
+      },
+      "BC": {
+        "h0": "There is no interaction between phosphate and potash: the effect of phosphate on the median yield is the same at every level of potash.",
+        "h1": "Phosphate and potash interact: the effect of phosphate on the median yield depends on the level of potash."
+      },
+      "ABC": {
+        "h0": "There is no nitrogen × phosphate × potash interaction: the nitrogen × phosphate interaction on the median yield is the same at every level of potash.",
+        "h1": "The nitrogen × phosphate × potash interaction is present: the nitrogen × phosphate interaction on the median yield depends on the level of potash."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Factorial design (CRD)",
+    "test": "CRD ANOVA (F test)",
+    "p": [0.0965872204259723, 0.00308665717642509, 0.268009553421673, 0.258482619984407, 0.853694963915798, 0.819539731096168, 0.932104809010089],
+    "reject": true,
+    "assumptions_ok": false,
+    "failed": "Constant variance",
+    "rank_test": "Kruskal-Wallis test (factorial)",
+    "rank_p": [0.0427029328717902, 0.00612007754112949, 0.467443932283759, 0.00502220858631702, 0.328184778423417, 0.0818864508569702, 0.290725882894156]
+  }
+}

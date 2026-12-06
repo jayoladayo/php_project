@@ -1,0 +1,90 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Huang2025_porosity_graeco_latin",
+  "note": "Holding time is the only significant factor (F = 9.963, p = 0.0455) with 3 residual df, as in the practice catalog; temperature p = 0.153, pore former p = 0.221, sintering aid p = 0.168.",
+  "page": "glsd",
+  "problem_id": "custom",
+  "title": "Huang et al. (2025) – porosity (%) of cordierite ceramics, 4 × 4 Graeco-Latin square",
+  "edited": false,
+  "meta": {
+    "title": "Huang et al. (2025) – porosity (%) of cordierite ceramics, 4 × 4 Graeco-Latin square",
+    "statement": "Honeycomb cordierite ceramics were made in 16 runs of an L16 orthogonal array (Table 2): sintering temperature (800, 900, 1000, 1150 °C), holding time (1 to 4 h), pore former (0, 5, 10, 15 %) and sintering aid (6, 9, 12, 15 %). The four columns have all 16 ordered level pairs for each pair of factors, so the table is read as a 4 × 4 Graeco-Latin square: temperature in the rows, holding time in the columns, pore former as the Latin treatment and sintering aid as the Greek treatment. The paper itself uses range analysis; the ANOVA is calculated from Table 2. Test at the 5 % level. The response is the porosity (%).",
+    "parts": [],
+    "roles": {
+      "response": "Porosity (%)",
+      "treatment": "Pore former (%)",
+      "factorB": "",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "Sintering temperature (°C)",
+      "column": "Holding time (h)",
+      "greek": "Sintering aid (%)"
+    },
+    "labels": {
+      "response": "porosity",
+      "unit": "%",
+      "treatment": "pore former",
+      "greek": "sintering aid",
+      "row": "sintering temperature",
+      "column": "holding time"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Sintering temperature (°C)": ["800", "900", "1000", "1150", "800", "900", "1000", "1150", "800", "900", "1000", "1150", "800", "900", "1000", "1150"],
+    "Holding time (h)": ["1", "1", "1", "1", "2", "2", "2", "2", "3", "3", "3", "3", "4", "4", "4", "4"],
+    "Pore former (%)": ["0", "5", "10", "15", "10", "15", "0", "5", "15", "10", "5", "0", "5", "0", "15", "10"],
+    "Sintering aid (%)": ["6", "9", "12", "15", "9", "6", "15", "12", "12", "15", "6", "9", "15", "12", "9", "6"],
+    "Porosity (%)": [76.46, 69.45, 71.29, 69.27, 72.98, 73.22, 60.01, 57.24, 61.2, 56.91, 63.92, 51.79, 58.94, 61.34, 69.83, 60.58]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": "The mean porosity is the same for all 4 pore formers.",
+    "h1": "At least one pore former has a different mean porosity.",
+    "hs0": "The mean porosity is the same for all 4 pore formers.",
+    "hs1": "At least one pore former has a different mean porosity.",
+    "h0n": "The median porosity is the same for all 4 pore formers.",
+    "h1n": "At least one pore former has a different median porosity.",
+    "hs0n": "The median porosity is the same for all 4 pore formers.",
+    "hs1n": "At least one pore former has a different median porosity.",
+    "fh": null,
+    "fhn": null,
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Graeco-Latin square",
+    "test": "GLSD ANOVA (F test)",
+    "p": 0.220808381609984,
+    "reject": false,
+    "assumptions_ok": false,
+    "failed": "Normality",
+    "rank_test": "Quade's test",
+    "rank_p": 0.0043995600439956
+  }
+}

@@ -1,0 +1,4 @@
+Gilmour, Cullis & Verbyla (1997). Journal of Agricultural, Biological, and Environmental Statistics. https://doi.org/10.2307/1400446
+Full text (publisher page; see the journal for the licence): https://doi.org/10.2307/1400446
+Plot-level CSV: https://vincentarelbundock.github.io/Rdatasets/csv/agridat/gilmour.serpentine.csv
+data dictionary: https://search.r-project.org/CRAN/refmans/agridat/html/gilmour.serpentine.html

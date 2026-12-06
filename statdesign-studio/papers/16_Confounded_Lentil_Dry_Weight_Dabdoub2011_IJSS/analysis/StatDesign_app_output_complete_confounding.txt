@@ -1,0 +1,28 @@
+StatDesign Studio output - Dabdoub (2011) – lentil dry weight, 2^3 in 14 blocks of four, ABC confounded in every replicate (complete confounding)
+Layout: Confounded 2^k design (incomplete blocks). Test: Blocked 2^k ANOVA (F test). alpha = 0.05
+
+ANOVA table
+         Source df Sum of squares Mean square      F0  P-value
+ Block (blocks) 13           1.28   0.0984615 0.95285   0.5127
+              A  1       0.825714    0.825714  7.9908   0.0076
+              B  1        654.178     654.178 6,330.8 < 0.0001
+              C  1        5.16071     5.16071  49.942 < 0.0001
+     A × B (AB)  1        41.8314     41.8314  404.82 < 0.0001
+     A × C (AC)  1       0.182857    0.182857  1.7696   0.1918
+     B × C (BC)  1        2.00643     2.00643  19.417 < 0.0001
+          Error 36           3.72    0.103333                 
+          Total 55        709.185                             
+
+Assumption checks on the residuals
+                                          Sample  n Shapiro-Wilk W
+ Residuals of the confounded 2^k in blocks model 56         0.9527
+ Shapiro-Wilk p Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p     Result
+         0.0282             0.3644               0.9366       0.7572 Not normal
+                                 Test  Statistic    df p-value       Result
+ Breusch-Pagan (on the fitted values) BP = 2.302     1  0.1292     Constant
+     Levene, median (for information)  F = 2.692 7, 48  0.0195 Not constant
+                            Test  Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 9.362  1  0.0022   Dependent
+ Durbin-Watson (for information) DW = 2.643  —  0.4556 Independent
+
+All assumptions hold: FALSE (not satisfied: Normality, Independence)

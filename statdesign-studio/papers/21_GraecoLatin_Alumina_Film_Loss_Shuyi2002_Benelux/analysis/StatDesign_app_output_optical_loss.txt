@@ -1,0 +1,28 @@
+StatDesign Studio output - Shuyi et al. (2002) – optical loss of aluminum oxide films, an L16 array read as a 4 × 4 Graeco-Latin square
+Layout: Graeco-Latin square. Test: GLSD ANOVA (F test). alpha = 0.05
+
+ANOVA table
+                      Source df Sum of squares Mean square      F0 P-value
+          Power (treatments)  3        7.01199     2.33733  2.0473  0.2856
+           Argon flow (rows)  3        2.10274    0.700915 0.61393  0.6508
+       Oxygen flow (columns)  3       0.618797    0.206266 0.18067  0.9032
+ Temperature (Greek letters)  3          7.176       2.392  2.0951  0.2795
+                       Error  3        3.42507     1.14169                
+                       Total 15        20.3346                            
+
+Assumption checks on the residuals
+                                     Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the Graeco-Latin square model 16         0.8572         0.0174
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p     Result
+             0.0264               0.6135       0.1568 Not normal
+                             Test                               Statistic    df
+                    Breusch-Pagan BP = 0.00000000000000000000000000002732    12
+ Levene, median (for information)                               F = 1.474 3, 12
+ p-value   Result
+  1.0000 Constant
+  0.2710 Constant
+                            Test    Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 0.05079  1  0.8217 Independent
+ Durbin-Watson (for information)   DW = 1.772  —  0.3218 Independent
+
+All assumptions hold: FALSE (not satisfied: Normality)

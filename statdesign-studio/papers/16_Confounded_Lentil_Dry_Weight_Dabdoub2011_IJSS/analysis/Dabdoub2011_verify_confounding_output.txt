@@ -1,0 +1,51 @@
+
+## Dabdoub2011_lentil_complete_confounding_7_replicates.csv 
+R1 : ABC confounded = TRUE  AC confounded = FALSE 
+R2 : ABC confounded = TRUE  AC confounded = FALSE 
+R3 : ABC confounded = TRUE  AC confounded = FALSE 
+R4 : ABC confounded = TRUE  AC confounded = FALSE 
+R5 : ABC confounded = TRUE  AC confounded = FALSE 
+R6 : ABC confounded = TRUE  AC confounded = FALSE 
+R7 : ABC confounded = TRUE  AC confounded = FALSE 
+Analysis of Variance Table
+
+Response: y
+          Df Sum Sq Mean Sq   F value    Pr(>F)    
+Block     13   1.28    0.10    0.9529  0.512709    
+A          1   0.83    0.83    7.9908  0.007628 ** 
+B          1 654.18  654.18 6330.7535 < 2.2e-16 ***
+C          1   5.16    5.16   49.9424 2.682e-08 ***
+A:B        1  41.83   41.83  404.8203 < 2.2e-16 ***
+A:C        1   0.18    0.18    1.7696  0.191800    
+B:C        1   2.01    2.01   19.4171 9.061e-05 ***
+Residuals 36   3.72    0.10                        
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Not estimable (aliased with the blocks): A:B:C 
+
+## Dabdoub2011_lentil_partial_confounding_7_replicates.csv 
+R1 : ABC confounded = TRUE  AC confounded = FALSE 
+R2 : ABC confounded = TRUE  AC confounded = FALSE 
+R3 : ABC confounded = TRUE  AC confounded = FALSE 
+R4 : ABC confounded = TRUE  AC confounded = FALSE 
+R5 : ABC confounded = FALSE  AC confounded = TRUE 
+R6 : ABC confounded = FALSE  AC confounded = TRUE 
+R7 : ABC confounded = FALSE  AC confounded = TRUE 
+Analysis of Variance Table
+
+Response: y
+          Df Sum Sq Mean Sq   F value    Pr(>F)    
+Block     13   1.20    0.09    0.8922  0.568571    
+A          1   0.83    0.83    8.0140  0.007641 ** 
+B          1 654.18  654.18 6349.1447 < 2.2e-16 ***
+C          1   5.16    5.16   50.0875 3.038e-08 ***
+A:B        1  41.83   41.83  405.9963 < 2.2e-16 ***
+A:C        1   0.18    0.18    1.7470  0.194829    
+B:C        1   2.01    2.01   19.4735 9.312e-05 ***
+A:B:C      1   0.20    0.20    1.9573  0.170604    
+Residuals 35   3.61    0.10                        
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Not estimable (aliased with the blocks):  
+
+Data correction: replicate 5, block 2 total = 24.9 (printed block total 24.9; abc = 2.2, not 8.7)

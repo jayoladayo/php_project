@@ -1,0 +1,41 @@
+StatDesign Studio output - Chadha, James, Jasiuk & Patterson (2022) – force at failure of printed patches on cracked ABS bars, replicated 2^3
+Layout: Factorial design (CRD). Test: CRD ANOVA (F test). alpha = 0.05
+
+ANOVA table
+                                                    Source df Sum of squares
+                                           Print speed (A)  1        311,922
+                                          Raster angle (B)  1       1,806.25
+                                Deposition temperature (C)  1        105,950
+                           Print speed × Raster angle (AB)  1       2,756.25
+                 Print speed × Deposition temperature (AC)  1        254,520
+                Raster angle × Deposition temperature (BC)  1       9,900.25
+ Print speed × Raster angle × Deposition temperature (ABC)  1       1,056.25
+                                                     Error  8         21,382
+                                                     Total 15        709,294
+ Mean square      F0  P-value
+     311,922   116.7 < 0.0001
+    1,806.25  0.6758   0.4349
+     105,950  39.641   0.0002
+    2,756.25  1.0312   0.3396
+     254,520  95.228 < 0.0001
+    9,900.25  3.7041   0.0905
+    1,056.25 0.39519   0.5471
+    2,672.75                 
+                             
+
+Assumption checks on the residuals
+                               Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the factorial CRD model 16          0.985         0.9909
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
+             0.9119               0.9851       0.8682 Normal
+                                 Test
+ Breusch-Pagan (on the fitted values)
+     Levene, median (for information)
+                                          Statistic   df  p-value       Result
+                                         BP = 5.734    1   0.0166 Not constant
+ F very large (almost no spread inside some groups) 7, 8 < 0.0001 Not constant
+                            Test  Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 8.808  1  0.0030   Dependent
+ Durbin-Watson (for information) DW = 3.034  —  0.6207 Independent
+
+All assumptions hold: FALSE (not satisfied: Constant variance, Independence)

@@ -1,0 +1,30 @@
+
+## published values 
+Analysis of Variance Table
+
+Response: Dry yield (kg/plot)
+          Df Sum Sq Mean Sq F value  Pr(>F)  
+Block      3 0.6379 0.21264  0.4844 0.69812  
+Variety    5 6.0171 1.20342  2.7414 0.05938 .
+Residuals 15 6.5846 0.43897                  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+largest |residuals|:
+ B3 B  B3 A  B3 F  B4 F 
+1.304 1.121 0.896 0.821 
+
+## A and B swapped in block 3 
+Analysis of Variance Table
+
+Response: Dry yield (kg/plot)
+          Df Sum Sq Mean Sq F value    Pr(>F)    
+Block      3 0.6379 0.21264  1.1664 0.3553255    
+Variety    5 9.8671 1.97342 10.8248 0.0001493 ***
+Residuals 15 2.7346 0.18231                      
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+largest |residuals|:
+ B3 F  B4 F  B4 E  B3 C 
+0.896 0.821 0.529 0.479 
+
+block 3, variety A residual: -1.121 ; variety B residual: 1.304 
