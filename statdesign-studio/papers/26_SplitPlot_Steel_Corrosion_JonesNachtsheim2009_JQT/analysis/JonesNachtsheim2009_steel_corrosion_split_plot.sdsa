@@ -1,0 +1,115 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "JonesNachtsheim2009_steel_corrosion_split_plot",
+  "note": "The ANOVA of Table 11 of the paper is reproduced: whole-plot error MS 4813.2 on 3 df, split-plot error MS 124.5 on 9 df, total SS 49638.6. Temperature F = 2.75 (p = 0.21, tested against the whole-plot error), coating F = 11.48 (p = 0.0020) and temperature x coating F = 4.38 (p = 0.024).",
+  "page": "split",
+  "problem_id": "custom",
+  "title": "Jones & Nachtsheim (2009) – corrosion resistance of coated steel bars, split-plot (furnace temperature on whole plots)",
+  "edited": false,
+  "meta": {
+    "title": "Jones & Nachtsheim (2009) – corrosion resistance of coated steel bars, split-plot (furnace temperature on whole plots)",
+    "statement": "Four steel bars, each with a different coating (C1 to C4), were heated together in a furnace; the furnace temperature (360, 370 or 380 C) is set once per run, so the run is the whole plot and the four coatings are the split plots. Six runs were made, two at each temperature (24 bars). The response is the corrosion resistance. Test the temperature against the whole-plot error (the run to run variation) and the coating and the interaction against the split-plot error, at the 5 % level.",
+    "parts": [],
+    "roles": {
+      "response": "Corrosion resistance",
+      "treatment": "Temperature (C)",
+      "factorB": "Coating",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "Furnace run (whole plot)",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "wp": "Temperature (C)"
+    },
+    "labels": {
+      "response": "corrosion resistance",
+      "unit": "",
+      "treatment": "temperature",
+      "factorB": "coating",
+      "block": "furnace run"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Furnace run (whole plot)": ["Run 1", "Run 1", "Run 1", "Run 1", "Run 2", "Run 2", "Run 2", "Run 2", "Run 3", "Run 3", "Run 3", "Run 3", "Run 4", "Run 4", "Run 4", "Run 4", "Run 5", "Run 5", "Run 5", "Run 5", "Run 6", "Run 6", "Run 6", "Run 6"],
+    "Temperature (C)": ["360", "360", "360", "360", "370", "370", "370", "370", "380", "380", "380", "380", "380", "380", "380", "380", "370", "370", "370", "370", "360", "360", "360", "360"],
+    "Coating": ["C2", "C3", "C1", "C4", "C1", "C3", "C4", "C2", "C3", "C1", "C2", "C4", "C4", "C3", "C2", "C1", "C4", "C1", "C3", "C2", "C1", "C4", "C2", "C3"],
+    "Corrosion resistance": [73, 83, 67, 89, 65, 87, 86, 91, 147, 155, 127, 212, 153, 90, 100, 108, 150, 140, 121, 142, 33, 54, 8, 46]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "Temperature has no effect: the mean corrosion resistance is the same at every level of temperature (360, 370, 380).",
+        "h1": "Temperature affects the mean corrosion resistance: at least one level of temperature gives a different mean."
+      },
+      "B": {
+        "h0": "Coating has no effect: the mean corrosion resistance is the same at every level of coating (C2, C3, C1, C4).",
+        "h1": "Coating affects the mean corrosion resistance: at least one level of coating gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between temperature and coating: the effect of temperature on the mean corrosion resistance is the same at every level of coating.",
+        "h1": "Temperature and coating interact: the effect of temperature on the mean corrosion resistance depends on the level of coating."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "Temperature has no effect: the median corrosion resistance is the same at every level of temperature (360, 370, 380).",
+        "h1": "Temperature affects the median corrosion resistance: at least one level of temperature gives a different median."
+      },
+      "B": {
+        "h0": "Coating has no effect: the median corrosion resistance is the same at every level of coating (C2, C3, C1, C4).",
+        "h1": "Coating affects the median corrosion resistance: at least one level of coating gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between temperature and coating: the effect of temperature on the median corrosion resistance is the same at every level of coating.",
+        "h1": "Temperature and coating interact: the effect of temperature on the median corrosion resistance depends on the level of coating."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Split-plot design",
+    "test": "Split-plot ANOVA (F test)",
+    "p": [0.209320538178127, 0.00197691991758575, 0.024066438913297],
+    "reject": true,
+    "assumptions_ok": false,
+    "failed": "Independence",
+    "rank_test": "Rank-transform ANOVA (split-plot)",
+    "rank_p": [0.153898021300062, 0.036709946586315, 0.15264311904363]
+  }
+}

@@ -1,0 +1,54 @@
+StatDesign Studio output - Khademi et al. (2013) – speed bump location, 2^4 in two day-blocks with ABCD confounded (three repeats)
+Layout: Confounded 2^k design (incomplete blocks). Test: Blocked 2^k ANOVA (F test). alpha = 0.05
+
+ANOVA table
+                                    Source df Sum of squares Mean square
+                              Day (blocks)  1         0.1323      0.1323
+                            Passengers (A)  1         0.1083      0.1083
+                                 Speed (B)  1        114.207     114.207
+                              Distance (C)  1        88.2376     88.2376
+                           Inclination (D)  1        5.53521     5.53521
+                   Passengers × Speed (AB)  1      0.0154083   0.0154083
+                Passengers × Distance (AC)  1       0.021675    0.021675
+             Passengers × Inclination (AD)  1      0.0133333   0.0133333
+                     Speed × Distance (BC)  1        14.3664     14.3664
+                  Speed × Inclination (BD)  1         2.5392      2.5392
+               Distance × Inclination (CD)  1        1.16563     1.16563
+       Passengers × Speed × Distance (ABC)  1         0.0075      0.0075
+    Passengers × Speed × Inclination (ABD)  1      0.0154083   0.0154083
+ Passengers × Distance × Inclination (ACD)  1       0.147408    0.147408
+      Speed × Distance × Inclination (BCD)  1        2.40308     2.40308
+                                     Error 32         31.314    0.978563
+                                     Total 47        260.229            
+        F0  P-value
+    0.1352   0.7155
+   0.11067   0.7415
+    116.71 < 0.0001
+    90.171 < 0.0001
+    5.6565   0.0235
+  0.015746   0.9009
+   0.02215   0.8826
+  0.013625   0.9078
+    14.681   0.0006
+    2.5948   0.1170
+    1.1912   0.2832
+ 0.0076643   0.9308
+  0.015746   0.9009
+   0.15064   0.7005
+    2.4557   0.1269
+                   
+                   
+
+Assumption checks on the residuals
+                                          Sample  n Shapiro-Wilk W
+ Residuals of the confounded 2^k in blocks model 48         0.8512
+ Shapiro-Wilk p Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p     Result
+       < 0.0001           < 0.0001               0.0134     < 0.0001 Not normal
+                                 Test  Statistic     df p-value       Result
+ Breusch-Pagan (on the fitted values) BP = 13.79      1  0.0002 Not constant
+     Levene, median (for information)  F = 1.272 15, 32  0.2746     Constant
+                            Test  Statistic df p-value      Result
+         Breusch-Godfrey (lag 1)  LM = 4.66  1  0.0309   Dependent
+ Durbin-Watson (for information) DW = 2.539  —  0.6934 Independent
+
+All assumptions hold: FALSE (not satisfied: Normality, Constant variance, Independence)

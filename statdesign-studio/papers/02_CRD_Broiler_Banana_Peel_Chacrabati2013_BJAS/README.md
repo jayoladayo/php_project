@@ -12,7 +12,7 @@ Compared broiler performance on diets supplemented with banana peel meal and pro
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 CRD page (CRD ANOVA). Response = live weight (g), Treatment = diet. The 4 values per diet were rebuilt to have exactly the printed mean and SD = SE × √4, so F depends only on the published summary statistics.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_26_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper | Ours (app / R) | Tally |

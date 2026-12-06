@@ -12,7 +12,7 @@ Used a fractional factorial plan of eight textured surfaces to study how texture
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 Fractional Factorial page. Response = average maximum torque; Factor A to D = depth, diameter, area fraction, direction. In step 4 the contrasts D, AC and AD are put into the error (3 df), giving the paper's reduced model A, B, C and AB (= CD).
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_26_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper (catalog) | Ours (app / R) | Tally |

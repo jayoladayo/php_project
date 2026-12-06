@@ -1,0 +1,7 @@
+            Df  Sum Sq  Mean Sq  F value     Pr(>F)    
+age          5 83.4268 16.68536 31.02905 5.9296e-10 ***
+dens         5  3.8256  0.76513  1.42288    0.25045    
+Residuals   25 13.4433  0.53773                        
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Paper, Table 9: stocking density SS 3.83, MS 0.765, F 1.423, p 0.25; age SS 83.43, MS 16.685, F 31.029, p 5.93e-10; residuals SS 13.44, MS 0.538 (25 df)

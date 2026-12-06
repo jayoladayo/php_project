@@ -1,0 +1,23 @@
+StatDesign Studio output - Nwankwo & Onah (2020) – weight gain of birds at six stocking densities, RCBD with age as the block
+Layout: Randomized complete block design. Test: RCBD ANOVA (F test). alpha = 0.05
+
+ANOVA table
+                        Source df Sum of squares Mean square     F0  P-value
+ Stocking density (treatments)  5        3.82565    0.765129 1.4229   0.2504
+                  Age (blocks)  5        83.4268     16.6854 31.029 < 0.0001
+                         Error 25        13.4433    0.537733                
+                         Total 35        100.696                            
+
+Assumption checks on the residuals
+                      Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the RCBD model 36         0.9793         0.7208
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
+             0.7894               0.9882       0.9233 Normal
+                             Test  Statistic    df p-value       Result
+                    Breusch-Pagan BP = 20.59    10  0.0241 Not constant
+ Levene, median (for information) F = 0.7295 5, 30  0.6069     Constant
+                            Test    Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 0.06823  1  0.7939 Independent
+ Durbin-Watson (for information)   DW = 1.846  —  0.2220 Independent
+
+All assumptions hold: FALSE (not satisfied: Constant variance)

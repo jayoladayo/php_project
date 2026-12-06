@@ -1,0 +1,15 @@
+
+Error: run
+          Df   Sum Sq   Mean Sq F value  Pr(>F)
+temp       2 26519.25 13259.625 2.75484 0.20932
+Residuals  3 14439.62  4813.208                
+
+Error: Within
+          Df   Sum Sq   Mean Sq  F value    Pr(>F)   
+coat       3 4289.125 1429.7083 11.47976 0.0019769 **
+temp:coat  6 3269.750  544.9583  4.37571 0.0240664 * 
+Residuals  9 1120.875  124.5417                      
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Total SS: 49638.62 (paper 49638.6)
+Paper: whole-plot error MS 4813.2, split-plot error MS 124.5 (s2w = (4813.2 - 124.5)/4 = 1172)

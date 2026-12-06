@@ -1,0 +1,41 @@
+StatDesign Studio output - Jones & Nachtsheim (2009) – corrosion resistance of coated steel bars, split-plot (furnace temperature on whole plots)
+Layout: Split-plot design. Test: Split-plot ANOVA (F test). alpha = 0.05
+
+ANOVA table
+                                                          Source df
+                                                 Temperature (A)  2
+ Whole-plot error (whole plots within the whole-plot treatments)  3
+                                                     Coating (B)  3
+                                      Temperature × Coating (AB)  6
+                                                   Subplot error  9
+                                                           Total 23
+ Sum of squares Mean square     F0 P-value
+       26,519.3    13,259.6 2.7548  0.2093
+       14,439.6    4,813.21               
+       4,289.13    1,429.71  11.48  0.0020
+       3,269.75     544.958 4.3757  0.0241
+       1,120.87     124.542               
+       49,638.6                           
+
+Assumption checks on the residuals
+                            Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the split-plot model 24         0.9488         0.2551
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
+             0.4794               0.9463       0.7950 Normal
+                                 Test
+ Breusch-Pagan (on the fitted values)
+     Levene, median (for information)
+                                          Statistic     df  p-value
+                                        BP = 0.6223      1   0.4302
+ F very large (almost no spread inside some groups) 11, 12 < 0.0001
+       Result
+     Constant
+ Not constant
+                                          Test  Statistic df p-value
+ Breusch-Godfrey (lag 1, whole-plot residuals) LM = 5.777  1  0.0162
+               Durbin-Watson (for information) DW = 3.459  —  0.1148
+      Result
+   Dependent
+ Independent
+
+All assumptions hold: FALSE (not satisfied: Independence)

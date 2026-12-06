@@ -1,0 +1,86 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Nwankwo2020_bird_stocking_density_RCBD",
+  "note": "Table 9 of the paper is reproduced exactly: age (block) SS 83.43 on 5 df (MS 16.685, F 31.029, p 5.93e-10), stocking density SS 3.83 on 5 df (MS 0.765, F 1.423, p 0.25), error SS 13.44 on 25 df (MS 0.538).",
+  "page": "rcbd",
+  "problem_id": "custom",
+  "title": "Nwankwo & Onah (2020) – weight gain of birds at six stocking densities, RCBD with age as the block",
+  "edited": false,
+  "meta": {
+    "title": "Nwankwo & Onah (2020) – weight gain of birds at six stocking densities, RCBD with age as the block",
+    "statement": "In an experiment at the University of Nigeria, Nsukka (July 2010), the average weight gain of birds was recorded at six stocking densities (T1 to T6, from 0.9 to 0.2 square metres per bird) at each of six ages (16 to 21 weeks). Treat each age as a block (one value per density in each block, 36 values). Test whether the stocking density affects the weight gain at the 5 % level.",
+    "parts": [],
+    "roles": {
+      "response": "Weight gain (average)",
+      "treatment": "Stocking density",
+      "factorB": "",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "Age (weeks)",
+      "row": "",
+      "column": "",
+      "greek": ""
+    },
+    "labels": {
+      "response": "weight gain",
+      "unit": "",
+      "treatment": "stocking density",
+      "block": "age"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Age (weeks)": ["16 weeks", "16 weeks", "16 weeks", "16 weeks", "16 weeks", "16 weeks", "17 weeks", "17 weeks", "17 weeks", "17 weeks", "17 weeks", "17 weeks", "18 weeks", "18 weeks", "18 weeks", "18 weeks", "18 weeks", "18 weeks", "19 weeks", "19 weeks", "19 weeks", "19 weeks", "19 weeks", "19 weeks", "20 weeks", "20 weeks", "20 weeks", "20 weeks", "20 weeks", "20 weeks", "21 weeks", "21 weeks", "21 weeks", "21 weeks", "21 weeks", "21 weeks"],
+    "Stocking density": ["T1 (0.9 m2 per bird)", "T2 (0.41 m2 per bird)", "T3 (0.27 m2 per bird)", "T4 (0.25 m2 per bird)", "T5 (0.21 m2 per bird)", "T6 (0.2 m2 per bird)", "T1 (0.9 m2 per bird)", "T2 (0.41 m2 per bird)", "T3 (0.27 m2 per bird)", "T4 (0.25 m2 per bird)", "T5 (0.21 m2 per bird)", "T6 (0.2 m2 per bird)", "T1 (0.9 m2 per bird)", "T2 (0.41 m2 per bird)", "T3 (0.27 m2 per bird)", "T4 (0.25 m2 per bird)", "T5 (0.21 m2 per bird)", "T6 (0.2 m2 per bird)", "T1 (0.9 m2 per bird)", "T2 (0.41 m2 per bird)", "T3 (0.27 m2 per bird)", "T4 (0.25 m2 per bird)", "T5 (0.21 m2 per bird)", "T6 (0.2 m2 per bird)", "T1 (0.9 m2 per bird)", "T2 (0.41 m2 per bird)", "T3 (0.27 m2 per bird)", "T4 (0.25 m2 per bird)", "T5 (0.21 m2 per bird)", "T6 (0.2 m2 per bird)", "T1 (0.9 m2 per bird)", "T2 (0.41 m2 per bird)", "T3 (0.27 m2 per bird)", "T4 (0.25 m2 per bird)", "T5 (0.21 m2 per bird)", "T6 (0.2 m2 per bird)"],
+    "Weight gain (average)": [9.07, 9.07, 8.54, 8.32, 7.99, 7.92, 9.52, 9.16, 9.37, 8.26, 9.03, 10.02, 10.54, 10.01, 9.93, 9.04, 9.41, 11.24, 12.18, 10.96, 11.03, 12.41, 10.52, 10.19, 12.71, 11.56, 11.45, 12.51, 11.97, 13.92, 13.53, 13.12, 11.84, 12.09, 13.01, 11.67]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": "The mean weight gain is the same for all 6 stocking densities.",
+    "h1": "At least one stocking density has a different mean weight gain.",
+    "hs0": "The mean weight gain is the same for all 6 stocking densities.",
+    "hs1": "At least one stocking density has a different mean weight gain.",
+    "h0n": "The median weight gain is the same for all 6 stocking densities.",
+    "h1n": "At least one stocking density has a different median weight gain.",
+    "hs0n": "The median weight gain is the same for all 6 stocking densities.",
+    "hs1n": "At least one stocking density has a different median weight gain.",
+    "fh": null,
+    "fhn": null,
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Randomized complete block design",
+    "test": "RCBD ANOVA (F test)",
+    "p": 0.250448680076099,
+    "reject": false,
+    "assumptions_ok": false,
+    "failed": "Constant variance",
+    "rank_test": "Friedman test",
+    "rank_p": 0.158091168177765
+  }
+}

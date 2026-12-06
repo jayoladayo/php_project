@@ -1,0 +1,213 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Khademi2013_speed_bump_confounded_2to4",
+  "note": "ABCD is confounded with the two days, so 14 of the 15 factorial contrasts are estimable. Speed B (SS 114.2), distance C (88.2), inclination D (5.54) and BC (14.4) are the significant terms, as in Table 4 of the paper; the passengers A and the other interactions are not. The sums of squares are those of the 48 tabulated values and differ slightly from Table 4 of the paper, whose model also includes four centre points that are not tabulated.",
+  "page": "confounded",
+  "problem_id": "custom",
+  "title": "Khademi et al. (2013) – speed bump location, 2^4 in two day-blocks with ABCD confounded (three repeats)",
+  "edited": false,
+  "meta": {
+    "title": "Khademi et al. (2013) – speed bump location, 2^4 in two day-blocks with ABCD confounded (three repeats)",
+    "statement": "A car was driven towards a stop point over a speed bump and the time to reach the stop point (seconds) was measured at the 16 combinations of A = passengers (1 or 5), B = car speed (10 or 30 km/h), C = distance from the bump to the stop point (10 or 20 m) and D = surface inclination (0 or 7 %). The runs were done on two days (blocks) with the four-factor interaction ABCD confounded with the days (day 1: treatments with an odd number of high levels, day 2: the others); each of the 16 combinations has three repeats (48 values). Test at the 5 % level.",
+    "parts": [],
+    "roles": {
+      "response": "Time to the stop point (s)",
+      "treatment": "A",
+      "factorB": "B",
+      "factorC": "C",
+      "factorD": "D",
+      "factorE": "",
+      "block": "Block",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "levels": {
+        "treatment": ["-1", "1"],
+        "factorB": ["-1", "1"],
+        "factorC": ["-1", "1"],
+        "factorD": ["-1", "1"]
+      }
+    },
+    "labels": {
+      "response": "time to the stop point",
+      "unit": "s",
+      "treatment": "passengers",
+      "factorB": "speed",
+      "factorC": "distance",
+      "factorD": "inclination",
+      "block": "day"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Block": ["Day 2", "Day 2", "Day 2", "Day 1", "Day 1", "Day 1", "Day 1", "Day 1", "Day 1", "Day 2", "Day 2", "Day 2", "Day 1", "Day 1", "Day 1", "Day 2", "Day 2", "Day 2", "Day 2", "Day 2", "Day 2", "Day 1", "Day 1", "Day 1", "Day 1", "Day 1", "Day 1", "Day 2", "Day 2", "Day 2", "Day 2", "Day 2", "Day 2", "Day 1", "Day 1", "Day 1", "Day 2", "Day 2", "Day 2", "Day 1", "Day 1", "Day 1", "Day 1", "Day 1", "Day 1", "Day 2", "Day 2", "Day 2"],
+    "Treatment combination": ["(1)", "(1)", "(1)", "a", "a", "a", "b", "b", "b", "ab", "ab", "ab", "c", "c", "c", "ac", "ac", "ac", "bc", "bc", "bc", "abc", "abc", "abc", "d", "d", "d", "ad", "ad", "ad", "bd", "bd", "bd", "abd", "abd", "abd", "cd", "cd", "cd", "acd", "acd", "acd", "bcd", "bcd", "bcd", "abcd", "abcd", "abcd"],
+    "A": ["-1", "-1", "-1", "1", "1", "1", "-1", "-1", "-1", "1", "1", "1", "-1", "-1", "-1", "1", "1", "1", "-1", "-1", "-1", "1", "1", "1", "-1", "-1", "-1", "1", "1", "1", "-1", "-1", "-1", "1", "1", "1", "-1", "-1", "-1", "1", "1", "1", "-1", "-1", "-1", "1", "1", "1"],
+    "B": ["-1", "-1", "-1", "-1", "-1", "-1", "1", "1", "1", "1", "1", "1", "-1", "-1", "-1", "-1", "-1", "-1", "1", "1", "1", "1", "1", "1", "-1", "-1", "-1", "-1", "-1", "-1", "1", "1", "1", "1", "1", "1", "-1", "-1", "-1", "-1", "-1", "-1", "1", "1", "1", "1", "1", "1"],
+    "C": ["-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1"],
+    "D": ["-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1"],
+    "Time to the stop point (s)": [2.18, 4.9, 3.26, 3.05, 3.69, 3.35, 1.2, 1.35, 1.68, 1.36, 1.26, 1.71, 4.31, 7.76, 6.56, 4.41, 7.95, 7.72, 3.08, 3.05, 3.29, 3.13, 3.16, 3.37, 4.34, 2.79, 3.91, 3.53, 4.27, 3.87, 1.65, 1.66, 1.96, 1.7, 1.58, 2.14, 8.12, 8.42, 8.64, 5.71, 8.93, 10.28, 3.45, 3.18, 3.05, 3.2, 3.24, 3.46]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "Passengers has no effect: the mean time to the stop point is the same at every level of passengers (-1, 1).",
+        "h1": "Passengers affects the mean time to the stop point: at least one level of passengers gives a different mean."
+      },
+      "B": {
+        "h0": "Speed has no effect: the mean time to the stop point is the same at every level of speed (-1, 1).",
+        "h1": "Speed affects the mean time to the stop point: at least one level of speed gives a different mean."
+      },
+      "C": {
+        "h0": "Distance has no effect: the mean time to the stop point is the same at every level of distance (-1, 1).",
+        "h1": "Distance affects the mean time to the stop point: at least one level of distance gives a different mean."
+      },
+      "D": {
+        "h0": "Inclination has no effect: the mean time to the stop point is the same at every level of inclination (-1, 1).",
+        "h1": "Inclination affects the mean time to the stop point: at least one level of inclination gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between passengers and speed: the effect of passengers on the mean time to the stop point is the same at every level of speed.",
+        "h1": "Passengers and speed interact: the effect of passengers on the mean time to the stop point depends on the level of speed."
+      },
+      "AC": {
+        "h0": "There is no interaction between passengers and distance: the effect of passengers on the mean time to the stop point is the same at every level of distance.",
+        "h1": "Passengers and distance interact: the effect of passengers on the mean time to the stop point depends on the level of distance."
+      },
+      "AD": {
+        "h0": "There is no interaction between passengers and inclination: the effect of passengers on the mean time to the stop point is the same at every level of inclination.",
+        "h1": "Passengers and inclination interact: the effect of passengers on the mean time to the stop point depends on the level of inclination."
+      },
+      "BC": {
+        "h0": "There is no interaction between speed and distance: the effect of speed on the mean time to the stop point is the same at every level of distance.",
+        "h1": "Speed and distance interact: the effect of speed on the mean time to the stop point depends on the level of distance."
+      },
+      "BD": {
+        "h0": "There is no interaction between speed and inclination: the effect of speed on the mean time to the stop point is the same at every level of inclination.",
+        "h1": "Speed and inclination interact: the effect of speed on the mean time to the stop point depends on the level of inclination."
+      },
+      "CD": {
+        "h0": "There is no interaction between distance and inclination: the effect of distance on the mean time to the stop point is the same at every level of inclination.",
+        "h1": "Distance and inclination interact: the effect of distance on the mean time to the stop point depends on the level of inclination."
+      },
+      "ABC": {
+        "h0": "There is no passengers × speed × distance interaction: the passengers × speed interaction on the mean time to the stop point is the same at every level of distance.",
+        "h1": "The passengers × speed × distance interaction is present: the passengers × speed interaction on the mean time to the stop point depends on the level of distance."
+      },
+      "ABD": {
+        "h0": "There is no passengers × speed × inclination interaction: the passengers × speed interaction on the mean time to the stop point is the same at every level of inclination.",
+        "h1": "The passengers × speed × inclination interaction is present: the passengers × speed interaction on the mean time to the stop point depends on the level of inclination."
+      },
+      "ACD": {
+        "h0": "There is no passengers × distance × inclination interaction: the passengers × distance interaction on the mean time to the stop point is the same at every level of inclination.",
+        "h1": "The passengers × distance × inclination interaction is present: the passengers × distance interaction on the mean time to the stop point depends on the level of inclination."
+      },
+      "BCD": {
+        "h0": "There is no speed × distance × inclination interaction: the speed × distance interaction on the mean time to the stop point is the same at every level of inclination.",
+        "h1": "The speed × distance × inclination interaction is present: the speed × distance interaction on the mean time to the stop point depends on the level of inclination."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "Passengers has no effect: the median time to the stop point is the same at every level of passengers (-1, 1).",
+        "h1": "Passengers affects the median time to the stop point: at least one level of passengers gives a different median."
+      },
+      "B": {
+        "h0": "Speed has no effect: the median time to the stop point is the same at every level of speed (-1, 1).",
+        "h1": "Speed affects the median time to the stop point: at least one level of speed gives a different median."
+      },
+      "C": {
+        "h0": "Distance has no effect: the median time to the stop point is the same at every level of distance (-1, 1).",
+        "h1": "Distance affects the median time to the stop point: at least one level of distance gives a different median."
+      },
+      "D": {
+        "h0": "Inclination has no effect: the median time to the stop point is the same at every level of inclination (-1, 1).",
+        "h1": "Inclination affects the median time to the stop point: at least one level of inclination gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between passengers and speed: the effect of passengers on the median time to the stop point is the same at every level of speed.",
+        "h1": "Passengers and speed interact: the effect of passengers on the median time to the stop point depends on the level of speed."
+      },
+      "AC": {
+        "h0": "There is no interaction between passengers and distance: the effect of passengers on the median time to the stop point is the same at every level of distance.",
+        "h1": "Passengers and distance interact: the effect of passengers on the median time to the stop point depends on the level of distance."
+      },
+      "AD": {
+        "h0": "There is no interaction between passengers and inclination: the effect of passengers on the median time to the stop point is the same at every level of inclination.",
+        "h1": "Passengers and inclination interact: the effect of passengers on the median time to the stop point depends on the level of inclination."
+      },
+      "BC": {
+        "h0": "There is no interaction between speed and distance: the effect of speed on the median time to the stop point is the same at every level of distance.",
+        "h1": "Speed and distance interact: the effect of speed on the median time to the stop point depends on the level of distance."
+      },
+      "BD": {
+        "h0": "There is no interaction between speed and inclination: the effect of speed on the median time to the stop point is the same at every level of inclination.",
+        "h1": "Speed and inclination interact: the effect of speed on the median time to the stop point depends on the level of inclination."
+      },
+      "CD": {
+        "h0": "There is no interaction between distance and inclination: the effect of distance on the median time to the stop point is the same at every level of inclination.",
+        "h1": "Distance and inclination interact: the effect of distance on the median time to the stop point depends on the level of inclination."
+      },
+      "ABC": {
+        "h0": "There is no passengers × speed × distance interaction: the passengers × speed interaction on the median time to the stop point is the same at every level of distance.",
+        "h1": "The passengers × speed × distance interaction is present: the passengers × speed interaction on the median time to the stop point depends on the level of distance."
+      },
+      "ABD": {
+        "h0": "There is no passengers × speed × inclination interaction: the passengers × speed interaction on the median time to the stop point is the same at every level of inclination.",
+        "h1": "The passengers × speed × inclination interaction is present: the passengers × speed interaction on the median time to the stop point depends on the level of inclination."
+      },
+      "ACD": {
+        "h0": "There is no passengers × distance × inclination interaction: the passengers × distance interaction on the median time to the stop point is the same at every level of inclination.",
+        "h1": "The passengers × distance × inclination interaction is present: the passengers × distance interaction on the median time to the stop point depends on the level of inclination."
+      },
+      "BCD": {
+        "h0": "There is no speed × distance × inclination interaction: the speed × distance interaction on the median time to the stop point is the same at every level of inclination.",
+        "h1": "The speed × distance × inclination interaction is present: the speed × distance interaction on the median time to the stop point depends on the level of inclination."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Confounded 2^k design (incomplete blocks)",
+    "test": "Blocked 2^k ANOVA (F test)",
+    "p": [0.741549396908567, 3.31261562685356e-12, 7.91452192974095e-11, 0.0235297239566753, 0.900926538144152, 0.882623149230579, 0.907805122482656, 0.000560749735571964, 0.117034682693404, 0.283243556757575, 0.930783078441288, 0.900926538144152, 0.700496830785007, 0.126934274133225],
+    "reject": true,
+    "assumptions_ok": false,
+    "failed": ["Normality", "Constant variance", "Independence"],
+    "rank_test": "Quade's test (blocks removed)",
+    "rank_p": [0.771322867713229, 9.99900009999e-05, 0.0001999800019998, 0.307269273072693, 0.989301069893011, 0.937806219378062, 0.988201179882012, 0.955304469553045, 0.774522547745225, 0.889111088891111, 0.854814518548145, 0.885911408859114, 0.679332066793321, 0.898610138986101]
+  }
+}
