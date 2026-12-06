@@ -2,11 +2,11 @@
 # the About the team page. Photos live in www/team; a member without one shows initials.
 
 TEAM <- list(
-  list(id = "qudus", name = "Qudus Owoyemi", dept = "Statistics Department", photo = "team/qudus.jpg?v=3"),
-  list(id = "oladayo", name = "Oladayo Jayeola", dept = "Industrial and Systems Engineering (ISE) Department", photo = "team/oladayo.jpg?v=2"),
-  list(id = "mubarak", name = "Mubarak Abdhamid", dept = "Statistics Department", role = "Team leader", photo = "team/mubarak.jpg?v=1"),
-  list(id = "sodiq", name = "Sodiq Babawale", dept = "Industrial and Systems Engineering (ISE) Department", photo = "team/sodiq.jpg?v=2"),
-  list(id = "ovie", name = "Ovie Ederhite", dept = "Industrial and Systems Engineering (ISE) Department", photo = "team/ovie.jpg?v=2")
+  list(id = "qudus", name = "Qudus Owoyemi", sid = "202523410", dept = "Statistics Department", photo = "team/qudus.jpg?v=3"),
+  list(id = "oladayo", name = "Oladayo Jayeola", sid = "202618540", dept = "Industrial and Systems Engineering (ISE) Department", photo = "team/oladayo.jpg?v=2"),
+  list(id = "mubarak", name = "Mubarak Abdhamid", sid = "202520530", dept = "Statistics Department", role = "Team leader", photo = "team/mubarak.jpg?v=1"),
+  list(id = "sodiq", name = "Sodiq Babawale", sid = "202621640", dept = "Industrial and Systems Engineering (ISE) Department", photo = "team/sodiq.jpg?v=2"),
+  list(id = "ovie", name = "Ovie Ederhite", sid = "202618560", dept = "Industrial and Systems Engineering (ISE) Department", photo = "team/ovie.jpg?v=2")
 )
 
 APP_AIM <- "To give students of the KFUPM Experimental Design course one place to plan, analyse and report designed experiments correctly, step by step, without writing code."
@@ -38,7 +38,7 @@ team_home_card <- function() kcard(class = "tm-home",
   div(class = "tm-list", lapply(TEAM, function(m)
     tags$a(class = "tm-row", href = "#", onclick = team_js(m$id), title = sprintf("About %s", m$name),
            team_avatar(m, "tm-av sm"),
-           div(class = "tm-who", div(class = "tm-name", m$name, if (!is.null(m$role)) span(class = "pill gold", icon("star", 11, 2.4), m$role)), div(class = "small", m$dept)),
+           div(class = "tm-who", div(class = "tm-name", m$name, if (!is.null(m$role)) span(class = "pill gold", icon("star", 11, 2.4), m$role)), div(class = "small", m$dept), div(class = "small tm-sid", paste("ID:", m$sid))),
            icon("chev", 14)))))
 
 team_ui <- function() {
@@ -57,6 +57,7 @@ team_ui <- function() {
           div(class = "tm-body",
               div(class = "tm-name lg", m$name),
               div(class = "tm-dept", icon("school", 14), m$dept),
+              div(class = "tm-dept tm-sid", icon("users", 14), paste("ID:", m$sid)),
               if (is.null(m$photo)) div(class = "small tm-soon", "Photo coming soon"))))),
     div(class = "split", style = "margin-top:4px", aims_card(),
         kcard(div(class = "hrow", ico_box("school", "io"), h2(class = "ct", "The course")),
