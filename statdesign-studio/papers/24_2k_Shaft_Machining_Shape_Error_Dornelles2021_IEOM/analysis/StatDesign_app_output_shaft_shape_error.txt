@@ -1,0 +1,43 @@
+StatDesign Studio output - Dornelles, Rodrigues da Silva & Lerman (2021) – shaft shape error, 2^3 factorial in two blocks
+Layout: Factorial design in blocks (RCBD). Test: RCBD ANOVA (F test). alpha = 0.05
+
+ANOVA table
+                                           Source df Sum of squares Mean square
+                                     Day (blocks)  1         7.5625      7.5625
+                                    Feed rate (A)  1        10.5625     10.5625
+                                 Depth of cut (B)  1        105.063     105.063
+                              Tool tip radius (C)  1         0.5625      0.5625
+                    Feed rate × Depth of cut (AB)  1         7.5625      7.5625
+                 Feed rate × Tool tip radius (AC)  1         3.0625      3.0625
+              Depth of cut × Tool tip radius (BC)  1         0.0625      0.0625
+ Feed rate × Depth of cut × Tool tip radius (ABC)  1         0.5625      0.5625
+                                            Error  7         1.9375    0.276786
+                                            Total 15        136.938            
+      F0  P-value
+  27.323   0.0012
+  38.161   0.0005
+  379.58 < 0.0001
+  2.0323   0.1970
+  27.323   0.0012
+  11.065   0.0127
+ 0.22581   0.6491
+  2.0323   0.1970
+                 
+                 
+
+Assumption checks on the residuals
+                                Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the factorial RCBD model 16         0.9231         0.1891
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
+             0.0595               0.4525       0.0900 Normal
+                                 Test
+ Breusch-Pagan (on the fitted values)
+     Levene, median (for information)
+                                          Statistic   df  p-value       Result
+                                        BP = 0.6656    1   0.4146     Constant
+ F very large (almost no spread inside some groups) 7, 8 < 0.0001 Not constant
+                            Test  Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 7.229  1  0.0072   Dependent
+ Durbin-Watson (for information) DW = 2.653  —  0.3910 Independent
+
+All assumptions hold: FALSE (not satisfied: Independence)
