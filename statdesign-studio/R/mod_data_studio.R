@@ -37,11 +37,11 @@ upload_tab_ui <- function(ns) {
               fileInput(ns("file"), NULL, accept = c(".xlsx", ".xls", ".csv", ".txt", ".tsv"),
                         buttonLabel = "Browse files", placeholder = NULL)),
           uiOutput(ns("fileinfo")),
-          uiOutput(ns("sheetpick"))),
+          uiOutput(ns("sheetpick")),
+          uiOutput(ns("upload_actions"))),
       div(class = "col",
           uiOutput(ns("upload_help")),
-          uiOutput(ns("preview")),
-          uiOutput(ns("upload_actions"))))
+          uiOutput(ns("preview"))))
 }
 
 edit_tab_ui <- function(ns) {
