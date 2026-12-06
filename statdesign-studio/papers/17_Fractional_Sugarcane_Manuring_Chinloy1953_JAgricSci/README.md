@@ -12,7 +12,7 @@ Gave an example of fractional replication in a sugar-cane manuring experiment: a
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 Factorial page (CRD), as a simplification: Factor A, B, C = nitrogen, phosphate, potash; the 81 plots hold every N × P × K combination exactly three times, so the 3 × 3 × 3 factorial with 3 replicates is balanced. The blocks and the factors B and M are not in this model, because the pages do not fit a fraction of three-level factors. The paper's Table 6 model (blocks, five main effects and the four N × other interactions) is fitted in the independent check.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_26_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper (catalog) | Ours (app / R) | Tally |

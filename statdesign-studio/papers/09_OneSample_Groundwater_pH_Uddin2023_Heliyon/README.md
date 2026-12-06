@@ -12,7 +12,7 @@ Assessed the hydrogeochemistry and the drinking-water quality of groundwater at 
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 One sample page. Response = groundwater pH (the Site and Season columns are not used: the 18 values are treated as one sample, as in the paper's df = 17); H0: mean = 8.5, two-sided, alpha = 0.05, one-sample t-test.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_26_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper | Ours (app / R) | Tally |

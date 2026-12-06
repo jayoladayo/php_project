@@ -12,7 +12,7 @@ Showed, with a simulated example, that in a blocked fraction the block generator
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 Fractional Factorial page, on the 16 initial runs only: Response = the simulated response; Factor A to E = A to E and the sixth factor F as an extra factor. The page has no blocks for fractions, so the block structure and the augmentation are examined in the independent check by the rank of the model matrix, as the catalog asks.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_26_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper (catalog) | Ours (app / R) | Tally |

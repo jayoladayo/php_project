@@ -12,7 +12,7 @@ Used the oats experiment to explain how complex experiments, in particular split
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 Split-Plot page. Response = yield; Factor A = variety (the whole-plot factor); Factor B = nitrogen (subplot); Block = block. Variety is tested against the block × variety error (10 df); nitrogen and the interaction against the subplot error (45 df).
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_26_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper (catalog) | Ours (app / R) | Tally |

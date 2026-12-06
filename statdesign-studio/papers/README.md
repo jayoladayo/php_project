@@ -1,6 +1,6 @@
-# StatDesign Studio – replication of twenty-five published experimental-design papers
+# StatDesign Studio – replication of twenty-six published experimental-design papers
 
-KFUPM Experimental Design, Group 4. App: https://boxwish.shinyapps.io/statdesign-studio/ (papers 01 to 08 run 15 November 2026; papers 09 to 13 added 22 November 2026 from the group's confirmation results; papers 14 to 25 added 6 December 2026 from the practice catalog).
+KFUPM Experimental Design, Group 4. App: https://boxwish.shinyapps.io/statdesign-studio/ (papers 01 to 08 run 15 November 2026; papers 09 to 13 added 22 November 2026 from the group's confirmation results; papers 14 to 25 added 6 December 2026 from the practice catalog; paper 26 added 6 December 2026 from the group's PDF).
 
 Each numbered folder holds one paper and has the same layout:
 
@@ -12,7 +12,7 @@ Each numbered folder holds one paper and has the same layout:
 | `scripts/` | Independent Python re-computation (`*_verify_*.py` + shared `doe_anova.py`) |
 | `README.md` | Citation, licence, what the paper did, app settings, tally table, insights and additions |
 
-`StatDesign_25_papers_all_datasets.sdproj` (this folder) reloads all twenty-seven datasets into the app via *Open project*.
+`StatDesign_26_papers_all_datasets.sdproj` (this folder) reloads all twenty-eight datasets into the app via *Open project*.
 
 ## Summary
 
@@ -43,11 +43,12 @@ Each numbered folder holds one paper and has the same layout:
 | 23 | 2^k (2³, 2 replicates) | Chadha et al. 2022, JMMP – printed ABS patches | 2^k Factorial | Yes (means and pure error; Table 4 is Box-Cox and has no catalog values) | Speed, temperature and speed × temperature are significant |
 | 24 | Factorial 5×4 in RCBD | Piepho & Edmondson 2018, J. Agronomy and Crop Science – turnip | Factorial | Yes (df 4, 3, 12, 38) | Density, spacing and the interaction are significant |
 | 25 | Split-plot | Yates 1935, JRSS Supplement – oats | Split-Plot | Yes (error df 10 and 45) | Nitrogen matters; variety and the interaction do not |
+| 26 | 2^k (2³, 4 repeats) | Karevan 2018, J. Modern Processes in Manufacturing and Production – internet maintenance | 2^k Factorial | Tables 2 and 3 yes (exact); the means plotted in Figures 2 to 7 no | Splitter, snipping method and their interaction matter; the figures do not match Table 1 |
 
 ## Notes
 - The mix of papers 01 to 08 is RCBD 2, Latin square 1, Graeco-Latin 1, factorial 2, 2^k 2. Papers 09 to 13 add one sample 1, CRD 1, RCBD 1, Latin square 1 and factorial 1.
 - Papers 10 and 11 publish only summary statistics (means and SEs, treatment means and CV), so their data are **reconstructions** that reproduce those statistics exactly; only the F test and the means are checked, not the authors' raw data. Papers 09, 12 and 13 use the authors' own raw data.
-- Papers 09 to 25 carry no PDF (the DOI or paper link opens the paper); their licences were not recorded. Their checks are base-R scripts (`Rscript`), not Python.
+- Papers 09 to 25 carry no PDF (the DOI or paper link opens the paper; paper 26 has its PDF); their licences were not recorded. Their checks (and paper 26's) are base-R scripts (`Rscript`), not Python.
 - Papers 14 to 25 come from the practice catalog (`DOE_Practice_Catalog`) and its pack. The paper PDFs were not available, so the tally of these papers is against the numbers the catalog states, not against the printed tables; where the catalog gives no number the table says *Not compared*.
 - Two discrepancies with the catalog were found: the serpentine file of paper 22 has 107 distinct varieties (not 108); the total sum of squares of paper 18 is 20.33 (the printed Table 3 gives 68.666, as the catalog notes).
 - Paper 17 is a three-level fraction; the pages do not fit blocks of it, so the app analysis is the N × P × K factorial and the Table 6 model is fitted in the R check.

@@ -23,7 +23,7 @@ papers_ui <- function(id) {
     tabPanelBody("list",
       page_head("Paper Replications",
                 "Published experiments re-created with StatDesign Studio: the paper, its data, the analysis run in the app with the same five steps, and whether the printed results tally.",
-                tags$a(class = "btn-k bs bsm", href = "paperfiles/StatDesign_25_papers_all_datasets.sdproj", download = "StatDesign_25_papers_all_datasets.sdproj",
+                tags$a(class = "btn-k bs bsm", href = "paperfiles/StatDesign_26_papers_all_datasets.sdproj", download = "StatDesign_26_papers_all_datasets.sdproj",
                        `data-tip` = "The project file of the replication pack", icon("download", 15), "Project file"),
                 btn(ns("load_all"), "Load all datasets", "database", "bp", "bsm")),
       uiOutput(ns("overview")),
@@ -141,7 +141,7 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
       }))
     })
     observeEvent(input$load_all, {
-      f <- file.path(PAPERS_DIR, "StatDesign_25_papers_all_datasets.sdproj")
+      f <- file.path(PAPERS_DIR, "StatDesign_26_papers_all_datasets.sdproj")
       if (!file.exists(f)) { showNotification("The project file of the replication pack is missing from the papers folder.", type = "error"); return() }
       open_project(f)
     })
@@ -256,7 +256,7 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
           {
             vf <- p$files[p$files$dir == "analysis" & grepl("_verify_.*output\\.txt$", p$files$name), ]
             if (nrow(vf)) tags$details(class = "kcard soft pp-verify", tags$summary(icon("code", 15), tags$b("Independent check"), span(class = "small", " · the printed output of ", vf$name[1])),
-              p(class = "small", "The scripts in the scripts folder recompute every analysis without the app: with numpy, pandas and scipy (papers 01 to 08) or with base R (papers 09 to 25)."),
+              p(class = "small", "The scripts in the scripts folder recompute every analysis without the app: with numpy, pandas and scipy (papers 01 to 08) or with base R (papers 09 to 26)."),
               tags$pre(class = "pp-pre", paste(readLines(file.path(PAPERS_DIR, p$folder, vf$path[1]), warn = FALSE, encoding = "UTF-8"), collapse = "\n")))
           })),
         # 5. Insights

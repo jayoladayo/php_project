@@ -12,7 +12,7 @@ Tested three ways of applying zinc and iron (soil, foliar, soil + foliar) at fou
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 Factorial module. Response = Grain yield (kg/ha); Factor A = Fertilization mode; Factor B = Zinc rate (kg/ha); Factor C = Iron rate (kg/ha); Block = Block.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`) and pinned to the report. To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`) and pinned to the report. To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_26_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper | Ours (app / Python) | Tally |

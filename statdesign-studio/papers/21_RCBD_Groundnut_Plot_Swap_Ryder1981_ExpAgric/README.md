@@ -12,7 +12,7 @@ Analysed a groundnut variety trial in which the dry yields of two plots in block
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 RCBD page. Response = dry yield; Treatment = variety; Block = block. Two analyses: the published values, and a copy in which the dry yields of varieties A and B in block 3 are swapped (the swap is a hypothesis; the published values stay in the source data).
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_26_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper (catalog) | Ours (app / R) | Tally |

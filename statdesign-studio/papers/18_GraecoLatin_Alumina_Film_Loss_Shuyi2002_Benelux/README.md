@@ -12,7 +12,7 @@ Optimised the sputtering conditions of aluminum oxide films for low optical loss
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 Graeco-Latin Square page. Response = optical loss; Row = argon, Column = oxygen, Treatment = power, Greek letter = temperature. The levels are the printed design matrix; one row's printed physical settings look inconsistent with its code and the stated levels.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_26_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper (catalog) | Ours (app / R) | Tally |

@@ -1,0 +1,42 @@
+Table 2 cell sums (1, a, b, ab, c, ac, bc, abc); printed 66 62 39 36 32 27 13 12
+[1] 66 62 39 36 32 27 13 12
+
+Table 3 (printed: SS 5.28125 236.5312 442.5312 0.78125 0.03125 11.28125 0.28125, error 50.25 on 24, total 746.9687;
+         F 2.5223 112.97 211.35 0.3731 0.0149 5.3880 0.1343)
+          df        SS        MS        F         p
+A          1   5.28125   5.28125   2.5224 1.253e-01
+B          1 236.53125 236.53125 112.9701 1.475e-10
+C          1 442.53125 442.53125 211.3582 2.141e-13
+A:B        1   0.78125   0.78125   0.3731 5.470e-01
+A:C        1   0.03125   0.03125   0.0149 9.038e-01
+B:C        1  11.28125  11.28125   5.3881 2.909e-02
+A:B:C      1   0.28125   0.28125   0.1343 7.172e-01
+Residuals 24  50.25000   2.09375       NA        NA
+total SS = 746.9688 ; F(0.05; 1, 24) = 4.26 (printed 4.26)
+
+Means from Table 1 against the means plotted in Figures 2 to 7 (read from the plots, about +/- 0.25):
+           effect table1 figure
+Bulkhead 1     A1  9.375    8.5
+Bulkhead 2     A2  8.562    7.5
+           effect table1 figure
+Splitter 1     B1 11.688  10.25
+Splitter 2     B2  6.250   5.75
+       effect table1 figure
+Snip 1     C1 12.688  11.75
+Snip 2     C2  5.250   4.25
+  effect table1 figure
+1   B1C1 16.000   15.0
+2   B2C1  9.375    8.5
+3   B1C2  7.375    5.5
+4   B2C2  3.125    3.0
+  effect table1 figure
+1   A1C1 13.125   12.0
+2   A2C1 12.250   11.5
+3   A1C2  5.625    5.0
+4   A2C2  4.875    3.5
+  effect table1 figure
+1   A1B1 12.250   11.0
+2   A2B1 11.125    9.5
+3   A1B2  6.500    6.0
+4   A2B2  6.000    5.5
+grand mean from Table 1 = 8.9688 ; grand mean of the plots = 8.0 (the horizontal line in Figures 5 to 7)

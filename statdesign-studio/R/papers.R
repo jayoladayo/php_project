@@ -4,7 +4,7 @@
 #   paper/     the open-access PDF, or a link file when the PDF is large
 #   data/      the labelled CSV files used in the app (source_supplement/ keeps the authors' own file)
 #   analysis/  the saved analyses (.sdsa, made with Share analysis), the app's text output and the printed output of the check
-#   scripts/   the independent re-computation (Python for papers 01 to 08, base R for 09 to 25)
+#   scripts/   the independent re-computation (Python for papers 01 to 08, base R for 09 to 26)
 #   README.md  citation, licence, what the paper did, how it was replicated, the tally table and the insights
 #
 # The curated facts below (design, field, verdict, short title) drive the cards and the filters; everything else is
@@ -110,7 +110,10 @@ PAPER_META <- list(
        tally_note = "Yes: df 4, 3, 12 and 38", finding = "Density, spacing and their interaction are all significant on the log scale."),
   list(num = "25", folder = "25_SplitPlot_Oats_Yates1935_JRSSsupp", design = "split", field = "Agriculture", tally = "yes",
        title = "Oat grain yields by variety and nitrogen", who = "Yates", year = 1935, journal = "Supplement to the Journal of the Royal Statistical Society",
-       tally_note = "Yes: error df 10 and 45", finding = "Nitrogen is highly significant; variety and the variety × nitrogen interaction are not."))
+       tally_note = "Yes: error df 10 and 45", finding = "Nitrogen is highly significant; variety and the variety × nitrogen interaction are not."),
+  list(num = "26", folder = "26_2k_Maintenance_Internet_Sustainability_Karevan2018_JMPM", design = "twok", field = "Manufacturing & electronics", tally = "partly",
+       title = "Maintenance activities and internet sustainability", who = "Karevan", year = 2018, journal = "Journal of Modern Processes in Manufacturing and Production",
+       tally_note = "Tables 2 and 3 reproduce exactly from Table 1; the means plotted in Figures 2 to 7 do not match the Table 1 data", finding = "The splitter, the snipping method and their interaction are significant; the bulkhead is not."))
 
 # ---------- Reading a paper's folder ----------
 

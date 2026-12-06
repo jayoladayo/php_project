@@ -12,7 +12,7 @@ Proposed a spatial analysis of field trials with a nested sequence of models for
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 RCBD page, on the 104 varieties that appear exactly once in every replicate (the catalog's complete pairs): Response = yield; Treatment = variety; Block = replicate. The row and column coordinates are kept for mapping the residuals, which the page does not do.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_26_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper (catalog) | Ours (app / R) | Tally |

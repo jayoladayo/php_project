@@ -1,0 +1,151 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Karevan2018_maintenance_activities_2cubed",
+  "note": "The eight cell sums are 66, 62, 39, 36, 32, 27, 13, 12 (Table 2). The ANOVA reproduces Table 3: SS A = 5.28125, B = 236.5312, C = 442.5312, AB = 0.78125, AC = 0.03125, BC = 11.28125, ABC = 0.28125, error 50.25 on 24 df (MS 2.09375), total 746.9687; F = 2.52, 112.97, 211.36, 0.37, 0.015, 5.39, 0.13. The splitter, the snipping method and their interaction are significant.",
+  "page": "twok",
+  "problem_id": "custom",
+  "title": "Karevan (2018) – maintenance activities and internet sustainability, replicated 2^3",
+  "edited": false,
+  "meta": {
+    "title": "Karevan (2018) – maintenance activities and internet sustainability, replicated 2^3",
+    "statement": "At an Iranian internet service provider (Saba net), four experts reported the number of maintenance activities in the last two months at each of the eight combinations of bulkhead model (A: 1 or 2), splitter model (B: 1 or 2) and snipping method (C: 1 or 2); the four experts are the four repeats of every combination (32 counts). The repeats give 24 df of error. Test at the 5 % level.",
+    "parts": [],
+    "roles": {
+      "response": "Maintenance activities (count)",
+      "treatment": "Bulkhead (A)",
+      "factorB": "Splitter (B)",
+      "factorC": "Snipping (C)",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "levels": {
+        "treatment": ["Bulkhead 1", "Bulkhead 2"],
+        "factorB": ["Splitter 1", "Splitter 2"],
+        "factorC": ["Snip 1", "Snip 2"]
+      }
+    },
+    "labels": {
+      "response": "maintenance activities",
+      "unit": "count",
+      "treatment": "bulkhead",
+      "factorB": "splitter",
+      "factorC": "snipping method"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Bulkhead (A)": ["Bulkhead 1", "Bulkhead 1", "Bulkhead 1", "Bulkhead 1", "Bulkhead 1", "Bulkhead 1", "Bulkhead 1", "Bulkhead 1", "Bulkhead 1", "Bulkhead 1", "Bulkhead 1", "Bulkhead 1", "Bulkhead 1", "Bulkhead 1", "Bulkhead 1", "Bulkhead 1", "Bulkhead 2", "Bulkhead 2", "Bulkhead 2", "Bulkhead 2", "Bulkhead 2", "Bulkhead 2", "Bulkhead 2", "Bulkhead 2", "Bulkhead 2", "Bulkhead 2", "Bulkhead 2", "Bulkhead 2", "Bulkhead 2", "Bulkhead 2", "Bulkhead 2", "Bulkhead 2"],
+    "Splitter (B)": ["Splitter 1", "Splitter 1", "Splitter 1", "Splitter 1", "Splitter 1", "Splitter 1", "Splitter 1", "Splitter 1", "Splitter 2", "Splitter 2", "Splitter 2", "Splitter 2", "Splitter 2", "Splitter 2", "Splitter 2", "Splitter 2", "Splitter 1", "Splitter 1", "Splitter 1", "Splitter 1", "Splitter 1", "Splitter 1", "Splitter 1", "Splitter 1", "Splitter 2", "Splitter 2", "Splitter 2", "Splitter 2", "Splitter 2", "Splitter 2", "Splitter 2", "Splitter 2"],
+    "Snipping (C)": ["Snip 1", "Snip 1", "Snip 1", "Snip 1", "Snip 2", "Snip 2", "Snip 2", "Snip 2", "Snip 1", "Snip 1", "Snip 1", "Snip 1", "Snip 2", "Snip 2", "Snip 2", "Snip 2", "Snip 1", "Snip 1", "Snip 1", "Snip 1", "Snip 2", "Snip 2", "Snip 2", "Snip 2", "Snip 1", "Snip 1", "Snip 1", "Snip 1", "Snip 2", "Snip 2", "Snip 2", "Snip 2"],
+    "Maintenance activities (count)": [15, 16, 16, 19, 7, 9, 6, 10, 9, 10, 9, 11, 3, 2, 4, 4, 15, 16, 14, 17, 4, 7, 7, 9, 8, 9, 11, 8, 3, 2, 3, 4]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "Bulkhead has no effect: the mean maintenance activities is the same at every level of bulkhead (Bulkhead 1, Bulkhead 2).",
+        "h1": "Bulkhead affects the mean maintenance activities: at least one level of bulkhead gives a different mean."
+      },
+      "B": {
+        "h0": "Splitter has no effect: the mean maintenance activities is the same at every level of splitter (Splitter 1, Splitter 2).",
+        "h1": "Splitter affects the mean maintenance activities: at least one level of splitter gives a different mean."
+      },
+      "C": {
+        "h0": "Snipping method has no effect: the mean maintenance activities is the same at every level of snipping method (Snip 1, Snip 2).",
+        "h1": "Snipping method affects the mean maintenance activities: at least one level of snipping method gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between bulkhead and splitter: the effect of bulkhead on the mean maintenance activities is the same at every level of splitter.",
+        "h1": "Bulkhead and splitter interact: the effect of bulkhead on the mean maintenance activities depends on the level of splitter."
+      },
+      "AC": {
+        "h0": "There is no interaction between bulkhead and snipping method: the effect of bulkhead on the mean maintenance activities is the same at every level of snipping method.",
+        "h1": "Bulkhead and snipping method interact: the effect of bulkhead on the mean maintenance activities depends on the level of snipping method."
+      },
+      "BC": {
+        "h0": "There is no interaction between splitter and snipping method: the effect of splitter on the mean maintenance activities is the same at every level of snipping method.",
+        "h1": "Splitter and snipping method interact: the effect of splitter on the mean maintenance activities depends on the level of snipping method."
+      },
+      "ABC": {
+        "h0": "There is no bulkhead × splitter × snipping method interaction: the bulkhead × splitter interaction on the mean maintenance activities is the same at every level of snipping method.",
+        "h1": "The bulkhead × splitter × snipping method interaction is present: the bulkhead × splitter interaction on the mean maintenance activities depends on the level of snipping method."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "Bulkhead has no effect: the median maintenance activities is the same at every level of bulkhead (Bulkhead 1, Bulkhead 2).",
+        "h1": "Bulkhead affects the median maintenance activities: at least one level of bulkhead gives a different median."
+      },
+      "B": {
+        "h0": "Splitter has no effect: the median maintenance activities is the same at every level of splitter (Splitter 1, Splitter 2).",
+        "h1": "Splitter affects the median maintenance activities: at least one level of splitter gives a different median."
+      },
+      "C": {
+        "h0": "Snipping method has no effect: the median maintenance activities is the same at every level of snipping method (Snip 1, Snip 2).",
+        "h1": "Snipping method affects the median maintenance activities: at least one level of snipping method gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between bulkhead and splitter: the effect of bulkhead on the median maintenance activities is the same at every level of splitter.",
+        "h1": "Bulkhead and splitter interact: the effect of bulkhead on the median maintenance activities depends on the level of splitter."
+      },
+      "AC": {
+        "h0": "There is no interaction between bulkhead and snipping method: the effect of bulkhead on the median maintenance activities is the same at every level of snipping method.",
+        "h1": "Bulkhead and snipping method interact: the effect of bulkhead on the median maintenance activities depends on the level of snipping method."
+      },
+      "BC": {
+        "h0": "There is no interaction between splitter and snipping method: the effect of splitter on the median maintenance activities is the same at every level of snipping method.",
+        "h1": "Splitter and snipping method interact: the effect of splitter on the median maintenance activities depends on the level of snipping method."
+      },
+      "ABC": {
+        "h0": "There is no bulkhead × splitter × snipping method interaction: the bulkhead × splitter interaction on the median maintenance activities is the same at every level of snipping method.",
+        "h1": "The bulkhead × splitter × snipping method interaction is present: the bulkhead × splitter interaction on the median maintenance activities depends on the level of snipping method."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Factorial design (CRD)",
+    "test": "CRD ANOVA (F test)",
+    "p": [0.125328979896322, 1.4746270557738e-10, 2.1407774984121e-13, 0.547042859456289, 0.903782051656964, 0.0290888674896021, 0.717197167905685],
+    "reject": true,
+    "assumptions_ok": false,
+    "failed": "Independence",
+    "rank_test": "Kruskal-Wallis test (factorial)",
+    "rank_p": [0.557397974861472, 0.00452660687537026, 1.23146510626915e-05, 0.0383092160424445, 0.000219799018674797, 5.40626481097827e-06, 0.000260397544715364]
+  }
+}

@@ -12,7 +12,7 @@ Studied how the type of preservative, the moisture control and the storage condi
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 Factorial page (CRD ANOVA). Response = shelf life (days); Factor A = preservative, B = moisture control, C = storage condition; the Replicate column is not used. The level 'None' of the preservative is named 'No preservative' in the CSV: pandas reads the literal text None as a missing value and silently drops a whole level.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_26_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper | Ours (app / R) | Tally |
