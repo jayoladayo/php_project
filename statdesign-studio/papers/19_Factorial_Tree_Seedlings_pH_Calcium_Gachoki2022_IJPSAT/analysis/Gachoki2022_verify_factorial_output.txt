@@ -1,0 +1,48 @@
+grand mean: Table 1 as printed 7.022222 | with 5.4 read as 5.9 7.036111 | paper 7.036111
+(the paper's grand mean is the printed mean plus 0.5/36: one value of the pH 4 / calcium 10 cell, 5.4, is 5.9 in the paper's data; Figure 3 shows that cell with median 5.9)
+
+Table 2 (pH means): paper 6.834 7.103 7.403 7.238 | ours    4     5     6     7 
+6.500 7.311 7.422 6.911 
+Table 3 (calcium means): paper 7.107 7.383 6.965 | ours   10    20    30 
+6.958 7.333 6.817 
+Table 4 (cell means): paper pH4 6.548 6.834 7.121; pH5 6.921 6.969 7.017; pH6 7.293 7.303 6.913; pH7 7.066 7.238 6.809 | ours
+     10    20    30
+4 5.800 7.333 6.367
+5 7.333 7.267 7.333
+6 7.400 7.633 7.233
+7 7.300 7.100 6.333
+
+Table 5, the paper fits pH and calcium as numeric variables (1 df each) with their product (1 df):
+Analysis of Variance Table
+
+Response: used
+          Df Sum Sq Mean Sq F value  Pr(>F)  
+pH         1 0.8134 0.81339  2.7852 0.10489  
+Ca         1 0.1204 0.12042  0.4123 0.52536  
+pH:Ca      1 1.7041 1.70408  5.8352 0.02159 *
+Residuals 32 9.3452 0.29204                  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+paper: pH 0.813 / 0.8134 / F 2.785 / p 0.0049; calcium 0.12 / 0.1204 / 0.412 / 0.0254; pH:calcium 1.704 / 1.7041 / 5.835 / 0.0216; residuals 9.345 on 32 df (MS 0.292)
+p-values of the paper's own F ratios on 1 and 32 df: pH 0.1049  calcium 0.5255  interaction 0.0216 
+
+With the values as printed (5.4 not corrected), the same numeric model gives:
+Analysis of Variance Table
+
+Response: printed
+          Df  Sum Sq Mean Sq F value  Pr(>F)  
+pH         1  1.0276 1.02756  3.2255 0.08195 .
+Ca         1  0.0600 0.06000  0.1883 0.66721  
+pH:Ca      1  2.0803 2.08033  6.5302 0.01556 *
+Residuals 32 10.1943 0.31857                  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+The usual analysis, pH (4 levels) and calcium (3 levels) as factors, with the corrected value:
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+pH           3  4.750  1.5832  20.955 6.88e-07 ***
+Ca           2  1.711  0.8553  11.320 0.000345 ***
+pH:Ca        6  3.709  0.6182   8.183 6.95e-05 ***
+Residuals   24  1.813  0.0756                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1

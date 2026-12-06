@@ -1,0 +1,116 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Gachoki2022_seedling_height_pH_calcium_factorial",
+  "note": "With pH and calcium as categories (3 and 2 df) the three effects are all significant: pH F = 20.96, calcium F = 11.32, interaction F = 8.18, error 24 df. The paper's Table 5 instead fits pH and calcium as numeric variables with 1 df each; that table is reproduced in the R check (SS 0.813, 0.120, 1.704, residual 9.345 on 32 df), and its printed p-values for pH and calcium are wrong.",
+  "page": "fact",
+  "problem_id": "custom",
+  "title": "Gachoki, Macharia, Ndung'u & Ayubu (2022) – height of tree seedlings, 4 soil pH levels × 3 calcium amounts, 3 seedlings per cell",
+  "edited": false,
+  "meta": {
+    "title": "Gachoki, Macharia, Ndung'u & Ayubu (2022) – height of tree seedlings, 4 soil pH levels × 3 calcium amounts, 3 seedlings per cell",
+    "statement": "Tree seedlings were grown at four soil pH levels (4, 5, 6, 7) and three calcium amounts (10, 20, 30 g per m²), with three seedlings per combination (36 seedlings). The response is the height (cm) after three weeks. The value 5.4 of the pH 4 / calcium 10 cell is read as 5.9 (see the README). pH and calcium are treated as categories; test pH, calcium and their interaction at the 5 % level.",
+    "parts": [],
+    "roles": {
+      "response": "Height used (cm)",
+      "treatment": "Soil pH",
+      "factorB": "Calcium (g per m²)",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "levels": {
+        "treatment": ["4", "5", "6", "7"],
+        "factorB": ["10", "20", "30"]
+      }
+    },
+    "labels": {
+      "response": "seedling height",
+      "unit": "cm",
+      "treatment": "soil pH",
+      "factorB": "calcium"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Soil pH": ["4", "4", "4", "4", "4", "4", "4", "4", "4", "5", "5", "5", "5", "5", "5", "5", "5", "5", "6", "6", "6", "6", "6", "6", "6", "6", "6", "7", "7", "7", "7", "7", "7", "7", "7", "7"],
+    "Calcium (g per m²)": ["10", "10", "10", "20", "20", "20", "30", "30", "30", "10", "10", "10", "20", "20", "20", "30", "30", "30", "10", "10", "10", "20", "20", "20", "30", "30", "30", "10", "10", "10", "20", "20", "20", "30", "30", "30"],
+    "Height used (cm)": [5.2, 5.9, 6.3, 7.4, 7, 7.6, 6.3, 6.7, 6.1, 7.1, 7.4, 7.5, 7.4, 7.3, 7.1, 7.3, 7.5, 7.2, 7.6, 7.2, 7.4, 7.6, 7.5, 7.8, 7.2, 7.5, 7, 7.2, 7.5, 7.2, 7.4, 7, 6.9, 6, 6.6, 6.4]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "Soil ph has no effect: the mean seedling height is the same at every level of soil ph (4, 5, 6, 7).",
+        "h1": "Soil ph affects the mean seedling height: at least one level of soil ph gives a different mean."
+      },
+      "B": {
+        "h0": "Calcium has no effect: the mean seedling height is the same at every level of calcium (10, 20, 30).",
+        "h1": "Calcium affects the mean seedling height: at least one level of calcium gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between soil ph and calcium: the effect of soil ph on the mean seedling height is the same at every level of calcium.",
+        "h1": "Soil ph and calcium interact: the effect of soil ph on the mean seedling height depends on the level of calcium."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "Soil ph has no effect: the median seedling height is the same at every level of soil ph (4, 5, 6, 7).",
+        "h1": "Soil ph affects the median seedling height: at least one level of soil ph gives a different median."
+      },
+      "B": {
+        "h0": "Calcium has no effect: the median seedling height is the same at every level of calcium (10, 20, 30).",
+        "h1": "Calcium affects the median seedling height: at least one level of calcium gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between soil ph and calcium: the effect of soil ph on the median seedling height is the same at every level of calcium.",
+        "h1": "Soil ph and calcium interact: the effect of soil ph on the median seedling height depends on the level of calcium."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Factorial design (CRD)",
+    "test": "CRD ANOVA (F test)",
+    "p": [6.88239788321377e-07, 0.000344719034115872, 6.94602262583481e-05],
+    "reject": true,
+    "assumptions_ok": false,
+    "failed": "Constant variance",
+    "rank_test": "Kruskal-Wallis test (factorial)",
+    "rank_p": [0.00682848782860256, 0.0889880148685508, 0.00872384517689443]
+  }
+}
