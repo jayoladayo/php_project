@@ -45,7 +45,7 @@ ar_add(
   "All hold" = "كلها متحققة", "Not all hold" = "ليست كلها متحققة",
   "normality, constant variance, independence" = "الطبيعية وثبات التباين والاستقلال", "· computed now by the app" = "· يحسبه التطبيق الآن",
   "Independent check" = "تحقق مستقل",
-  "The scripts in the scripts folder recompute every analysis without the app: with numpy, pandas and scipy (papers 01 to 09) or with base R (papers 10 to 30)." = "تعيد البرامج النصية في مجلد scripts حساب كل تحليل دون التطبيق: بمكتبات numpy وpandas وscipy (الأبحاث 01 إلى 09) أو بلغة R الأساسية (الأبحاث 10 إلى 30).",
+  "The scripts in the scripts folder recompute every analysis without the app: with numpy, pandas and scipy (papers 01 to 08) or with base R (papers 09 to 25)." = "تعيد البرامج النصية في مجلد scripts حساب كل تحليل دون التطبيق: بمكتبات numpy وpandas وscipy (الأبحاث 01 إلى 08) أو بلغة R الأساسية (الأبحاث 09 إلى 25).",
   "Ask Professor Riaz (bottom right) about any of these points: it can see the paper you are reading." = "اسأل البروفيسور رياض (أسفل اليمين) عن أي من هذه النقاط: فهو يرى البحث الذي تقرؤه.",
   "Paper" = "البحث", "Data (labelled CSV)" = "البيانات (CSV معنونة)", "The authors' original data" = "البيانات الأصلية للمؤلفين",
   "Saved analyses and outputs" = "التحليلات المحفوظة والمخرجات", "Verification scripts (Python or R)" = "برامج التحقق (بايثون أو R)", "Read me" = "اقرأني",

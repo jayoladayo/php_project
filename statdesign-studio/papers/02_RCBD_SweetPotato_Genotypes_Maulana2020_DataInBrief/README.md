@@ -12,7 +12,7 @@ Measured tuber yield of new orange-fleshed sweet potato clones and checks in thr
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 RCBD module. Response = Tuber yield (t/ha); Treatment = Genotype; Block = Replication (block). Data: Sumedang subset (69 plots).
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`) and pinned to the report. To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_9_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`) and pinned to the report. To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper | Ours (app / Python) | Tally |

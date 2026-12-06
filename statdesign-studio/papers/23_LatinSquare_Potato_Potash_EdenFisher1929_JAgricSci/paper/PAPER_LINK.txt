@@ -1,3 +1,0 @@
-Eden & Fisher (1929). The Journal of Agricultural Science. https://www.cambridge.org/core/journals/journal-of-agricultural-science/article/abs/studies-in-crop-variation-vi-experiments-on-the-response-of-the-potato-to-potash-and-nitrogen/3D858B32BEDB50DBE2341A9559C86319
-Full text (publisher page; see the journal for the licence): https://www.cambridge.org/core/journals/journal-of-agricultural-science/article/abs/studies-in-crop-variation-vi-experiments-on-the-response-of-the-potato-to-potash-and-nitrogen/3D858B32BEDB50DBE2341A9559C86319
-Plot-level CSV: https://vincentarelbundock.github.io/Rdatasets/csv/agridat/eden.potato.csv
