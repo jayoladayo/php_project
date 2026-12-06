@@ -256,7 +256,7 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
           {
             vf <- p$files[p$files$dir == "analysis" & grepl("_verify_.*output\\.txt$", p$files$name), ]
             if (nrow(vf)) tags$details(class = "kcard soft pp-verify", tags$summary(icon("code", 15), tags$b("Independent check"), span(class = "small", " · the printed output of ", vf$name[1])),
-              p(class = "small", "The scripts in the scripts folder recompute every analysis without the app: with numpy, pandas and scipy (papers 01 to 07) or with base R (papers 08 to 24)."),
+              p(class = "small", "The scripts in the scripts folder recompute every analysis without the app: with numpy, pandas and scipy (the Python scripts) or with base R (the R scripts)."),
               tags$pre(class = "pp-pre", paste(readLines(file.path(PAPERS_DIR, p$folder, vf$path[1]), warn = FALSE, encoding = "UTF-8"), collapse = "\n")))
           })),
         # 5. Insights
