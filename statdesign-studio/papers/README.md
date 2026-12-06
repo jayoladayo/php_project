@@ -1,6 +1,6 @@
 # StatDesign Studio – replication of twenty-nine published experimental-design papers
 
-KFUPM Experimental Design, Group 4. App: https://boxwish.shinyapps.io/statdesign-studio/ (papers 01 to 09 run 15 November 2026; papers 10 to 15 added 22 November 2026 from the group's confirmation results; papers 16 to 30 added 6 December 2026 from the practice catalog, paper 25 not yet).
+KFUPM Experimental Design, Group 4. App: https://boxwish.shinyapps.io/statdesign-studio/ (papers 01 to 09 run 15 November 2026; papers 10 to 15 added 22 November 2026 from the group's confirmation results; papers 16 to 30 (without 25) added 6 December 2026 from the practice catalog).
 
 Each numbered folder holds one paper and has the same layout:
 
@@ -52,7 +52,7 @@ Each numbered folder holds one paper and has the same layout:
 - The mix of papers 01 to 09 is RCBD 2, Latin square 2, Graeco-Latin 1, factorial 2, 2^k 2. Papers 10 to 15 add one sample 1, k samples 1, CRD 1, RCBD 1, Latin square 1 and factorial 1.
 - Papers 11, 12 and 13 publish only summary statistics (means and SDs, means and SEs, treatment means and CV), so their data are **reconstructions** that reproduce those statistics exactly; only the F test and the means are checked, not the authors' raw data. Papers 10, 14 and 15 use the authors' own raw data.
 - Papers 10 to 30 carry no PDF (the DOI or paper link opens the paper); their licences were not recorded. Their checks are base-R scripts (`Rscript`), not Python.
-- Papers 16 to 30 come from the practice catalog (`DOE_Practice_Catalog`) and its pack. The paper PDFs were not available, so the tally of these papers is against the numbers the catalog states, not against the printed tables; where the catalog gives no number the table says *Not compared*. Paper 25 (Sitzmann et al. 2024, soil incubation, Dryad workbook) is missing because the workbook could not be downloaded.
+- Papers 16 to 30 come from the practice catalog (`DOE_Practice_Catalog`) and its pack. The paper PDFs were not available, so the tally of these papers is against the numbers the catalog states, not against the printed tables; where the catalog gives no number the table says *Not compared*.
 - Three discrepancies with the catalog were found: ADEF and BCDF are +1 (not −1) in paper 19 with the coding it states; the serpentine file of paper 27 has 107 distinct varieties (not 108); the total sum of squares of paper 21 is 20.33 (the printed Table 3 gives 68.666, as the catalog notes).
 - Paper 20 is a three-level fraction; the pages do not fit blocks of it, so the app analysis is the N × P × K factorial and the Table 6 model is fitted in the R check.
 - The mix of papers 16 to 30: confounded 1, fractional 3, factorial 2 (one a three-level fraction), Graeco-Latin 2, Latin square 2, RCBD 2, 2^k 1 and split-plot 1.

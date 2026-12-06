@@ -1,5 +1,4 @@
-# Builds the replication packs of papers 16 to 30 (the practice catalog, DOE_Practice_Catalog) in papers/ (paper 25 is not in the
-# pack: its Dryad workbook could not be downloaded): the labelled data (CSV), the saved analyses (.sdsa, made with the app's own
+# Builds the replication packs of papers 16 to 30 (the practice catalog, DOE_Practice_Catalog) in papers/: the labelled data (CSV), the saved analyses (.sdsa, made with the app's own
 # engine), the app's text output, the independent base-R check and its printed output, the link file and the README.
 # Run from the app folder after putting the raw files in $PAPER_RAW (the CSVs of the practice pack plus the agridat CSVs):
 #   PAPER_RAW=/path/to/raw Rscript tools/build_papers_16_30.R
