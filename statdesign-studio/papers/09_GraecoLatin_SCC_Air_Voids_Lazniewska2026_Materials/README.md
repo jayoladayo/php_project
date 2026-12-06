@@ -2,7 +2,7 @@
 
 **Paper.** Łaźniewska-Piekarczyk, B., Miera, P., & Moskal, M. (2026). Air-Void Stability in Self-Compacting Concrete: Linking Fresh-Air Retention with Hardened Pore Structure Through a Synthetic Dispersion Approach. Materials, 19(13), 2730. https://doi.org/10.3390/ma19132730
 
-**Licence.** CC BY 4.0. Paper: `paper/PAPER_LINK.txt` and `Download_paper_PDF.url` (open access, CC BY 4.0; the PDF is large, so the link is given).
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** 5x5 Graeco-Latin square: rows AEA dosage (0-0.20 %), columns binder type (5 cements), Latin letters w/b ratio (0.29-0.41), Greek letters paste ratio phi (1.1-1.5); 25 mixes, residual 8 df.
 

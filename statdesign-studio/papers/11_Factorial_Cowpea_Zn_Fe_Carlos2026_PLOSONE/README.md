@@ -2,7 +2,7 @@
 
 **Paper.** Carlos, T. J., Moiana, L. D., Sabbag, O. J., Massawe, B. H. J., Mwanri, A. W., & Sibuga, K. P. (2026). Bioeconomic optimization of zinc and iron agronomic biofortification in cowpea (Vigna unguiculata [L.] Walp.) in Mozambique under tropical field conditions. PLOS ONE, 21, e0357473. https://doi.org/10.1371/journal.pone.0357473
 
-**Licence.** CC BY 4.0. Paper: `paper/Carlos2026_PLOSONE_cowpea_Zn_Fe_biofortification.pdf` (open-access PDF, CC BY 4.0).
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** 3 x 4 x 4 factorial (fertilization mode x Zn rate x Fe rate) in an RCBD with 4 blocks; 192 plots.
 

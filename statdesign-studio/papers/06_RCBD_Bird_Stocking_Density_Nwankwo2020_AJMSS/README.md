@@ -2,7 +2,7 @@
 
 **Paper.** Nwankwo, C. H. and Onah, J. C. (2020). Comparison of Methods of Estimating Missing Values in Randomized Complete Block Designs (RCBD) for Various Number of Missing Values. African Journal of Mathematics and Statistics Studies, 3(1), 54–67. https://abjournals.org/ajmss/3/1/comparison-of-methods-of-estimating-missing-values-in-randomized-complete-block-designs-rcbd-for-various-number-of-missing-values
 
-**Licence.** Not recorded here (see the journal page). No PDF is included; the Paper link opens the paper. The data are the published tables, entered by hand.
+**Licence.** Not recorded (see the journal page). The PDF is the copy served openly by the journal or the authors' sponsor and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** RCBD from an experiment at the Department of Animal Science, University of Nigeria, Nsukka (July 2010): six stocking densities (T1 to T6 = 0.9, 0.41, 0.27, 0.25, 0.21, 0.2 m² per bird) observed at six ages (16 to 21 weeks, the blocks); response = average weight gain; 36 values (Table 1 of the paper). The values are published cell means, one per treatment and age.
 
@@ -37,6 +37,7 @@ Every number of Table 9 is reproduced.
 - `analysis/StatDesign_app_output_bird_stocking_density.txt`
 - `data/Nwankwo2020_bird_weight_gain_36_means_Table1.csv`
 - `scripts/Nwankwo2020_verify_rcbd.R`
+- `paper/Nwankwo2020_AJMSS_missing_values_in_RCBD.pdf` (the paper)
 - `paper/PAPER_LINK.txt` (the link to the paper)
 
 `scripts/` recomputes the analysis independently in base R (no packages); run it from inside `scripts/` with `Rscript`. Its printed output is saved in `analysis/*_output.txt`; the app's own ANOVA and assumption-check text is in `analysis/StatDesign_app_output_*.txt`.

@@ -2,7 +2,7 @@
 
 **Paper.** Chacrabati, et al. (2013). Effect of dietary supplementation of banana (Musa sapientum) peel meal with probiotics on broiler performance. Bangladesh Journal of Animal Science. (DOI not recorded in the confirmation pack.)
 
-**Licence.** Not recorded in the confirmation pack (see the journal page). No PDF is included here; the DOI button opens the paper.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** Completely randomized design: 4 diets (control, plantain/banana peel meal 0.5 %, Bio-Sel E, a commercial additive) with 4 replicates each, 16 observations; response = live weight (g). Only the diet means, SEs and significance letters are published, so the raw data are rebuilt.
 

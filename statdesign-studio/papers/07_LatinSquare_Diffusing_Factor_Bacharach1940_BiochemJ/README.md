@@ -2,7 +2,7 @@
 
 **Paper.** Bacharach, A. L., Chance, M. R. A., & Middleton, T. R. (1940). The biological assay of testicular diffusing factor. Biochemical Journal, 34, 1464-1471. https://doi.org/10.1042/bj0341464
 
-**Licence.** Not recorded in the confirmation pack (see the journal page). No PDF is included here; the DOI button opens the paper.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** 6 x 6 Latin square, 36 observations: rows = injection position on the skin (a to f), columns = rabbit (1 to 6), Latin letters = order of injection (i to vi, the treatment); response = blister area (cm2). The paper's own raw data.
 

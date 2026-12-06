@@ -2,7 +2,7 @@
 
 **Paper.** Dornelles, J. A., Rodrigues da Silva, J. & Visintainer Lerman, L. (2021). Optimization of the Shaft Machining Process Using 2k Factorial Design. Proceedings of the International Conference on Industrial Engineering and Operations Management, Sao Paulo, Brazil, April 5-8, 2021 (IEOM Society International).
 
-**Licence.** Not recorded. The PDF was supplied by the course group and is kept in `paper/`. The data are Table 2 of the paper, entered by hand.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** Replicated 2^3 factorial in two blocks: feed rate (10, 30 mm/min), depth of cut (30, 50 µm) and tool tip radius (1, 3 mm); the eight combinations were turned twice on a CNC lathe, one replicate per day (block), 16 steel shafts; response = shaft shape error (µm), measured with a micrometer.
 

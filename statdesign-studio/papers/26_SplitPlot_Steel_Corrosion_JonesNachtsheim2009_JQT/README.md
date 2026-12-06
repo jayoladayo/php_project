@@ -2,7 +2,7 @@
 
 **Paper.** Jones, B. and Nachtsheim, C. J. (2009). Split-Plot Designs: What, Why, and How. Journal of Quality Technology, 41(4), 340–361. https://doi.org/10.1080/00224065.2009.11917790 (open PDF: https://www.jmp.com/content/dam/jmp/documents/en/white-papers/split-plot-designs-what-why-and-how.pdf)
 
-**Licence.** Not recorded here (see the journal page). No PDF is included; the Paper link opens the paper. The data are the published tables, entered by hand.
+**Licence.** Not recorded (see the journal page). The PDF is the copy served openly by the journal or the authors' sponsor and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** Split-plot corrosion experiment of Box, Hunter and Hunter, as presented in the paper (Table 1): four steel bars, each with a different coating (C1 to C4), are heated together in a furnace run whose temperature (360, 370 or 380 °C) is set once per run; six runs, two per temperature, 24 bars; response = corrosion resistance. The runs are the whole plots, the coatings the subplots.
 
@@ -38,6 +38,7 @@ Every printed number is reproduced.
 - `analysis/StatDesign_app_output_steel_corrosion.txt`
 - `data/JonesNachtsheim2009_steel_corrosion_24_bars_Table1.csv`
 - `scripts/JonesNachtsheim2009_verify_split_plot.R`
+- `paper/JonesNachtsheim2009_JQT_split_plot_designs.pdf` (the paper)
 - `paper/PAPER_LINK.txt` (the link to the paper)
 
 `scripts/` recomputes the analysis independently in base R (no packages); run it from inside `scripts/` with `Rscript`. Its printed output is saved in `analysis/*_output.txt`; the app's own ANOVA and assumption-check text is in `analysis/StatDesign_app_output_*.txt`.

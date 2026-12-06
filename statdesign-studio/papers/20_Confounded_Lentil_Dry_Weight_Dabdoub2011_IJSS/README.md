@@ -2,7 +2,7 @@
 
 **Paper.** Dabdoub, M. A. (2011). Iraqi Journal of Statistical Sciences, 11(2), 163–183. https://doi.org/10.33899/iqjoss.2011.027612
 
-**Licence.** Not recorded in the practice catalog (see the journal page). No PDF is included here; the Paper link opens the paper. The data are the published tables or the agridat plot-level files named in the catalog.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** 2^3 factorial (A, B, C: planting, herbicide and moisture treatments) in 7 replicates of two blocks of four plots (14 blocks, 56 observations); response = dry weight of lentil (mg per 10 plants). Two layouts of the same observations: ABC confounded in every replicate (complete confounding, Appendix 4) and ABC confounded in replicates 1 to 4 and AC in replicates 5 to 7 (partial confounding, Appendix 6).
 

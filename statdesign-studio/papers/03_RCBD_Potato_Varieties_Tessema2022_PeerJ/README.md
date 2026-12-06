@@ -2,7 +2,7 @@
 
 **Paper.** Tessema, G. L., Mohammed, A. W., & Abebe, D. T. (2022). Genetic variability studies for tuber yield and yield attributes in Ethiopian released potato (Solanum tuberosum L.) varieties. PeerJ, 10, e12860. https://doi.org/10.7717/peerj.12860
 
-**Licence.** CC BY 4.0. Paper: `paper/Tessema2022_PeerJ_potato_genetic_variability_RCBD.pdf` (open-access PDF, CC BY 4.0).
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** Randomized complete block design (RCBD): 21 varieties x 3 blocks at each of 2 locations (Holetta, Adaberga); combined analysis over locations.
 

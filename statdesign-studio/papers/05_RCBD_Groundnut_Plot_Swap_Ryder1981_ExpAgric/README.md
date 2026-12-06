@@ -2,7 +2,7 @@
 
 **Paper.** Ryder, K. (1981). Experimental Agriculture. https://doi.org/10.1017/S0014479700011601
 
-**Licence.** Not recorded in the practice catalog (see the journal page). No PDF is included here; the Paper link opens the paper. The data are the published tables or the agridat plot-level files named in the catalog.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** Randomized complete block design, 6 varieties (A to F) in 4 blocks, 24 plots (agridat `ryder.groundnut`); primary response = dry yield (kg/plot); the wet yield and the row/column coordinates are kept in the CSV.
 

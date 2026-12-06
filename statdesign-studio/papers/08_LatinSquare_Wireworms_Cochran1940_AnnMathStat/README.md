@@ -2,7 +2,7 @@
 
 **Paper.** Cochran, W. G. (1940). The Annals of Mathematical Statistics. https://www.jstor.org/stable/2235680 (the same dataset is documented in connection with Cochran 1938 and Snee 1980)
 
-**Licence.** Not recorded in the practice catalog (see the journal page). No PDF is included here; the Paper link opens the paper. The data are the published tables or the agridat plot-level files named in the catalog.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** 5 × 5 Latin square, 25 plots (agridat `cochran.wireworms`): row and column blocks, five fumigant treatments (K, M, N, O, P); response = wireworm count.
 

@@ -2,7 +2,7 @@
 
 **Paper.** Chan, J. W., & Asrah, N. B. (2026). Effect of preservative type, moisture control and storage condition on fruit shelf life. EKST. (Volume and DOI not recorded in the confirmation pack.)
 
-**Licence.** Not recorded in the confirmation pack (see the journal page). No PDF is included here; the DOI button opens the paper.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** 3 x 3 x 3 factorial in a completely randomized design with 3 replicates per cell (81 observations): preservative (natural, chemical, none) x moisture control (no sprinkling, every 3 days, every 5 days) x storage condition (open, partial, full); response = shelf life (days). The paper's own raw data.
 

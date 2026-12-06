@@ -2,7 +2,7 @@
 
 **Paper.** Huang, Wei, Wang & Zhang (2025). Materials, 18(24), 5550. https://www.mdpi.com/1996-1944/18/24/5550
 
-**Licence.** Not recorded in the practice catalog (see the journal page). No PDF is included here; the Paper link opens the paper. The data are the published tables or the agridat plot-level files named in the catalog.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** L16 orthogonal array read as a 4 × 4 Graeco-Latin square: sintering temperature (rows, 800, 900, 1000, 1150 °C), holding time (columns, 1 to 4 h), pore former (Latin letters, 0, 5, 10, 15 %) and sintering aid (Greek letters, 6, 9, 12, 15 %); 16 runs (Table 2) with porosity (%), compressive strength (MPa) and thermal shock cycles.
 

@@ -2,7 +2,7 @@
 
 **Paper.** Chadha, James, Jasiuk & Patterson (2022). Journal of Manufacturing and Materials Processing, 6(5), 103. https://www.mdpi.com/2504-4494/6/5/103
 
-**Licence.** Not recorded in the practice catalog (see the journal page). No PDF is included here; the Paper link opens the paper. The data are the published tables or the agridat plot-level files named in the catalog.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** Replicated 2^3 factorial: print speed (10, 50 mm/s), raster angle (0/90°, 45/135°), deposition temperature (220, 240 °C); two specimens at each of the eight settings (16 specimens, Tables 2 and 3); responses = force at failure (N) and maximum displacement (mm). The published control means are outside the factorial.
 

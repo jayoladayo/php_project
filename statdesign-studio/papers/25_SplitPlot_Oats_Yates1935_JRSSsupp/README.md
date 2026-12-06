@@ -2,7 +2,7 @@
 
 **Paper.** Yates, F. (1935). Complex Experiments. Supplement to the Journal of the Royal Statistical Society, 2(2), 181–247. https://academic.oup.com/jrsssb/article/2/2/181/7026418
 
-**Licence.** Not recorded in the practice catalog (see the journal page). No PDF is included here; the Paper link opens the paper. The data are the published tables or the agridat plot-level files named in the catalog.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** Split-plot at Rothamsted: 6 blocks, each with three whole plots (the varieties Golden Rain, Marvellous, Victory) split into 4 subplots (nitrogen 0, 0.2, 0.4, 0.6 cwt per acre); 72 subplots (agridat `yates.oats`); response = yield in quarter-pounds per subplot (the `grain` column holds pounds per subplot).
 

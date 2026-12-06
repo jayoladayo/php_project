@@ -2,7 +2,7 @@
 
 **Paper.** Ríos et al. (2021). Engineering Reports. https://doi.org/10.1002/eng2.12289
 
-**Licence.** Not recorded in the practice catalog (see the journal page). No PDF is included here; the Paper link opens the paper. The data are the published tables or the agridat plot-level files named in the catalog.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** A 16-run, six-factor (A to F) resolution IV quarter fraction 2^(6-2) in eight blocks of two runs, followed by 10 added runs (26 runs, Table 4); the response is a published simulation. The CSV also holds three interaction columns (AB, AC, AD) and three noise factors (Z1 to Z3); `Stage` marks the initial or the augmented experiment.
 

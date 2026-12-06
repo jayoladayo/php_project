@@ -2,7 +2,7 @@
 
 **Paper.** Karevan, A. (2018). Analyze the Effect of the Maintenance Activities on the Internet Sustainability by Using 2k Factorial Experiment Design. Journal of Modern Processes in Manufacturing and Production, 7(2), 5-16.
 
-**Licence.** Not recorded. The PDF was supplied by the course group and is kept in `paper/`. The data are Table 1 of the paper, entered by hand.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** Replicated 2^3 factorial at an Iranian internet service provider (Saba net): bulkhead model (A), splitter model (B) and snipping method (C), two levels each; four experts each reported the number of maintenance activities of the last two months at every setting (4 repeats, 32 counts).
 

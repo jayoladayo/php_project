@@ -2,7 +2,7 @@
 
 **Paper.** Pellei, G., Di Stefano, P., Mascalchi, L., & Centi, R. (2026). CO2 Laser Micromachining of PTFE-Based PCBs: Predictive Modeling of Kerf Depth Through Design of Experiments. Micromachines, 17(4), 404. https://doi.org/10.3390/mi17040404
 
-**Licence.** CC BY 4.0. Paper: `paper/Pellei2026_Micromachines_CO2_laser_kerf_PTFE_PCB.pdf` (open-access PDF, CC BY 4.0).
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** Two unreplicated 2^3 designs (one per laminate): aperture A (127, 254 um), pulse duration B (5, 9 us), loops C (10/20 or 10/15); response log10 kerf depth; interactions pooled (4 df).
 

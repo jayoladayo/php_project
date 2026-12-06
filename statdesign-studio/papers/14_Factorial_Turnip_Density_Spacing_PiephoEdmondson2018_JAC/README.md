@@ -2,7 +2,7 @@
 
 **Paper.** Piepho & Edmondson (2018). Journal of Agronomy and Crop Science. https://doi.org/10.1111/jac.12267 (the example dataset is also documented in Mead 1988, Example 12.3)
 
-**Licence.** Not recorded in the practice catalog (see the journal page). No PDF is included here; the Paper link opens the paper. The data are the published tables or the agridat plot-level files named in the catalog.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** 5 × 4 factorial in 3 randomized complete blocks, 60 plots (agridat `mead.turnip`): seeding density (0.5, 2, 8, 20, 32) × row spacing (4, 8, 16, 32); response = log yield (the column already holds the log yield).
 

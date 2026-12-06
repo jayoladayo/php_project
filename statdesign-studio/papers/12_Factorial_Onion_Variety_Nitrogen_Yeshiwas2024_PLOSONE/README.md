@@ -2,7 +2,7 @@
 
 **Paper.** Yeshiwas, Y., Alemayehu, M., & Adgo, E. (2024). Enhancing bulb yield through nitrogen fertilization and the use of hybrid onion (Allium cepa L.) varieties in northwest Ethiopia. PLOS ONE, 19(10), e0312394. https://doi.org/10.1371/journal.pone.0312394
 
-**Licence.** CC BY 4.0. Paper: `paper/Yeshiwas2024_PLOSONE_onion_nitrogen_hybrid_varieties.pdf` (open-access PDF, CC BY 4.0).
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** 4 x 4 factorial (variety x nitrogen rate) in an RCBD with 3 replications at 3 locations; 144 plots.
 

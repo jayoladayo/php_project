@@ -2,7 +2,7 @@
 
 **Paper.** Yadeta, G. L. (2024). Evaluation of biomass yield and seed yield of vetch and oats variety mixtures. Journal of Scientific Agriculture, 8, 51-58. https://doi.org/10.25081/jsa.2024.v8.8955
 
-**Licence.** Not recorded in the confirmation pack (see the journal page). No PDF is included here; the DOI button opens the paper.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** Randomized complete block design: 5 treatments (sole Oat Bona-bas, sole Oat Bonsa, sole Vetch Gebisa, Vetch Gebisa + Oat Bonsa, Vetch Gebisa + Oat Bona-bas) in 5 blocks (replications), 25 observations; response = seed yield (t/ha). Only the treatment means, the grand mean and the CV are published, so the data are rebuilt.
 

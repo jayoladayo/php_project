@@ -2,7 +2,7 @@
 
 **Paper.** Saleem, W. W. (2025). Partial vs. Complete Confounding in Factorial Agricultural Designs: A Methodological Study Based on MSE Performance. Al-Qadisiyah Journal for Administrative and Economic Sciences (QJAE), 27(4), 268-274. https://doi.org/10.33916/qjae.2025.04268274
 
-**Licence.** Not recorded. The PDF was supplied by the course group and is kept in `paper/`. The data are Table 1 of the paper, entered by hand.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** 2^3 factorial in five replicates (the paper's "blocks"): nitrogen level (A), herbicide type (B) and cotton variety (C), two levels each; response = mean number of roots per plant (Nineveh, Iraq); 40 plots. The paper re-analyses these data as if each replicate had been split into incomplete blocks, to compare the mean square error (MSE) under different confounding schemes.
 

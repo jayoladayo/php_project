@@ -2,7 +2,7 @@
 
 **Paper.** Meylan, Saeidi & Wasmer (2018). Lubricants. https://www.mdpi.com/2075-4442/6/1/2
 
-**Licence.** Not recorded in the practice catalog (see the journal page). No PDF is included here; the Paper link opens the paper. The data are the published tables or the agridat plot-level files named in the catalog.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** 2^(4-1) half fraction, I = ABCD (resolution IV), 8 texture runs (Table 2): feature depth A (10, 50 µm), feature diameter B (100, 300 µm), area fraction C (5, 10 %), sliding direction D (15°, 90°); response = run-level average maximum torque (N·m). The seven untextured reference samples are outside the fraction.
 

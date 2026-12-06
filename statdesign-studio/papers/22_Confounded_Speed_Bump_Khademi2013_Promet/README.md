@@ -2,7 +2,7 @@
 
 **Paper.** Khademi, A., Ghorbani Renani, N., Mofarrahi, M., Rangraz Jeddi, A. and Mohd Yusof, N. (2013). The Best Location for Speed Bump Installation Using Experimental Design Methodology. Promet – Traffic & Transportation, 25(6), 565–574. https://hrcak.srce.hr/file/169384
 
-**Licence.** Not recorded here (see the journal page). No PDF is included; the Paper link opens the paper. The data are the published tables, entered by hand.
+**Licence.** Not recorded (see the journal page). The PDF is the copy served openly by the journal or the authors' sponsor and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** 2^4 factorial in two blocks (Day 1, Day 2) with ABCD confounded with the days: A = passengers (1 or 5), B = car speed (10 or 30 km/h), C = distance from the speed bump to the stop point (10 or 20 m), D = surface inclination (0 or 7 %); response = time to the stop point (s); three repeats of each of the 16 combinations = 48 values (Table 2). The paper also added four centre points whose values are not tabulated.
 
@@ -39,6 +39,7 @@ Verdict: **partly**. The four effect sums of squares agree with Table 4 and the 
 - `analysis/StatDesign_app_output_speed_bump.txt`
 - `data/Khademi2013_speed_bump_48_runs_Table2.csv`
 - `scripts/Khademi2013_verify_confounded_2k.R`
+- `paper/Khademi2013_Promet_speed_bump_location.pdf` (the paper)
 - `paper/PAPER_LINK.txt` (the link to the paper)
 
 `scripts/` recomputes the analysis independently in base R (no packages); run it from inside `scripts/` with `Rscript`. Its printed output is saved in `analysis/*_output.txt`; the app's own ANOVA and assumption-check text is in `analysis/StatDesign_app_output_*.txt`.

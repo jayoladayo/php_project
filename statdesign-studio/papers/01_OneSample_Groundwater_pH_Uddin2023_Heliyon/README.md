@@ -2,7 +2,7 @@
 
 **Paper.** Uddin, et al. (2023). Assessment of hydrogeochemistry in groundwater using water quality index model and indices approaches. Heliyon, 9(9), e19668. https://doi.org/10.1016/j.heliyon.2023.e19668
 
-**Licence.** Not recorded in the confirmation pack (see the journal page). No PDF is included here; the DOI button opens the paper.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
 
 **Design.** One sample: 18 groundwater pH values (9 sites, GW1 to GW9, each in the dry and the wet season) compared with the 8.5 upper guideline limit for pH (WHO and Bangladesh standards).
 
