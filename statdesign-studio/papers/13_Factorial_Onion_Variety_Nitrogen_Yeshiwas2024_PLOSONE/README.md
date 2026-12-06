@@ -12,7 +12,7 @@ Compared three hybrid onion varieties with Bombay Red at four nitrogen rates at 
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 Factorial module with the Row/Column layout. Response = Marketable bulb yield (t/ha); Factor A = Variety; Factor B = Nitrogen rate (kg/ha); Row = Location; Column = Replication (block). This removes location and replication as additive blocks, the model that reproduces the paper's CV and LSD.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`) and pinned to the report. To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_24_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`) and pinned to the report. To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper | Ours (app / Python) | Tally |

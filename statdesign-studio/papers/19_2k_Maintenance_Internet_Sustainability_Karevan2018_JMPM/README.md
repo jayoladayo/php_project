@@ -12,7 +12,7 @@ Ran a 2^3 factorial analysis of the counts (Tables 2 and 3, Figures 1 to 7) and 
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 2^k Factorial page. Response = number of maintenance activities; Factor A, B, C = bulkhead, splitter, snipping method. The four experts are the repeats, giving 24 df of error.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_24_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper | Ours (app / R) | Tally |

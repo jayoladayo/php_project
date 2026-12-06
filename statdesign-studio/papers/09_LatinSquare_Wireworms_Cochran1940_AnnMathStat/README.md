@@ -12,7 +12,7 @@ Discussed the analysis of counts (variance-stabilising transformations) and the 
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 Latin Square page. Response = the count (and sqrt(count + 1) in the second analysis); Row, Column = the field rows and columns; Treatment = fumigant. The square has 12 residual df.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_24_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper (catalog) | Ours (app / R) | Tally |

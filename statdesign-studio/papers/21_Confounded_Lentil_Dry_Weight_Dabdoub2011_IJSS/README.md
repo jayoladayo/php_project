@@ -12,7 +12,7 @@ Rearranged the measured observations of an original randomized complete block ex
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 Confounded 2^k page. Response = dry weight; Factor A, B, C = the coded factors (-1, +1); Block = the replicate and block together (14 blocks); the Replicate and Treatment-combination columns are not used. One analysis for each layout.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_24_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper (catalog) | Ours (app / R) | Tally |

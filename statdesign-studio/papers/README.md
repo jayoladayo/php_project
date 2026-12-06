@@ -1,6 +1,6 @@
-# StatDesign Studio – replication of twenty-four published experimental-design papers
+# StatDesign Studio – replication of twenty-five published experimental-design papers
 
-KFUPM Experimental Design, Group 4. App: https://boxwish.shinyapps.io/statdesign-studio/ (papers 03, 04, 10, 12, 13, 16, 17 run 15 November 2026; papers 01, 02, 05, 08, 14 added 22 November 2026 from the group's confirmation results; papers 06, 07, 09, 11, 15, 18, 21, 22, 23, 24 added 6 December 2026 from the practice catalog; papers 19 and 20 added 6 December 2026 from PDFs supplied by the group).
+KFUPM Experimental Design, Group 4. App: https://boxwish.shinyapps.io/statdesign-studio/ (papers 03, 04, 10, 12, 13, 16, 17 run 15 November 2026; papers 01, 02, 05, 08, 14 added 22 November 2026 from the group's confirmation results; papers 06, 07, 09, 11, 15, 18, 21, 23, 24, 25 added 6 December 2026 from the practice catalog; papers 19, 20 and 22 added 6 December 2026 from PDFs supplied by the group).
 
 Each numbered folder holds one paper and has the same layout:
 
@@ -12,7 +12,7 @@ Each numbered folder holds one paper and has the same layout:
 | `scripts/` | Independent Python re-computation (`*_verify_*.py` + shared `doe_anova.py`) |
 | `README.md` | Citation, licence, what the paper did, app settings, tally table, insights and additions |
 
-`StatDesign_24_papers_all_datasets.sdproj` (this folder) reloads all twenty-six datasets into the app via *Open project*.
+`StatDesign_25_papers_all_datasets.sdproj` (this folder) reloads all twenty-seven datasets into the app via *Open project*.
 
 ## Summary
 
@@ -39,17 +39,18 @@ Each numbered folder holds one paper and has the same layout:
 | 19 | 2^k (2³, 4 repeats) | Karevan 2018, J. Modern Processes in Manufacturing and Production – internet maintenance | 2^k Factorial | Tables 2 and 3 yes (exact); the means plotted in Figures 2 to 7 no | Splitter, snipping method and their interaction matter; the figures do not match Table 1 |
 | 20 | 2^k (2³ in two blocks) | Dornelles et al. 2021, IEOM Conference – CNC shaft machining | 2^k Factorial | Yes, every number of Table 3 (blocks, effects, error 1.938 on 7 df) | Depth of cut and feed rate matter, with feed × depth and feed × radius interactions |
 | 21 | Confounded 2³ (two layouts) | Dabdoub 2011, Iraqi J. Statistical Sciences – lentil dry weight | Confounded 2^k | Yes (confounding pattern, 6 of 7 and 7 of 7 contrasts) | ABC is lost under complete confounding and recovered under partial confounding |
-| 22 | Fractional 2^(6-2) in blocks | Ríos et al. 2021, Engineering Reports – adding runs to a blocked fraction | Fractional Factorial | Yes (rank 4 → 7) | The block generators hide the interactions until runs are added |
-| 23 | Fractional 2^(4-1) | Meylan et al. 2018, Lubricants – torque on textured cast iron | Fractional Factorial | Yes (I = ABCD, F = 16.96, p = 0.0259) | Only AB (= CD) is significant, and the alias cannot be resolved |
-| 24 | Split-plot | Yates 1935, JRSS Supplement – oats | Split-Plot | Yes (error df 10 and 45) | Nitrogen matters; variety and the interaction do not |
+| 22 | Confounded 2³ (ABC in 5 replicates) | Saleem 2025, Al-Qadisiyah J. Administrative and Economic Sciences – cotton roots | Confounded 2^k | Partly: Tables 2 to 5 reproduce except three misprints; Table 6 (partial confounding) cannot be rebuilt | Confounding the non-significant ABC costs little; confounding the significant AB loses information |
+| 23 | Fractional 2^(6-2) in blocks | Ríos et al. 2021, Engineering Reports – adding runs to a blocked fraction | Fractional Factorial | Yes (rank 4 → 7) | The block generators hide the interactions until runs are added |
+| 24 | Fractional 2^(4-1) | Meylan et al. 2018, Lubricants – torque on textured cast iron | Fractional Factorial | Yes (I = ABCD, F = 16.96, p = 0.0259) | Only AB (= CD) is significant, and the alias cannot be resolved |
+| 25 | Split-plot | Yates 1935, JRSS Supplement – oats | Split-Plot | Yes (error df 10 and 45) | Nitrogen matters; variety and the interaction do not |
 
 ## Notes
-- The papers are numbered in the order of the app's design groups (one sample, CRD, RCBD, Latin square, Graeco-Latin square, factorial, 2^k, confounded, fractional, split-plot), so the cards read 01 to 24 in sequence in the default view and in the table above.
-- Papers 03, 04, 10, 12, 13, 16, 17 were run on 15 November 2026 (Python checks); 01, 02, 05, 08, 14 are the group's confirmation papers (22 November 2026); 06, 07, 09, 11, 15, 18, 21, 22, 23, 24 come from the practice catalog; 19 and 20 were supplied as PDFs.
+- The papers are numbered in the order of the app's design groups (one sample, CRD, RCBD, Latin square, Graeco-Latin square, factorial, 2^k, confounded, fractional, split-plot), so the cards read 01 to 25 in sequence in the default view and in the table above.
+- Papers 03, 04, 10, 12, 13, 16, 17 were run on 15 November 2026 (Python checks); 01, 02, 05, 08, 14 are the group's confirmation papers (22 November 2026); 06, 07, 09, 11, 15, 18, 21, 23, 24, 25 come from the practice catalog; 19, 20 and 22 were supplied as PDFs.
 - Papers 02 and 05 publish only summary statistics (means and SEs, treatment means and CV), so their data are **reconstructions** that reproduce those statistics exactly; only the F test and the means are checked, not the authors' raw data. Papers 01, 08, 14 use the authors' own raw data.
 - The checks of papers 03, 04, 10, 12, 13, 16, 17 are Python scripts (`python3`; numpy, pandas and scipy only); the others are base-R scripts (`Rscript`).
-- The practice-catalog papers (06, 07, 09, 11, 15, 18, 21, 22, 23, 24) were checked against the numbers the catalog states, not the printed tables; where the catalog gives no number the table says *Not compared*. Their PDFs are not included (the DOI or paper link opens the paper). Papers 19 and 20 keep the PDF the group supplied (licence not recorded) and were checked against their printed tables: 20 reproduces every number of its Table 3; 19 reproduces Tables 2 and 3 but the means plotted in its Figures 2 to 7 do not match its Table 1.
+- The practice-catalog papers (06, 07, 09, 11, 15, 18, 21, 23, 24, 25) were checked against the numbers the catalog states, not the printed tables; where the catalog gives no number the table says *Not compared*. Their PDFs are not included (the DOI or paper link opens the paper). Papers 19, 20 and 22 keep the PDF the group supplied (licence not recorded) and were checked against their printed tables: 20 reproduces every number of its Table 3; 19 reproduces Tables 2 and 3 but the means plotted in its Figures 2 to 7 do not match its Table 1; 22 reproduces Tables 2 to 5 except three misprints, but not the partial-confounding Table 6.
 - One discrepancy with the catalog was found: the serpentine file of paper 07 has 107 distinct varieties (not 108).
-- All papers with a PDF in their folder are open access (CC BY 4.0, except 04 which is CC BY-NC-ND 4.0 and is included unmodified), apart from the two supplied PDFs.
+- All papers with a PDF in their folder are open access (CC BY 4.0, except 04 which is CC BY-NC-ND 4.0 and is included unmodified), apart from the three supplied PDFs.
 - The RCBD analyses of papers 03 and 04 were run in a fresh app session because the RCBD dataset list did not refresh in the first session; their data are also in the `.sdproj`.
 - Python checks need numpy, pandas and scipy only: `cd <folder>/scripts && python3 <script>.py`.

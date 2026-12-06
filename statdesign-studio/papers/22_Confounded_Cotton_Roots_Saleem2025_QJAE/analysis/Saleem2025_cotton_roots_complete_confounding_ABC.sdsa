@@ -1,0 +1,145 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-06 12:00",
+  "from": "Saleem2025_cotton_roots_complete_confounding_ABC",
+  "note": "ABC is confounded with the blocks in all five replicates, so it cannot be estimated: 6 of the 7 factorial contrasts are estimable. The ten block intercepts and the five replicate means leave 24 df of error (MSE 15.117). Nitrogen (F = 8.34), herbicide (F = 6.15) and their interaction (F = 6.56) are significant; the variety (F = 3.06) and the other interactions are not, as in Table 3 of the paper.",
+  "page": "confounded",
+  "problem_id": "custom",
+  "title": "Saleem (2025) – cotton roots per plant, 2^3 in five replicates of two blocks, ABC confounded in every replicate (complete confounding)",
+  "edited": false,
+  "meta": {
+    "title": "Saleem (2025) – cotton roots per plant, 2^3 in five replicates of two blocks, ABC confounded in every replicate (complete confounding)",
+    "statement": "A 2^3 factorial (A = nitrogen fertilizer level, B = herbicide type, C = cotton variety, each at two levels) was grown in five replicates. Each replicate is split into two blocks of four plots with the three-factor interaction ABC confounded with the blocks in every replicate (blocks (1), ab, ac, bc and a, b, c, abc). The response is the mean number of roots per plant. Analyse with the ten within-replicate blocks as blocks. Test at the 5 % level.",
+    "parts": [],
+    "roles": {
+      "response": "Roots per plant (mean number)",
+      "treatment": "A",
+      "factorB": "B",
+      "factorC": "C",
+      "factorD": "",
+      "factorE": "",
+      "block": "Block",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "levels": {
+        "treatment": ["-1", "1"],
+        "factorB": ["-1", "1"],
+        "factorC": ["-1", "1"]
+      }
+    },
+    "labels": {
+      "response": "roots per plant",
+      "unit": "",
+      "treatment": "nitrogen",
+      "factorB": "herbicide",
+      "factorC": "variety",
+      "block": "block"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Replicate": ["R1", "R1", "R1", "R1", "R1", "R1", "R1", "R1", "R2", "R2", "R2", "R2", "R2", "R2", "R2", "R2", "R3", "R3", "R3", "R3", "R3", "R3", "R3", "R3", "R4", "R4", "R4", "R4", "R4", "R4", "R4", "R4", "R5", "R5", "R5", "R5", "R5", "R5", "R5", "R5"],
+    "Block": ["R1 B1", "R1 B2", "R1 B2", "R1 B1", "R1 B2", "R1 B1", "R1 B1", "R1 B2", "R2 B1", "R2 B2", "R2 B2", "R2 B1", "R2 B2", "R2 B1", "R2 B1", "R2 B2", "R3 B1", "R3 B2", "R3 B2", "R3 B1", "R3 B2", "R3 B1", "R3 B1", "R3 B2", "R4 B1", "R4 B2", "R4 B2", "R4 B1", "R4 B2", "R4 B1", "R4 B1", "R4 B2", "R5 B1", "R5 B2", "R5 B2", "R5 B1", "R5 B2", "R5 B1", "R5 B1", "R5 B2"],
+    "Treatment combination": ["(1)", "c", "b", "bc", "a", "ac", "ab", "abc", "(1)", "c", "b", "bc", "a", "ac", "ab", "abc", "(1)", "c", "b", "bc", "a", "ac", "ab", "abc", "(1)", "c", "b", "bc", "a", "ac", "ab", "abc", "(1)", "c", "b", "bc", "a", "ac", "ab", "abc"],
+    "A": ["-1", "-1", "-1", "-1", "1", "1", "1", "1", "-1", "-1", "-1", "-1", "1", "1", "1", "1", "-1", "-1", "-1", "-1", "1", "1", "1", "1", "-1", "-1", "-1", "-1", "1", "1", "1", "1", "-1", "-1", "-1", "-1", "1", "1", "1", "1"],
+    "B": ["-1", "-1", "1", "1", "-1", "-1", "1", "1", "-1", "-1", "1", "1", "-1", "-1", "1", "1", "-1", "-1", "1", "1", "-1", "-1", "1", "1", "-1", "-1", "1", "1", "-1", "-1", "1", "1", "-1", "-1", "1", "1", "-1", "-1", "1", "1"],
+    "C": ["-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1", "-1", "1"],
+    "Roots per plant (mean number)": [11, 12, 10, 12, 13, 14, 19, 20, 10, 9, 11, 13, 13, 15, 20, 24, 7, 23, 9, 13, 11, 14, 17, 23, 12, 15, 20, 17, 9, 11, 14, 12, 13, 15, 11, 10, 16, 15, 21, 23]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "Nitrogen has no effect: the mean roots per plant is the same at every level of nitrogen (-1, 1).",
+        "h1": "Nitrogen affects the mean roots per plant: at least one level of nitrogen gives a different mean."
+      },
+      "B": {
+        "h0": "Herbicide has no effect: the mean roots per plant is the same at every level of herbicide (-1, 1).",
+        "h1": "Herbicide affects the mean roots per plant: at least one level of herbicide gives a different mean."
+      },
+      "C": {
+        "h0": "Variety has no effect: the mean roots per plant is the same at every level of variety (-1, 1).",
+        "h1": "Variety affects the mean roots per plant: at least one level of variety gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between nitrogen and herbicide: the effect of nitrogen on the mean roots per plant is the same at every level of herbicide.",
+        "h1": "Nitrogen and herbicide interact: the effect of nitrogen on the mean roots per plant depends on the level of herbicide."
+      },
+      "AC": {
+        "h0": "There is no interaction between nitrogen and variety: the effect of nitrogen on the mean roots per plant is the same at every level of variety.",
+        "h1": "Nitrogen and variety interact: the effect of nitrogen on the mean roots per plant depends on the level of variety."
+      },
+      "BC": {
+        "h0": "There is no interaction between herbicide and variety: the effect of herbicide on the mean roots per plant is the same at every level of variety.",
+        "h1": "Herbicide and variety interact: the effect of herbicide on the mean roots per plant depends on the level of variety."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "Nitrogen has no effect: the median roots per plant is the same at every level of nitrogen (-1, 1).",
+        "h1": "Nitrogen affects the median roots per plant: at least one level of nitrogen gives a different median."
+      },
+      "B": {
+        "h0": "Herbicide has no effect: the median roots per plant is the same at every level of herbicide (-1, 1).",
+        "h1": "Herbicide affects the median roots per plant: at least one level of herbicide gives a different median."
+      },
+      "C": {
+        "h0": "Variety has no effect: the median roots per plant is the same at every level of variety (-1, 1).",
+        "h1": "Variety affects the median roots per plant: at least one level of variety gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between nitrogen and herbicide: the effect of nitrogen on the median roots per plant is the same at every level of herbicide.",
+        "h1": "Nitrogen and herbicide interact: the effect of nitrogen on the median roots per plant depends on the level of herbicide."
+      },
+      "AC": {
+        "h0": "There is no interaction between nitrogen and variety: the effect of nitrogen on the median roots per plant is the same at every level of variety.",
+        "h1": "Nitrogen and variety interact: the effect of nitrogen on the median roots per plant depends on the level of variety."
+      },
+      "BC": {
+        "h0": "There is no interaction between herbicide and variety: the effect of herbicide on the median roots per plant is the same at every level of variety.",
+        "h1": "Herbicide and variety interact: the effect of herbicide on the median roots per plant depends on the level of variety."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Confounded 2^k design (incomplete blocks)",
+    "test": "Blocked 2^k ANOVA (F test)",
+    "p": [0.00809709950431814, 0.0205162410074572, 0.0931275582218289, 0.0171081332067532, 0.778339731092455, 0.601889216840637],
+    "reject": true,
+    "assumptions_ok": true,
+    "failed": []
+  }
+}

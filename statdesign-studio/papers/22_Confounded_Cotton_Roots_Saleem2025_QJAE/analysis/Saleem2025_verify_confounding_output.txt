@@ -1,0 +1,51 @@
+Table 1 row sums (printed 53 74 61 65 62 69 91 102): 53 74 61 65 62 69 91 102 
+total SS = 781.775 (printed 781.775)
+
+== Table 2: RCBD, the five replicates as blocks ==
+            Df Sum Sq Mean Sq F value  Pr(>F)   
+Rep          4   15.7    3.91   0.284 0.88557   
+A            1  126.0  126.03   9.162 0.00526 **
+B            1   93.0   93.03   6.763 0.01470 * 
+C            1   46.2   46.23   3.361 0.07743 . 
+A:B          1   99.2   99.22   7.214 0.01203 * 
+A:C          1    1.2    1.22   0.089 0.76758   
+B:C          1    4.2    4.23   0.307 0.58383   
+A:B:C        1   11.0   11.03   0.802 0.37828   
+Residuals   28  385.2   13.76                   
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Printed Table 2: replicate 15.65; A 126.025 (F 9.161); B 93.025 (6.762); C 46.225 (3.360); AB 99.225 (7.213); AC 99.225 (F 0.089); BC 1.225 (F 0.307); ABC 4.225 (F 0.801); error 385.15 on 28 (MS 13.755)
+-> the F ratios agree with the sums of squares 1.225 (AC), 4.225 (BC) and 11.025 (ABC); the SS column printed for AC, BC and ABC is shifted by one row (and AC repeats the AB value)
+
+== Table 3: ABC confounded in every replicate (blocks of four) ==
+            Df Sum Sq Mean Sq F value Pr(>F)   
+Rep          4   15.7    3.91   0.259 0.9014   
+Blk          5   33.4    6.67   0.442 0.8150   
+A            1  126.0  126.02   8.337 0.0081 **
+B            1   93.0   93.02   6.154 0.0205 * 
+C            1   46.2   46.23   3.058 0.0931 . 
+A:B          1   99.2   99.22   6.564 0.0171 * 
+A:C          1    1.2    1.23   0.081 0.7783   
+B:C          1    4.2    4.22   0.279 0.6019   
+Residuals   24  362.8   15.12                  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Printed Table 3: Rep 15.65, Block/Rep 33.375 (5 df), treatments 369.95 (6 df, F 4.078), A 126.025 (8.336), B 93.025 (6.153), C 46.225 (3.057), AB 99.225 (6.563), AC 1.225 (0.081), BC 4.225 (0.279), error 362.8 on 24 (MS 15.116)
+
+== Table 4: two blocks per replicate (F of the treatments and MSE) ==
+         F    MSE dfT dfE
+ABC 4.0788 15.117   6  24
+AC  4.1277 15.333   6  24
+AB  3.4152 13.750   6  24
+Printed: ABC 4.078 / 15.116; AC 4.127 / 15.333; AB 3.415 / 13.75
+
+== Table 5: four blocks per replicate ==
+                F   MSE dfT dfE
+AB, AC, BC 3.7953 18.20   4  16
+A, BC, ABC 5.9627 10.05   4  16
+Printed: (AB, AC, BC) 3.695 / 18.2; (A, BC, ABC) 5.962 / 10.05. The MSE agree; F for (AB, AC, BC) is 3.795 here (a digit slip: 3.695 printed)
+
+== Table 6: partial confounding, ABC and AB (or AC) in different replicates; the paper does not say which replicates ==
+AB and ABC : over all 32 allocations of the two effects to the five replicates the MSE ranges from 13.433 to 15.869 ; closest to the printed MSE: 13.824 
+AC and ABC : over all 32 allocations of the two effects to the five replicates the MSE ranges from 15.117 to 15.978 ; closest to the printed MSE: 15.434 
+Printed: (AB, ABC) F 3.787, MSE 13.835; (AC, ABC) F 3.424, MSE 15.441: no allocation gives these values

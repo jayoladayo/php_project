@@ -12,7 +12,7 @@ Planned the experiment in Minitab, randomized the run order within each day, and
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 2^k Factorial page. Response = shaft shape error; Factor A, B, C = feed rate, depth of cut, tool tip radius; Block = day. The block effect is taken out and the error has 7 df.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_24_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper (Table 3) | Ours (app / R) | Tally |

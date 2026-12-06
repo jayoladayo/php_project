@@ -12,7 +12,7 @@ Drilled micro-vias in two PTFE-based PCB laminates with a CO2 laser, measured ke
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 2^k Factorial module. Response = Log10 of kerf depth; Factor A = Aperture A (um); Factor B = Pulse duration B (us); Factor C = Number of loops C. The app pools AB, AC, BC, ABC as error automatically for an unreplicated design.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`) and pinned to the report. To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_24_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`) and pinned to the report. To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper | Ours (app / Python) | Tally |

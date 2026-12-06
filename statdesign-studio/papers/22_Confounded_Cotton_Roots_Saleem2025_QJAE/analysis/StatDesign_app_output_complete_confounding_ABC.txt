@@ -1,0 +1,28 @@
+StatDesign Studio output - Saleem (2025) – cotton roots per plant, 2^3 in five replicates of two blocks, ABC confounded in every replicate (complete confounding)
+Layout: Confounded 2^k design (incomplete blocks). Test: Blocked 2^k ANOVA (F test). alpha = 0.05
+
+ANOVA table
+                    Source df Sum of squares Mean square       F0 P-value
+            Block (blocks)  9         49.025     5.44722  0.36035  0.9429
+              Nitrogen (A)  1        126.025     126.025   8.3368  0.0081
+             Herbicide (B)  1         93.025      93.025   6.1538  0.0205
+               Variety (C)  1         46.225      46.225   3.0579  0.0931
+ Nitrogen × Herbicide (AB)  1         99.225      99.225   6.5639  0.0171
+   Nitrogen × Variety (AC)  1          1.225       1.225 0.081036  0.7783
+  Herbicide × Variety (BC)  1          4.225       4.225  0.27949  0.6019
+                     Error 24          362.8     15.1167                 
+                     Total 39        781.775                             
+
+Assumption checks on the residuals
+                                          Sample  n Shapiro-Wilk W
+ Residuals of the confounded 2^k in blocks model 40         0.9625
+ Shapiro-Wilk p Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
+         0.2035             0.0973               0.4347       0.0591 Normal
+                                 Test   Statistic    df p-value   Result
+ Breusch-Pagan (on the fitted values) BP = 0.1509     1  0.6976 Constant
+     Levene, median (for information)  F = 0.4029 7, 32  0.8934 Constant
+                            Test   Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 0.1812  1  0.6704 Independent
+ Durbin-Watson (for information)  DW = 1.869  —  0.4932 Independent
+
+All assumptions hold: TRUE

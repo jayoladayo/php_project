@@ -12,7 +12,7 @@ Evaluated biomass and seed yield of vetch and oats varieties grown alone and in 
 ## How it was replicated in StatDesign Studio (https://boxwish.shinyapps.io/statdesign-studio/)
 RCBD page (RCBD ANOVA). Response = seed yield (t/ha), Treatment, Block. The 25 values were rebuilt so that every treatment mean matches Table 5 and the error mean square matches CV = 18.68 % at the grand mean 1.8; the block means are all equal (no block effect), because no block values were published.
 
-Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_24_papers_all_datasets.sdproj` in the pack root reloads every dataset.
+Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one, drag the `.sdsa` file onto the app (or use Open analysis). The project file `StatDesign_25_papers_all_datasets.sdproj` in the pack root reloads every dataset.
 
 ## Do the values tally?
 | Quantity | Paper | Ours (app / R) | Tally |

@@ -1,4 +1,4 @@
-# Independent check of paper 23 (Meylan, Saeidi & Wasmer 2018): I = ABCD, the alias AB = CD and the reduced model A + B + C + AB. Base R only.
+# Independent check of paper 24 (Meylan, Saeidi & Wasmer 2018): I = ABCD, the alias AB = CD and the reduced model A + B + C + AB. Base R only.
 d <- read.csv('../data/Meylan2018_textured_cast_iron_torque_8_runs_Table2.csv', check.names = FALSE)
 hi <- function(v) ifelse(v == max(v), 1, -1)
 A <- hi(d[[3]]); B <- hi(d[[4]]); C <- hi(d[[5]]); D <- hi(d[[6]]); y <- d[[7]]

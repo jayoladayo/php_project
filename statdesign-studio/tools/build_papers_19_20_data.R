@@ -1,4 +1,4 @@
-# Builds the data file, the saved analysis and the app output of paper 23 (Karevan 2018) and paper 24 (Dornelles et al. 2021). Run from the app folder: Rscript tools/build_papers_23_24_data.R
+# Builds the data file, the saved analysis and the app output of paper 19 (Karevan 2018) and paper 20 (Dornelles et al. 2021). Run from the app folder: Rscript tools/build_papers_19_20_data.R
 suppressMessages({ library(shiny); library(bslib); library(ggplot2) })
 invisible(Sys.setlocale("LC_ALL", "C.UTF-8"))
 for (f in list.files("R", pattern = "\\.R$", full.names = TRUE)) source(f, local = TRUE)
@@ -34,7 +34,7 @@ sdsa <- function(path, page, from, title, statement, roles, labels, test, note, 
   list(file = path, out = out, summary = sm, res = res, kind = kind)
 }
 save_out <- function(r, path) wr(path, r$out)
-DIR <- file.path(P, "23_2k_Maintenance_Internet_Sustainability_Karevan2018_JMPM")
+DIR <- file.path(P, "19_2k_Maintenance_Internet_Sustainability_Karevan2018_JMPM")
 
 # ---- Table 1 of the paper: counts of maintenance activities in the last two months (4 experts x 8 settings) ----
 t1 <- list(A1 = list(B1C1 = c(15, 16, 16, 19), B1C2 = c(7, 9, 6, 10), B2C1 = c(9, 10, 9, 11), B2C2 = c(3, 2, 4, 4)),
@@ -56,7 +56,7 @@ r26 <- sdsa(file.path(DIR, "analysis", "Karevan2018_maintenance_activities_2cube
 save_out(r26, file.path(DIR, "analysis", "StatDesign_app_output_maintenance_activities.txt"))
 
 # ============ 24 Dornelles et al. (2021): shaft shape error, 2^3 in two blocks ============
-DIR24 <- file.path(P, "24_2k_Shaft_Machining_Shape_Error_Dornelles2021_IEOM")
+DIR24 <- file.path(P, "20_2k_Shaft_Machining_Shape_Error_Dornelles2021_IEOM")
 fe <- rep(c(10, 30), 4); dc <- rep(c(30, 30, 50, 50), 2); rr <- rep(c(1, 1, 1, 1, 3, 3, 3, 3))
 d24 <- data.frame(`Standard order` = c(6, 8, 1, 2, 5, 3, 4, 7, 2, 3, 7, 6, 8, 1, 4, 5), `Trial order` = 1:16, Block = rep(c(1, 2), each = 8),
                   `Feed rate (mm/min)` = rep(c(10, 30, 10, 30, 10, 30, 10, 30), 2), `Depth of cut (µm)` = rep(c(30, 30, 50, 50, 30, 30, 50, 50), 2), `Tool tip radius (mm)` = rep(c(1, 1, 1, 1, 3, 3, 3, 3), 2),

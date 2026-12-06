@@ -1,4 +1,4 @@
-# Independent check of paper 22 (Rios et al. 2021): the defining relation of the 16 initial runs and the rank of the model matrix before and after the added runs. Base R only.
+# Independent check of paper 23 (Rios et al. 2021): the defining relation of the 16 initial runs and the rank of the model matrix before and after the added runs. Base R only.
 d <- read.csv('../data/Rios2021_blocked_fraction_26_runs_Table4.csv', check.names = FALSE)
 i <- d$Stage == 'initial'; f <- c('A', 'B', 'C', 'D', 'E', 'F'); M <- as.matrix(d[i, f])
 for (len in 2:6) for (cb in combn(6, len, simplify = FALSE)) { v <- apply(M[, cb, drop = FALSE], 1, prod); if (length(unique(v)) == 1) cat('defining word', paste(f[cb], collapse = ''), '= +1\n') }
