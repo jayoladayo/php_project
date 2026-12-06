@@ -1,0 +1,23 @@
+StatDesign Studio output - Gilmour, Cullis & Verbyla (1997) – wheat yield of 104 varieties in 3 replicates, additive RCBD
+Layout: Randomized complete block design. Test: RCBD ANOVA (F test). alpha = 0.05
+
+ANOVA table
+               Source  df Sum of squares Mean square     F0  P-value
+ Variety (treatments) 103      1,943,980    18,873.6 1.3799   0.0266
+   Replicate (blocks)   2      2,507,810   1,253,910 91.677 < 0.0001
+                Error 206      2,817,550    13,677.4                
+                Total 311      7,269,340                            
+
+Assumption checks on the residuals
+                      Sample   n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the RCBD model 312         0.9922         0.1033
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
+             0.0349               0.6583       0.2272 Normal
+                             Test  Statistic       df p-value       Result
+                    Breusch-Pagan BP = 141.5      105  0.0102 Not constant
+ Levene, median (for information) F = 0.3808 103, 208  1.0000     Constant
+                            Test  Statistic df  p-value      Result
+         Breusch-Godfrey (lag 1) LM = 58.84  1 < 0.0001   Dependent
+ Durbin-Watson (for information) DW = 2.752  —   0.3054 Independent
+
+All assumptions hold: FALSE (not satisfied: Constant variance, Independence)
