@@ -15,7 +15,7 @@ PS_ROLE_NAMES <- c(response = "Response", treatment = "Group or Factor A", facto
 PS_KIND_LABEL <- c(one = "One sample", variance = "One sample (variance)", two = "Two independent samples",
                    paired = "Two dependent (paired) samples", k = "k independent samples",
                    rcbd = "Randomized complete block design", latin = "Latin square", glsd = "Graeco-Latin square",
-                   fact = "Factorial design (CRD)", factb = "Factorial design in blocks (RCBD)",
+                   fact = "Factorial design (CRD)", factb = "Factorial design in blocks (RCBD)", factc = "Confounded 2^k design (incomplete blocks)",
                    factl = "Factorial design in a Latin square", factg = "Factorial design in a Graeco-Latin square",
                    split = "Split-plot design")
 # Problem type, as used for the categories and filters of the list.
@@ -78,6 +78,14 @@ ps_structure <- function(df, roles) {
     d[[k]] <- factor(v, levels = unique(c(lev, unique(v[!is.na(v)]))))
     st$facs <- c(st$facs, k)
   }
+  # Extra two-level factors beyond Factor E (a fractional design with six to eight factors): only used to find the aliases.
+  st$extra <- character(0)
+  for (i in seq_along(roles$extra %||% character(0))) {
+    col <- roles$extra[i]; nm <- paste0("extra", i)
+    if (!col %in% names(df)) { st$errors <- c(st$errors, sprintf("The extra factor column \"%s\" is not in the data.", col)); next }
+    v <- trimws(as.character(df[[col]])); v[v == ""] <- NA
+    d[[nm]] <- factor(v, levels = unique(c(roles$levels[[nm]] %||% character(0), unique(v[!is.na(v)])))); st$extra <- c(st$extra, nm)
+  }
   if (length(st$errors)) return(st)
   keep <- !is.na(d$y)
   for (k in st$facs) keep <- keep & !is.na(d[[k]])
@@ -86,7 +94,7 @@ ps_structure <- function(df, roles) {
   if (length(st$facs) && any(lost)) st$missing <- data.frame(lapply(d[lost, st$facs, drop = FALSE], as.character), stringsAsFactors = FALSE)
   if (sum(!keep)) st$warnings <- c(st$warnings, sprintf("%s with a missing value %s left out.", plural(sum(!keep), "row"), if (sum(!keep) == 1) "was" else "were"))
   d <- d[keep, , drop = FALSE]
-  for (k in st$facs) d[[k]] <- droplevels(d[[k]])
+  for (k in c(st$facs, st$extra)) d[[k]] <- droplevels(d[[k]])
   rownames(d) <- NULL
   st$d <- d; st$n <- nrow(d)
   if (st$n < 2) st$errors <- c(st$errors, "At least 2 observations are needed.")
@@ -94,6 +102,7 @@ ps_structure <- function(df, roles) {
   # Factorial layouts: the replicates in each combination of the factor levels.
   if (all(c("treatment", "factorB") %in% st$facs)) {
     st$ffacs <- intersect(PS_FACT_KEYS, st$facs)
+    st <- ps_frac_prepare(st)   # a fraction of a 2^k: the factors that form a full factorial are the basic ones
     st$cellreps <- as.vector(table(d[st$ffacs]))
     one_obs <- all(st$cellreps == 1) && !any(c("block", "row", "column", "greek") %in% st$facs)
     # One observation per combination: with two factors the interaction is checked with Tukey's one-df test (unrep);
@@ -107,6 +116,8 @@ ps_structure <- function(df, roles) {
     }
     # Split-plot (Chapter 7): the problem or the student names the whole-plot factors.
     if (length(roles$wp %||% character(0))) st <- ps_split_prepare(st, roles)
+    # Confounded 2^k (Chapter 7 of the book): incomplete blocks, some effects are confounded with the blocks.
+    else st <- ps_conf_prepare(st)
   }
   if (all(c("treatment", "block") %in% st$facs)) {
     tab <- table(d$treatment, d$block); st$nblk <- nlevels(d$block)
@@ -347,7 +358,7 @@ ps_hypotheses <- function(kind, st, meta, s, family = "param") {
     paired = list(h0 = sprintf("There is no difference in %s %s between %s and %s.", centre, lab, lv[1], lv[2]),
                   h1 = sprintf("The %s %s %s.", centre, lab, word(sprintf("differs between %s and %s", lv[1], lv[2]), sprintf("is greater for %s than for %s", lv[1], lv[2]), sprintf("is less for %s than for %s", lv[1], lv[2]))),
                   h0s = sprintf("H0: %sd = %s", sym, format(v)), h1s = sprintf("H1: %sd %s %s", sym, ps_alt_sym(alt), format(v))),
-    k = , rcbd = , latin = , glsd = , fact = , factb = , factl = , factg = list(h0 = sprintf("The %s %s is the same for all %d %s.", centre, lab, length(lv), pl_word(ps_lab(meta, "treatment"))),
+    k = , rcbd = , latin = , glsd = , fact = , factb = , factc = , factl = , factg = list(h0 = sprintf("The %s %s is the same for all %d %s.", centre, lab, length(lv), pl_word(ps_lab(meta, "treatment"))),
              h1 = sprintf("At least one %s has a different %s %s.", ps_lab(meta, "treatment"), centre, lab),
              h0s = sprintf("H0: %s", paste(sprintf("%s%d", sym, seq_along(lv)), collapse = " = ")),
              h1s = sprintf("H1: %sᵢ ≠ %sⱼ for at least one pair", sym, sym)))
@@ -810,8 +821,8 @@ ps_class_cache_save <- function() {
 ps_nfac_word <- function(n) c("One-factor", "Two-factor", "Three-factor", "Four-factor", "Five-factor")[min(max(n, 1), 5)]
 ps_type_of <- function(kind, st) {
   if (is.na(kind)) return("Other")
-  if (ps_is_fact(kind)) return(switch(kind, fact = sprintf("%s factorial (CRD)", ps_nfac_word(length(st$ffacs))),
-                                      factb = "Factorial in blocks (RCBD)", factl = "Factorial in a Latin square (LSD)", factg = "Factorial in a Graeco-Latin square (GLSD)",
+  if (ps_is_fact(kind)) return(switch(kind, fact = if (!is.null(st$frac)) "Fractional factorial 2^(k-p)" else sprintf("%s factorial (CRD)", ps_nfac_word(length(st$ffacs))),
+                                      factb = "Factorial in blocks (RCBD)", factc = "Confounded 2^k (incomplete blocks)", factc = "Confounded 2^k in blocks", factl = "Factorial in a Latin square (LSD)", factg = "Factorial in a Graeco-Latin square (GLSD)",
                                       split = "Split-plot"))
   unname(PS_TYPE[kind])
 }

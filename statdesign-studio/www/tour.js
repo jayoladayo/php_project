@@ -7,10 +7,10 @@
   var T = window.StatTour = {};
   var S = { steps: [], i: 0, on: false, token: 0, menuOpen: false };
   // every analysis page runs the same five-step process as the Problem Sets
-  var PSP = ['problems', 'one', 'two', 'k', 'crd', 'rcbd', 'lsd', 'glsd', 'fact', 'twok', 'split'];
+  var PSP = ['problems', 'one', 'two', 'k', 'crd', 'rcbd', 'lsd', 'glsd', 'fact', 'twok', 'confounded', 'frac', 'split'];
   function isPS(pg) { return PSP.indexOf(pg) >= 0; }
   var PAGE_NAME = { home: 'Home', advisor: 'Test Advisor', data: 'Data Studio', desc: 'Descriptive statistics', one: 'One sample', two: 'Two samples', k: 'k samples',
-                    problems: 'Problem Sets', papers: 'Paper Replications', crd: 'CRD', rcbd: 'RCBD', lsd: 'Latin Square', glsd: 'Graeco-Latin Square', fact: 'Factorial', twok: '2^k Factorial', split: 'Split-Plot', planner: 'Design Planner',
+                    problems: 'Problem Sets', papers: 'Paper Replications', crd: 'CRD', rcbd: 'RCBD', lsd: 'Latin Square', glsd: 'Graeco-Latin Square', fact: 'Factorial', twok: '2^k Factorial', confounded: 'Confounded 2^k', frac: 'Fractional Factorial', split: 'Split-Plot', planner: 'Design Planner',
                     report: 'Report', learn: 'Learn', team: 'About the team' };
 
   // ---------- helpers ----------
@@ -236,6 +236,8 @@
     fact: 'Temperature\tPressure\tY\nlo\tx\t10.4\nlo\tx\t10.9\nlo\ty\t12.6\nlo\ty\t12.9\nlo\tz\t14.2\nlo\tz\t14.8\nhi\tx\t13.5\nhi\tx\t13.9\nhi\ty\t15.7\nhi\ty\t16.2\nhi\tz\t17.4\nhi\tz\t17.8'
   };
   DEMO_DATA.twok = 'Temperature	Pressure	Time	Y\nlow	low	low	17.3\nhigh	low	low	18.6\nlow	high	low	21.2\nhigh	high	low	22.9\nlow	low	high	11.5\nhigh	low	high	24.7\nlow	high	high	15.1\nhigh	high	high	28.8\nlow	low	low	17.4\nhigh	low	low	18.5\nlow	high	low	21.0\nhigh	high	low	23.3\nlow	low	high	10.8\nhigh	low	high	25.1\nlow	high	high	14.6\nhigh	high	high	29.2';
+  DEMO_DATA.confounded = 'Block\tA\tB\tC\tY\nBlock 1\tlow\tlow\tlow\t22\nBlock 2\thigh\tlow\tlow\t32\nBlock 2\tlow\thigh\tlow\t35\nBlock 1\thigh\thigh\tlow\t55\nBlock 2\tlow\tlow\thigh\t44\nBlock 1\thigh\tlow\thigh\t40\nBlock 1\tlow\thigh\thigh\t60\nBlock 2\thigh\thigh\thigh\t39';
+  DEMO_DATA.frac = 'A\tB\tC\tD\tY\nlow\tlow\tlow\tlow\t90\nhigh\thigh\tlow\tlow\t83\nhigh\tlow\thigh\tlow\t81\nlow\thigh\thigh\tlow\t88\nhigh\tlow\tlow\thigh\t72\nlow\thigh\tlow\thigh\t87\nlow\tlow\thigh\thigh\t99\nhigh\thigh\thigh\thigh\t80';
   DEMO_DATA.split = 'Day\tMix\tMethod\tY\n1\t1\tBrushing\t64.5\n1\t1\tSpraying\t68.3\n1\t1\tRolling\t70.3\n1\t2\tBrushing\t66.3\n1\t2\tSpraying\t69.5\n1\t2\tRolling\t73.1\n2\t1\tBrushing\t65.2\n2\t1\tSpraying\t69.2\n2\t1\tRolling\t71.2\n2\t2\tBrushing\t65.0\n2\t2\tSpraying\t70.3\n2\t2\tRolling\t72.8\n3\t1\tBrushing\t66.2\n3\t1\tSpraying\t69.0\n3\t1\tRolling\t70.8\n3\t2\tBrushing\t66.5\n3\t2\tSpraying\t69.0\n3\t2\tRolling\t74.2';
   DEMO_DATA.crd = DEMO_DATA.k; DEMO_DATA.rcbd = DEMO_DATA.rcbd.replace('14.4\tT2\tB4', '14.4\nT2\tB4');
   function psModeDemo(pg) {

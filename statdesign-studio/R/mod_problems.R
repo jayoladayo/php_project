@@ -39,11 +39,13 @@ PS_TYPE_DESC <- c(
   "Factorial in blocks (RCBD)" = "A factorial experiment with each replicate run as a block (RCBD ANOVA). Friedman if an assumption fails.",
   "Factorial in a Latin square (LSD)" = "A factorial experiment with row and column blocking (LSD ANOVA). Quade's test if an assumption fails.",
   "Factorial in a Graeco-Latin square (GLSD)" = "A factorial experiment with row, column and Greek-letter blocking (GLSD ANOVA). Quade's test if an assumption fails.",
+  "Confounded 2^k (incomplete blocks)" = "A 2^k experiment run in blocks too small for every run: an interaction (or several) is confounded with the blocks and cannot be estimated, or an effect is confounded in some replicates only (partial confounding). The blocks are a line of the ANOVA.",
+  "Fractional factorial 2^(k-p)" = "Only 2^(k-p) of the 2^k runs were made: the defining relation, the aliases and the resolution show which effects are mixed together. With no replicate you choose the effects that go into the error.",
   "Split-plot" = "Whole-plot factors (hard to change) and subplot factors (changed inside each whole plot): two errors, the whole-plot error and the subplot error. Rank-transform ANOVA if an assumption fails.",
   "Parametric" = "The parametric test is the answer: its assumptions hold.",
   "Non-parametric" = "A rank test is the answer: normality or another assumption fails.")
 PS_TYPE_ORDER <- c("One sample", "Two sample · independent", "Two sample · paired", "CRD", "RCBD", "Latin square", "Graeco-Latin square",
-                   "Two-factor factorial (CRD)", "Three-factor factorial (CRD)", "Four-factor factorial (CRD)", "Five-factor factorial (CRD)", "Factorial in blocks (RCBD)", "Factorial in a Latin square (LSD)", "Factorial in a Graeco-Latin square (GLSD)", "Split-plot")
+                   "Two-factor factorial (CRD)", "Three-factor factorial (CRD)", "Four-factor factorial (CRD)", "Five-factor factorial (CRD)", "Factorial in blocks (RCBD)", "Factorial in a Latin square (LSD)", "Factorial in a Graeco-Latin square (GLSD)", "Confounded 2^k (incomplete blocks)", "Fractional factorial 2^(k-p)", "Split-plot")
 PS_REP_ORDER <- c("Replicated", "No replicate")
 PS_TYPE_DESC <- c(PS_TYPE_DESC,
   "Replicated" = "Every treatment combination is observed more than once, so every effect is tested against the pure error of the replicates.",
@@ -86,7 +88,7 @@ PS_MODES <- list(
               labels = list(treatment = "Treatment (the Latin letters)", row = "Row", column = "Column", greek = "Greek letter (the second blocking factor)"),
               sub = "Graeco-Latin square design: GLSD ANOVA first, then Quade's test if an assumption fails.",
               need = "A Graeco-Latin square needs a Response, a Treatment, a Row, a Column and a Greek letter column."),
-  fact = list(title = "Factorial", kinds = c("fact", "factb", "factl", "factg"),
+  fact = list(title = "Factorial", kinds = c("fact", "factb", "factc", "factl", "factg"),
               roles = c("response", "treatment", "factorB", "factorC", "factorD", "factorE", "block", "row", "column", "greek"),
               labels = list(treatment = "Factor A", factorB = "Factor B", factorC = "Factor C (three or more factors)", factorD = "Factor D (four or five factors)", factorE = "Factor E (five factors)", block = "Block (factorial in blocks, optional)",
                             row = "Row (Latin square, optional)", column = "Column (Latin square, optional)", greek = "Greek letter (Graeco-Latin, optional)"),
@@ -98,6 +100,19 @@ PS_MODES$twok <- list(title = "2^k Factorial", kinds = "fact",
   labels = list(treatment = "Factor A (two levels)", factorB = "Factor B (two levels)", factorC = "Factor C (two levels, optional)", factorD = "Factor D (two levels, optional)", factorE = "Factor E (two levels, optional)"),
   sub = "Two-level factorial designs (2² to 2⁵): every factor and every interaction is tested, replicated or with one observation per combination, then the Kruskal-Wallis test if an assumption fails.",
   need = "A 2^k design needs a Response and two to five factor columns, each with exactly two levels (low and high), with every combination of levels observed: once for an unreplicated design, or more than once for a replicated one.")
+
+PS_MODES$confounded <- list(title = "Confounded 2^k", kinds = c("factc", "factb"),
+  roles = c("response", "treatment", "factorB", "factorC", "factorD", "factorE", "block"),
+  labels = list(treatment = "Factor A (two levels)", factorB = "Factor B (two levels)", factorC = "Factor C (two levels, optional)", factorD = "Factor D (two levels, optional)", factorE = "Factor E (two levels, optional)",
+                block = "Block (one label for each block; use a different label in every replicate)"),
+  sub = "A 2^k experiment run in blocks too small for every run: the effects confounded with the blocks are found from the data and left out, the blocks are a line of the ANOVA, then the Quade-type rank test if an assumption fails.",
+  need = "A confounded design needs a Response, two to five factor columns with exactly two levels, and a Block column. Give every block its own label (in a replicated design, a different label in each replicate); an effect whose contrast is constant inside every block is confounded with the blocks. Blocks that each hold every run are also accepted.")
+
+PS_MODES$frac <- list(title = "Fractional Factorial", kinds = "fact",
+  roles = c("response", "treatment", "factorB", "factorC", "factorD", "factorE"),
+  labels = list(treatment = "Factor A (two levels)", factorB = "Factor B (two levels)", factorC = "Factor C (two levels)", factorD = "Factor D (two levels, optional)", factorE = "Factor E (two levels, optional)"),
+  sub = "Two-level fractional factorials 2^(k-p): the generators, defining relation, aliases and resolution are found from the runs, every estimate stands for a set of aliased effects, then the Kruskal-Wallis test if an assumption fails.",
+  need = "A fractional design needs a Response and three to eight factor columns, each with exactly two levels, where only 2^(k-p) of the 2^k runs were made (name the factors beyond Factor E in the box below). If every combination appears, use the 2^k Factorial page.")
 
 PS_MODES$split <- list(title = "Split-Plot", kinds = "split",
   roles = c("response", "treatment", "factorB", "factorC", "factorD", "factorE", "block"),
@@ -116,7 +131,7 @@ problems_ui <- function(id, mode = NULL) {
                 btn(ns("new_custom"), "Create custom problem", "plus", "bp", "bsm")),
       uiOutput(ns("resume")),
       kcard(class = "ps-toolbar", div(class = "hrow", style = "align-items:center",
-                div(seg_input(ns("cat"), c("Chapter 2" = "ch2", "Chapter 3" = "ch3", "Chapter 4" = "ch4", "Chapter 5" = "ch5", "Chapter 6" = "ch6", "Chapter 7" = "ch7", "Custom Problem" = "custom"), "ch2")),
+                div(seg_input(ns("cat"), c("Chapter 2" = "ch2", "Chapter 3" = "ch3", "Chapter 4" = "ch4", "Chapter 5" = "ch5", "Chapter 6" = "ch6", "Chapter 7" = "ch7", "Confounded 2^k" = "ch8", "Fractional" = "ch9", "Custom Problem" = "custom"), "ch2")),
                 div(class = "ml ps-search", textInput(ns("q"), NULL, placeholder = "Search by number, topic or test"))),
             uiOutput(ns("cat_blurb")),
             conditionalPanel("input.cat != 'custom'", ns = ns, div(class = "ps-filters",
@@ -188,7 +203,7 @@ problems_ui <- function(id, mode = NULL) {
                             if (show_role("row")) selectInput(ns("c_row"), rlab("row", "Row (Latin square)"), NULL),
                             if (show_role("column")) selectInput(ns("c_column"), rlab("column", "Column (Latin square)"), NULL),
                             if (show_role("greek")) selectInput(ns("c_greek"), rlab("greek", "Greek letter (Graeco-Latin)"), NULL)),
-                        uiOutput(ns("c_wp_ui")),
+                        uiOutput(ns("c_wp_ui")), uiOutput(ns("c_extra_ui")),
                         if (is.null(md) || length(intersect(md$roles, "treatment"))) uiOutput(ns("c_control_ui")),
                         if (is.null(md) || identical(mode, "one")) checkboxInput(ns("c_variance"), "The question is about a variance, not a mean (one sample)", FALSE))),
               uiOutput(ns("c_check")),
@@ -254,7 +269,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
       updateSelectInput(session, "f_type", choices = c("All problem types" = "", stats::setNames(ty, ty)), selected = "")
       updateSelectInput(session, "f_ph", choices = c("All post-hoc types" = "", stats::setNames(ph, ph)), selected = "")
       updateSelectInput(session, "f_family", selected = "")
-      updateRadioButtons(session, "f_group", selected = if (k %in% c("ch6", "ch7")) "rep" else "type")   # the 2^k problems are first sorted into replicated and no-replicate
+      updateRadioButtons(session, "f_group", selected = if (k %in% c("ch6", "ch7", "ch8", "ch9")) "rep" else "type")   # the 2^k problems are first sorted into replicated and no-replicate
     })
     # The Replication filter appears for the chapters that hold factorial problems.
     output$f_rep_ui <- renderUI({
@@ -743,7 +758,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
           uiOutput(ns("pool_sum")))
     })
     output$pool_sum <- renderUI({
-      req(cur$key, isTRUE(cur$st$cpool)); st <- ps_fact_set_pool(cur$st, cur$s); pc <- st$pool_codes; allc <- ps_fact_codes(length(st$ffacs))
+      req(cur$key, isTRUE(cur$st$cpool)); st <- ps_fact_set_pool(cur$st, cur$s); pc <- st$pool_codes; allc <- setdiff(ps_fact_codes_st(st), st$conf_codes)
       tested <- setdiff(allc, pc)
       if (isTRUE(st$split)) { sc <- ps_split_strata_codes(st)
         return(note(kind = "i", ic = "info", sprintf("Whole-plot error: %s (df = %d). Subplot error: %s (df = %d). Tested in step 5: %s.", paste(intersect(pc, sc$wp), collapse = ", "), length(intersect(pc, sc$wp)),
@@ -763,7 +778,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
           ce <- ps_fact_contrasts(cur$st, m)
           div(class = "col", style = "gap:8px", h3(class = "ct", sprintf("Effect estimates of the 2%s design", c("²", "³", "⁴", "⁵")[min(max(nf - 1, 1), 4)])),
               p(class = "small", style = "margin:0", "Each effect is the average response at the high level minus the average at the low level (for an interaction, the same contrast of the product of the coded levels, −1 and +1). The sum of squares of an effect is N × (effect/2)², and the % contribution is its share of the total of all effects."),
-              tbl({ x <- data.frame(Effect = sprintf("%s (%s)", ce$label, ce$code), `Effect estimate` = ps_fmt(ce$effect, 5), `Sum of squares` = ps_fmt(ce$ss, 6), `% contribution` = sprintf("%.2f", ce$pct), check.names = FALSE)
+              tbl({ x <- data.frame(Effect = ps_effname(ce$label, ce$code), `Effect estimate` = ps_fmt(ce$effect, 5), `Sum of squares` = ps_fmt(ce$ss, 6), `% contribution` = sprintf("%.2f", ce$pct), check.names = FALSE)
                     if (isTRUE(cur$st$split)) x <- cbind(x[1], Stratum = ifelse(ce$code %in% ps_split_strata_codes(cur$st)$sp, "Subplot", "Whole plot"), x[-1])
                     x }),
               plot_box("pl_fnorm", "Normal probability plot of the effects", 340),
@@ -1032,7 +1047,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
                                       rcbd = "ranks the responses within each block, so differences between blocks cannot affect it",
                                       fact = "ranks all the observations together and tests each factor and each interaction on the ranks",
                                       factb = "ranks the treatment combinations within each block and tests each factor and each interaction on the rank sums",
-                                      factl = , factg = "removes the blocking factors, ranks the residuals and tests each factor and each interaction on the ranks (Quade's test)",
+                                      factc = , factl = , factg = "removes the blocking factors, ranks the residuals and tests each factor and each interaction on the ranks (Quade's test)",
                                       "removes the blocking factors (rows and columns, and Greek letters) and compares the treatments through the ranks of the residuals (Quade's test)")
     output$s8 <- renderUI({ req(cur$key); step_card(8, "Check the three ANOVA assumptions on the residuals: normality, constant variance (Breusch-Pagan) and independence.", uiOutput(ns("asm_body"))) })
     output$asm_body <- renderUI({
@@ -1128,7 +1143,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
                  "All the observations are ranked together; the rank sum of each level (or combination) gives the H statistic of that effect, compared with the χ² distribution."),
         factb = c("A factorial experiment in blocks and an ANOVA assumption fails, so the Friedman test is used for each factor and each interaction.",
                   "The treatment combinations are ranked within each block, so block-to-block differences cannot affect the result, and the rank sums give the statistic of each effect."),
-        factl = , factg = c(sprintf("A %s and an ANOVA assumption fails, so Quade's test is used for each factor and each interaction.", tolower(PS_KIND_LABEL[[kind]])),
+        factc = , factl = , factg = c(sprintf("A %s and an ANOVA assumption fails, so Quade's test is used for each factor and each interaction.", tolower(PS_KIND_LABEL[[kind]])),
                             "The row and column (and Greek-letter) effects are removed, the residuals are ranked, and each effect is tested on the ranks with a permutation test, as in the lecture (the χ² p-values are shown for comparison)."),
         c(sprintf("A %s and an ANOVA assumption fails, so Quade's test is used.", tolower(PS_KIND_LABEL[[kind]])),
           "Quade's test: fit the blocking factors only, rank the residuals, and compare the treatments through these ranks with a permutation test, as in the lecture (the χ² p-value is shown for comparison). Dunn's test with the Holm adjustment, or the Wilcoxon rank-sum test with the Bonferroni adjustment, then finds which treatments differ."))
@@ -1499,11 +1514,24 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
       roles <- croles()
       same <- !is.null(seed) && identical(vapply(names(role_ids), function(k) seed$roles[[k]] %||% "", ""), vapply(names(role_ids), function(k) roles[[k]] %||% "", ""))
       wp <- wp_chosen(); if (length(wp)) roles$wp <- wp
+      ex <- extra_chosen(); if (length(ex)) roles$extra <- ex
       ctrl <- input$c_control %||% ""; lv <- if (nzchar(roles$treatment)) unique(trimws(as.character(df[[roles$treatment]]))) else character(0)
       list(id = "custom", chapter = 0, num = "Custom", title = trimws(input$c_title %||% ""), statement = if (length(paras)) paras else "No statement was entered.",
            parts = character(0), data = df, display = df, roles = roles, labels = if (same) seed$labels %||% list() else list(), settings = s,
            target = if (isTRUE(input$c_variance)) "variance" else "mean", source = "Your own problem",
            control = if (nzchar(ctrl) && ctrl != NO_ROLE && ctrl %in% lv) ctrl else NULL, random_wp = length(wp) > 0 && isTRUE(input$c_random_wp))
+    })
+    # Fractional factorial: the factors beyond Factor E (six to eight factors) are named here.
+    extra_on <- function() identical(mode, "frac") || (is.null(mode) && length(ud$ps_seed$roles$extra))
+    extra_chosen <- reactive({ if (!extra_on()) return(character(0)); x <- input$c_extra; if (is.null(x)) return(character(0)); intersect(as.character(x), names(cdata() %||% data.frame()))[1:min(3, length(x))] })
+    output$c_extra_ui <- renderUI({
+      if (!extra_on()) return(NULL)
+      df <- cdata(); req(df); used <- unlist(croles()[c("response", "treatment", "factorB", "factorC", "factorD", "factorE", "block")])
+      cand <- setdiff(names(df)[vapply(names(df), function(cn) { u <- unique(trimws(as.character(df[[cn]]))); length(u[!is.na(u) & nzchar(u)]) == 2 }, TRUE)], used)
+      seed <- ud$ps_seed$roles$extra; sel <- isolate(input$c_extra); sel <- intersect(if (is.null(sel)) seed else sel, cand)
+      div(class = "kcard soft ps-card-s", style = "padding:12px 14px",
+          selectizeInput(ns("c_extra"), "More two-level factors (F, G, H: a design with six to eight factors, optional)", choices = stats::setNames(cand, cand), selected = sel, multiple = TRUE, options = list(maxItems = 3)),
+          p(class = "small", style = "margin:0", "They are only used to find the generators and the aliases; the basic factors (a full factorial in the other columns) carry the analysis."))
     })
     # Split-plot: which of the chosen factor columns are the whole-plot factors (the others are subplot factors).
     split_on <- function() identical(mode, "split") || (is.null(mode) && length(ud$ps_seed$roles$wp))
@@ -1536,7 +1564,9 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
     # An analysis page accepts only its own layouts: the message says what the chosen columns form instead.
     mode_wrong <- function(kind, st) {
       if (is.null(md) || is.na(kind)) return(NULL)
-      if (kind %in% md$kinds && !(identical(mode, "twok") && !isTRUE(ps_fact_2level(st)))) return(NULL)
+      if (kind %in% md$kinds && !(identical(mode, "twok") && !isTRUE(ps_fact_2level(st))) && !(identical(mode, "frac") && is.null(st$frac))) return(NULL)
+      if (identical(mode, "frac")) return(sprintf("This page analyses fractional factorial designs (2^(k-p)), but the columns you chose do not form one: the runs are %s. %s", if (identical(kind, "fact") && is.null(st$frac)) "a complete factorial, or a layout that is not a regular fraction" else tolower(PS_KIND_LABEL[[kind]]), md$need))
+      if (identical(mode, "confounded")) return(sprintf("This page analyses 2^k designs run in blocks, but the columns you chose form %s. %s", tolower(PS_KIND_LABEL[[kind]]), md$need))
       if (identical(mode, "split")) return(sprintf("This page analyses split-plot designs, but the columns you chose form %s. %s", tolower(PS_KIND_LABEL[[kind]]), md$need))
       if (identical(mode, "twok") && identical(kind, "fact")) return(sprintf("This page analyses 2^k factorial designs, but at least one of the factors you chose has more than two levels. %s Use the Factorial page for factors with three or more levels.", md$need))
       extra <- if (identical(mode, "two") && identical(kind, "k")) sprintf(" Your Group column has %d levels: use the k samples or CRD page.", st$ntrt %||% 0)
@@ -1655,6 +1685,13 @@ ps_guess_roles_mode <- function(df, mode, paired = FALSE) {
                      if (mode == "glsd") out$greek <- take("greek|^workplace|^catalyst")
                      for (k in c("row", "column", "treatment", if (mode == "glsd") "greek")) if (!nzchar(out[[k]])) out[[k]] <- nextcol() },
     twok = { cand <- pool[vapply(pool, function(cn) { u <- unique(trimws(as.character(df[[cn]]))); length(u[!is.na(u) & nzchar(u)]) == 2 }, TRUE)]
+             cand <- cand[!grepl("rep|run|order|block", tolower(cand))]
+             fk <- c("treatment", "factorB", "factorC", "factorD", "factorE"); for (i in seq_len(min(5, length(cand)))) out[[fk[i]]] <- cand[i] },
+    confounded = { out$block <- take("^block|^rep|^day|^shift|^batch|^replicate")
+                   cand <- pool[vapply(pool, function(cn) { u <- unique(trimws(as.character(df[[cn]]))); length(u[!is.na(u) & nzchar(u)]) == 2 }, TRUE)]
+                   cand <- setdiff(cand[!grepl("rep|run|order|block", tolower(cand))], out$block)
+                   fk <- c("treatment", "factorB", "factorC", "factorD", "factorE"); for (i in seq_len(min(5, length(cand)))) out[[fk[i]]] <- cand[i] },
+    frac = { cand <- pool[vapply(pool, function(cn) { u <- unique(trimws(as.character(df[[cn]]))); length(u[!is.na(u) & nzchar(u)]) == 2 }, TRUE)]
              cand <- cand[!grepl("rep|run|order|block", tolower(cand))]
              fk <- c("treatment", "factorB", "factorC", "factorD", "factorE"); for (i in seq_len(min(5, length(cand)))) out[[fk[i]]] <- cand[i] },
     split = { out$block <- take("^block|^rep|^day|^shift|^replicate|^class|whole|^plot|^reactor|^field|^unit")

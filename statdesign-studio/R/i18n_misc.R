@@ -223,4 +223,22 @@ ar_add(
   "A split-plot needs a Response, two or more factor columns (tick below which of them are the whole-plot factors; the others are subplot factors) and, for a replicated design, a Block (replicate) column with every combination once per block. An unreplicated 2^k split-plot has no Block and exactly two levels per factor." = "تحتاج القطع المنشقة إلى عمود استجابة وعمودين للعوامل أو أكثر (علّم أدناه أيها عوامل القطعة الكاملة؛ والبقية عوامل القطعة الفرعية)، وللتصميم المكرر عمود كتلة (مكرر) تظهر فيه كل توليفة مرة واحدة في كل كتلة. أما تصميم 2^k المنشق غير المكرر فلا كتلة فيه وعواملُه بمستويين بالضبط.",
   "This page analyses split-plot designs, but the columns you chose form" = "تحلل هذه الصفحة تصاميم القطع المنشقة، لكن الأعمدة التي اخترتها تشكل"
 )
+
+  # Confounded 2^k and Fractional Factorial pages, and Problem Sets chapters 7 and 8 of the book
+  ar_add(
+    "Confounded 2^k" = "العاملي 2^k المُخلَّط", "Fractional Factorial" = "العاملي الجزئي", "Fractional" = "الجزئي",
+    "Confounded 2^k problems" = "مسائل العاملي 2^k المُخلَّط", "Fractional factorial problems" = "مسائل العاملي الجزئي",
+    "Blocking and confounding in the 2^k design (Montgomery, Chapter 7)" = "التقطيع والتخليط في التصميم العاملي 2^k (مونتغمري، الفصل 7)",
+    "Two-level fractional factorial designs (Montgomery, Chapter 8)" = "التصاميم العاملية الجزئية ثنائية المستوى (مونتغمري، الفصل 8)",
+    "Blocks within replicates" = "القطاعات داخل التكرارات", "Quade-type fallback" = "البديل: اختبار من نوع كواد",
+    "2^(k-p), resolution III to V" = "2^(k-p)، الدقة من III إلى V",
+    "Confounded 2^k (incomplete blocks)" = "2^k مُخلَّط (قطاعات ناقصة)", "Fractional factorial 2^(k-p)" = "عاملي جزئي 2^(k-p)",
+    "Basic factors" = "العوامل الأساسية", "Generated factors" = "العوامل المولَّدة", "Generated factor" = "العامل المولَّد", "Generators" = "المولِّدات",
+    "Defining relation" = "العلاقة المعرِّفة", "Resolution" = "الدقة", "Alias structure" = "بنية التداخل (الأسماء المستعارة)",
+    "Confounded with blocks" = "مخلَّط مع القطاعات", "Runs in each block" = "التجارب في كل قطاع",
+    "A 2^k experiment run in blocks too small for every run: the effects confounded with the blocks are found from the data and left out, the blocks are a line of the ANOVA, then the Quade-type rank test if an assumption fails." = "تجربة 2^k نُفِّذت في قطاعات أصغر من أن تتسع لكل التجارب: تُستخرج الآثار المخلَّطة مع القطاعات من البيانات وتُستبعد، والقطاعات سطر في جدول ANOVA، ثم اختبار الرتب من نوع كواد إذا فشل أحد الافتراضات.",
+    "Two-level fractional factorials 2^(k-p): the generators, defining relation, aliases and resolution are found from the runs, every estimate stands for a set of aliased effects, then the Kruskal-Wallis test if an assumption fails." = "العاملي الجزئي ثنائي المستوى 2^(k-p): تُستخرج المولِّدات والعلاقة المعرِّفة والتداخلات والدقة من التجارب، وكل تقدير يمثل مجموعة آثار متداخلة، ثم اختبار كروسكال-واليس إذا فشل أحد الافتراضات.",
+    "Which effects go into the error?" = "أي الآثار تدخل في الخطأ؟",
+    "More two-level factors (F, G, H: a design with six to eight factors, optional)" = "عوامل ثنائية المستوى إضافية (F وG وH: تصميم بستة إلى ثمانية عوامل، اختياري)")
+
 }

@@ -318,7 +318,7 @@ ps_solution_script <- function(m, s = NULL, test = NULL, ph = NULL, hyp = NULL) 
     need("tukey")
     frm_blk <- sub("^y ~ ", "", frm)
     if (kind == "fact") add("  rk <- rank(dat$y); MST <- var(rk)", sprintf("  ar <- summary(aov(rk ~ %s, data = dat))[[1]]", frm_blk))
-    else if (kind %in% c("factl", "factg")) add(sprintf("  bm <- lm(y ~ %s, data = dat)", paste(intersect(c("row", "col", "greek"), strsplit(terms, " \\+ |\\*")[[1]]), collapse = " + ")),
+    else if (kind %in% c("factl", "factg", "factc")) add(sprintf("  bm <- lm(y ~ %s, data = dat)", paste(intersect(c("row", "col", "greek", "block"), strsplit(terms, " \\+ |\\*")[[1]]), collapse = " + ")),
                                               "  rk <- rank(residuals(bm)); MST <- var(rk)", sprintf("  ar <- summary(aov(rk ~ %s, data = dat[!is.na(dat$y), ]))[[1]]", drop_nuis(frm_blk)))
     else add("  # Friedman-type: rank the treatment combinations within each block (mean of y per block and combination),",
              "  # add the ranks of each combination over the blocks, and test each effect on these rank sums.",
@@ -329,7 +329,7 @@ ps_solution_script <- function(m, s = NULL, test = NULL, ph = NULL, hyp = NULL) 
              "  cdf <- unique(dat[fac]); cdf$cell <- interaction(cdf[fac], drop = TRUE, lex.order = FALSE)",
              "  cdf <- cdf[match(colnames(ym), as.character(cdf$cell)), ]; cdf$score <- as.numeric(Rs)",
              sprintf("  ar <- summary(aov(score ~ %s, data = cdf))[[1]]", drop_nuis(sub("^y ~ ", "", frm))))
-    if (kind %in% c("fact", "factl", "factg")) add("  rn2 <- trimws(rownames(ar)); H <- ar[, \"Sum Sq\"] / MST; Hp <- pchisq(H, ar[, \"Df\"], lower.tail = FALSE)",
+    if (kind %in% c("fact", "factl", "factg", "factc")) add("  rn2 <- trimws(rownames(ar)); H <- ar[, \"Sum Sq\"] / MST; Hp <- pchisq(H, ar[, \"Df\"], lower.tail = FALSE)",
                                                   "  rk_tab <- data.frame(effect = rn2, H = H, df = ar[, \"Df\"], p = Hp)[rn2 != \"Residuals\", ]")
     else add("  rn2 <- trimws(rownames(ar)); H <- 12 * ar[, \"Sum Sq\"] / (mblk * Tn * (Tn + 1)) / corr; Hp <- pchisq(H, ar[, \"Df\"], lower.tail = FALSE)",
              "  rk_tab <- data.frame(effect = rn2, H = H, df = ar[, \"Df\"], p = Hp)[rn2 != \"Residuals\", ]")
@@ -340,7 +340,7 @@ ps_solution_script <- function(m, s = NULL, test = NULL, ph = NULL, hyp = NULL) 
           "  for (i in seq_len(nrow(rk_tab))) { fs_ <- strsplit(rk_tab$effect[i], \":\", fixed = TRUE)[[1]]; g_ <- interaction(dat[fs_], drop = TRUE)",
           "    if (length(fs_) == 1 || all(table(g_) >= 2)) { kt <- kruskal.test(rk ~ g_); rk_tab$H[i] <- unname(kt$statistic); rk_tab$df[i] <- nlevels(g_) - 1; rk_tab$p[i] <- kt$p.value } }")
     }
-    if (kind %in% c("factl", "factg")) add("  # The lecture uses permutation p-values for each effect: shuffle the ranked residuals and recompute H (the app uses 10,000 resamples; 2,000 keep this script quick).",
+    if (kind %in% c("factl", "factg", "factc")) add("  # The lecture uses permutation p-values for each effect: shuffle the ranked residuals and recompute H (the app uses 10,000 resamples; 2,000 keep this script quick).",
         "  set.seed(1); B <- 2000", sprintf("  Hperm <- replicate(B, { rp <- sample(rk); a2 <- summary(aov(rp ~ %s, data = dat[!is.na(dat$y), ]))[[1]]; a2[, \"Sum Sq\"] / MST })", drop_nuis(frm_blk)),
         "  keep <- rn2 != \"Residuals\"; rk_tab$p_chisq <- rk_tab$p",
         "  rk_tab$p <- (1 + rowSums(Hperm[keep, , drop = FALSE] >= H[keep] - 1e-9)) / (B + 1)   # permutation p-value")

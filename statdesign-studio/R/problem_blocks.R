@@ -8,7 +8,7 @@
 PS_BLOCK_KINDS <- c("rcbd", "latin", "glsd")
 # Chapter 5: factorial designs, in a completely randomized layout, in blocks (RCBD), or in a
 # Latin or Graeco-Latin square (R/problem_factorial.R).
-PS_FACT_KINDS <- c("fact", "factb", "factl", "factg", "split")   # "split": split-plot designs (R/problem_split.R)
+PS_FACT_KINDS <- c("fact", "factb", "factc", "factl", "factg", "split")   # "split": split-plot designs (R/problem_split.R)
 PS_MULTI_KINDS <- c("k", PS_BLOCK_KINDS, PS_FACT_KINDS)
 ps_multi <- function(kind) length(kind) == 1 && !is.na(kind) && kind %in% PS_MULTI_KINDS
 ps_is_fact <- function(kind) length(kind) == 1 && !is.na(kind) && kind %in% PS_FACT_KINDS
@@ -16,13 +16,13 @@ ps_is_fact <- function(kind) length(kind) == 1 && !is.na(kind) && kind %in% PS_F
 ps_param_name <- function(kind, test = "anova") switch(kind,
   k = if (identical(test, "welch")) "Welch ANOVA" else "CRD ANOVA (F test)",
   rcbd = "RCBD ANOVA (F test)", latin = "LSD ANOVA (F test)", glsd = "GLSD ANOVA (F test)",
-  fact = "CRD ANOVA (F test)", factb = "RCBD ANOVA (F test)", factl = "LSD ANOVA (F test)", factg = "GLSD ANOVA (F test)",
+  fact = "CRD ANOVA (F test)", factb = "RCBD ANOVA (F test)", factc = "Blocked 2^k ANOVA (F test)", factl = "LSD ANOVA (F test)", factg = "GLSD ANOVA (F test)",
   split = "Split-plot ANOVA (F test)")
 ps_model_name <- function(kind) switch(kind, k = "one-way (CRD)", rcbd = "RCBD", latin = "Latin square", glsd = "Graeco-Latin square",
-                                       fact = "factorial CRD", factb = "factorial RCBD", factl = "factorial Latin square", factg = "factorial Graeco-Latin square", split = "split-plot")
-ps_np_test <- function(kind) switch(kind, k = "kw", rcbd = "friedman", fact = "kwf", factb = "friedmanf", factl = , factg = "quadef", split = "splitrank", "quade")
+                                       fact = "factorial CRD", factb = "factorial RCBD", factc = "confounded 2^k in blocks", factl = "factorial Latin square", factg = "factorial Graeco-Latin square", split = "split-plot")
+ps_np_test <- function(kind) switch(kind, k = "kw", rcbd = "friedman", fact = "kwf", factb = "friedmanf", factc = , factl = , factg = "quadef", split = "splitrank", "quade")
 ps_np_name <- function(kind) switch(kind, k = "Kruskal-Wallis test", rcbd = "Friedman test", fact = "Kruskal-Wallis test (factorial)",
-                                    factb = "Friedman test (factorial RCBD)", split = "Rank-transform ANOVA (split-plot)", "Quade's test")
+                                    factb = "Friedman test (factorial RCBD)", factc = "Quade's test (blocks removed)", split = "Rank-transform ANOVA (split-plot)", "Quade's test")
 ps_np_short <- function(kind) switch(kind, k = "Kruskal-Wallis", rcbd = "Friedman", fact = "Kruskal-Wallis", factb = "Friedman", split = "Rank-transform", "Quade")
 
 ps_block_terms <- function(kind) switch(kind, rcbd = c("treatment", "block"),

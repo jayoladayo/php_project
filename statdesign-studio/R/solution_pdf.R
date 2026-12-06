@@ -59,7 +59,7 @@ ps_solution_blocks <- function(m, s = NULL, test = NULL, ph = NULL, lang = "en")
     add("plot", plot = ps_plot_fact_inter(st, m), h = if (np <= 1) 60 else if (np <= 3) 70 else 40 + 28 * ceiling(np / 3), caption = tr("Interaction plots"))
     if (ps_fact_2level(st)) {
       ce <- ps_fact_contrasts(st, m)
-      add("tbl", df = data.frame(Effect = sprintf("%s (%s)", ce$label, ce$code), `Effect estimate` = ps_fmt(ce$effect, 5), `Sum of squares` = ps_fmt(ce$ss, 6), `% contribution` = sprintf("%.2f", ce$pct), check.names = FALSE),
+      add("tbl", df = data.frame(Effect = ps_effname(ce$label, ce$code), `Effect estimate` = ps_fmt(ce$effect, 5), `Sum of squares` = ps_fmt(ce$ss, 6), `% contribution` = sprintf("%.2f", ce$pct), check.names = FALSE),
           caption = tr("Effect estimates of the 2^k design"), widths = c(.4, .2, .2, .2))
       add("plot", plot = ps_plot_fact_normal(st, m), h = 70, caption = tr("Normal probability plot of the effects"))
       add("plot", plot = ps_plot_fact_qq(st, m), h = 70, caption = tr("Normal Q-Q plot of the effects (as in class)"))
@@ -154,7 +154,7 @@ sig_codes <- function(res) { sg <- res$effects$code[res$effects$p < res$alpha]; 
 np_about_txt <- function(kind) switch(kind, k = "compares the groups through the ranks of all the observations",
   rcbd = "ranks the responses within each block", fact = "ranks all the observations together and tests each effect on the ranks",
   factb = "ranks the combinations within each block and tests each effect on the rank sums",
-  factl = , factg = "removes the blocking factors, ranks the residuals and tests each effect on the ranks",
+  factc = , factl = , factg = "removes the blocking factors, ranks the residuals and tests each effect on the ranks",
   split = "ranks all the observations together and repeats the split-plot analysis on the ranks, each effect against the error of its own stratum",
   "removes the blocking factors and compares the treatments through the ranks of the residuals")
 sol_tr <- function(x, lang = "en") if (identical(lang, "ar")) ar_text(x) else x

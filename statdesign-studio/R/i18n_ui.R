@@ -3,7 +3,6 @@
 ar_part_ui <- function() {
 ar_add(
   "StatDesign Studio" = "ستات ديزاين ستوديو",
-  "Experimental design, no code" = "التصميم التجريبي بلا برمجة",
   "Home" = "الرئيسية", "Test Advisor" = "مرشد الاختبارات", "Data Studio" = "استوديو البيانات",
   "Explore" = "استكشاف", "Descriptive statistics" = "الإحصاء الوصفي", "Compare" = "مقارنة",
   "One sample" = "عيّنة واحدة", "Two samples" = "عيّنتان", "k samples" = "k عيّنات",

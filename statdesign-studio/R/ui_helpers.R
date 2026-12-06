@@ -20,6 +20,8 @@ NAV <- list(
   list(page = "glsd", label = "Graeco-Latin Square", icon = "grid4"),
   list(page = "fact", label = "Factorial", icon = "cross"),
   list(page = "twok", label = "2^k Factorial", icon = "cross"),
+  list(page = "confounded", label = "Confounded 2^k", icon = "cross"),
+  list(page = "frac", label = "Fractional Factorial", icon = "cross"),
   list(page = "split", label = "Split-Plot", icon = "layers"),
   list(group = "Practice"),
   list(page = "problems", label = "Problem Sets", icon = "clipboard"),
@@ -36,7 +38,7 @@ PAGE_CRUMB <- list(
   data = c("StatDesign Studio", "Data Studio"), desc = c("Explore", "Descriptive statistics"),
   one = c("Compare", "One sample"), two = c("Compare", "Two samples"), k = c("Compare", "k samples"),
   problems = c("Practice", "Problem Sets"), papers = c("Practice", "Paper Replications"), crd = c("Design of experiments", "CRD"), rcbd = c("Design of experiments", "RCBD"),
-  lsd = c("Design of experiments", "Latin Square"), glsd = c("Design of experiments", "Graeco-Latin Square"), fact = c("Design of experiments", "Factorial"), twok = c("Design of experiments", "2^k Factorial"), split = c("Design of experiments", "Split-Plot"),
+  lsd = c("Design of experiments", "Latin Square"), glsd = c("Design of experiments", "Graeco-Latin Square"), fact = c("Design of experiments", "Factorial"), twok = c("Design of experiments", "2^k Factorial"), confounded = c("Design of experiments", "Confounded 2^k"), frac = c("Design of experiments", "Fractional Factorial"), split = c("Design of experiments", "Split-Plot"),
   planner = c("Tools", "Design Planner"), report = c("Tools", "Report"), learn = c("Practice", "Learn"),
   team = c("Tools", "About the team")
 )
@@ -52,7 +54,7 @@ sidebar_ui <- function() {
   })
   div(class = "side", id = "side", role = "navigation", `aria-label` = "Main menu",
       div(class = "brand", div(class = "logo", icon("bar", 22, 2.4)),
-          div(div(class = "bname", "StatDesign Studio"), div(class = "bsub", "Experimental design, no code"))),
+          div(div(class = "bname", "StatDesign Studio"))),
       items,
       div(class = "sfoot", tags$img(class = "sfoot-logo", src = "kfupm_logo.svg", alt = "KFUPM"), "Experimental Design · Group 4", br(), "Version 1.0 · ",
           tags$a(href = "#", onclick = "Shiny.setInputValue('help', Math.random()); return false;", style = "color:inherit", "Help & About")))

@@ -12,7 +12,7 @@
 
 PS_FACT_ROLES <- PS_FACT_KEYS
 
-ps_fact_nuis <- function(kind) switch(kind, fact = , split = character(0), factb = "block", factl = c("row", "column"), factg = c("row", "column", "greek"))
+ps_fact_nuis <- function(kind) switch(kind, fact = , split = character(0), factb = , factc = "block", factl = c("row", "column"), factg = c("row", "column", "greek"))
 
 # Right-hand side of the factorial model. One observation per combination: with two factors only the
 # main effects (the interaction is Tukey's one-df test); with three or more the main effects and the
@@ -37,7 +37,7 @@ ps_fact_kind <- function(st) {
   if (any(table(d[f]) == 0)) return(NA_character_)
   extra <- intersect(c("block", "row", "column", "greek"), st$facs)
   kind <- if (has("row") && has("column")) { if (has("greek")) "factg" else "factl" }
-          else if (!length(extra)) "fact" else if (identical(extra, "block")) "factb" else return(NA_character_)
+          else if (!length(extra)) "fact" else if (identical(extra, "block")) { if (isTRUE(st$conf)) "factc" else "factb" } else return(NA_character_)
   X <- tryCatch(stats::model.matrix(ps_fact_formula(kind, st), data = d), error = function(e) NULL)
   if (is.null(X) || nrow(d) - qr(X)$rank < 1) return(NA_character_)
   kind
@@ -51,6 +51,8 @@ ps_fact_effects_all <- function(st, meta) {
                                      term = if (isTRUE(st$cpool)) paste0(".", codes[i], collapse = ":") else paste(f[i], collapse = ":"),
                                      label = if (is.null(meta)) paste(codes[i], collapse = "") else paste(vapply(f[i], function(r) ucfirst(ps_lab(meta, r)), ""), collapse = " × "), main = length(i) == 1))
   if (isTRUE(st$split)) out <- lapply(out, function(e) { e$stratum <- ps_split_stratum_of(st, e$roles); e })
+  if (!is.null(st$frac)) out <- lapply(out, function(e) { e$label <- ps_frac_label(st, e$code); e$code <- unname(st$frac$leader[e$code]); e })   # each effect stands for a set of aliases
+  if (isTRUE(st$conf)) out <- out[!vapply(out, function(e) e$code %in% st$conf_codes, TRUE)]       # confounded with the blocks: cannot be estimated
   stats::setNames(out, vapply(out, `[[`, "", "code"))
 }
 # The effects that are tested. A 2^k design with one observation per combination tests the effects that are not
@@ -67,24 +69,27 @@ ps_fact_effects <- function(st, meta) {
 # the codes of the effects of a 2^k design, in textbook order
 ps_fact_codes <- function(k) { codes <- LETTERS[seq_len(k)]; vapply(unlist(lapply(seq_len(k), function(j) utils::combn(codes, j, simplify = FALSE)), recursive = FALSE), paste, "", collapse = "") }
 # the fixed rule: the interactions of three or more factors
-ps_fact_pool_rule <- function(st) { if (isTRUE(st$split)) return(ps_split_pool_rule(st)); cd <- ps_fact_codes(length(st$ffacs)); cd[nchar(cd) >= 3] }
+ps_fact_pool_rule <- function(st) { if (isTRUE(st$split)) return(ps_split_pool_rule(st)); cd <- ps_fact_codes_st(st); union(st$conf_codes, cd[nchar(cd) >= 3]) }
 # the suggestion read from the plot: the effects that sit with the small ones (Lenth's margin of error)
 ps_fact_pool_suggest <- function(st) {
   if (isTRUE(st$split)) return(ps_split_pool_suggest(st))
   ce <- ps_fact_contrasts(st, NULL); len <- ps_lenth(ce$effect)
   p <- ce$code[abs(ce$effect) <= len$me]
-  if (length(p) < 1 || length(p) >= nrow(ce)) p <- ps_fact_pool_rule(st)
-  p
+  if (length(p) < 1 || length(p) >= nrow(ce)) p <- setdiff(ps_fact_pool_rule(st), st$conf_codes)
+  if (length(p) < 1 || length(p) >= nrow(ce)) p <- ce$code[which.min(abs(ce$effect))]
+  union(st$conf_codes, p)   # the confounded effects are never tested
 }
 # the student's choice (settings s$pool_sel) replaces the suggestion; at least one effect must stay in the error and one be tested
 ps_fact_set_pool <- function(st, s) {
   if (isTRUE(st$split) && isTRUE(st$cpool)) return(ps_split_set_pool(st, s))
   if (isTRUE(st$cpool)) {
-    sel <- intersect(as.character(unlist(s[["pool_sel"]])), ps_fact_codes(length(st$ffacs)))
-    if (length(sel) >= 1 && length(sel) < 2^length(st$ffacs) - 1) st$pool_codes <- sel
+    sel0 <- intersect(as.character(unlist(s[["pool_sel"]])), ps_fact_codes_st(st)); sel <- union(st$conf_codes, sel0)
+    if (length(sel0) >= 1 && length(sel) >= 1 && length(sel) < 2^length(st$ffacs) - 1) st$pool_codes <- sel
   }
   st
 }
+# "A + BCD" (an alias set of a fraction) is its own name; any other effect is shown as "label (code)"
+ps_effname <- function(label, code) ifelse(grepl("^[A-Z]+( [+−] [A-Z]+)*$", label), label, sprintf("%s (%s)", label, code))
 ps_fact_unrep_codes <- function(ef) names(ef)[vapply(ef, function(e) e$main, TRUE)]
 ps_fact_flabs <- function(st, meta) vapply(stats::setNames(st$ffacs, st$ffacs), function(r) ucfirst(ps_lab(meta, r)), "")
 
@@ -95,6 +100,11 @@ ps_fact_hypotheses <- function(st, meta, family = "param") {
   centre <- if (np) "median" else "mean"; ef <- ps_fact_effects_all(st, meta)   # every effect is stated; the ones put into the error are not tested
   greek <- c("α", "β", "γ", "δ", "ζ"); idxl <- c("i", "j", "k", "l", "m")
   lc <- function(r) tolower(ps_lab(meta, r))
+  if (!is.null(st$frac)) return(lapply(ef, function(e) { lead <- strsplit(e$label, " ")[[1]][1]; aliased <- grepl(" ", e$label)
+    list(h0 = sprintf("The effect %s is zero: it does not change the %s %s%s.", e$label, centre, resp, if (aliased) sprintf(" (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, %s)", lead) else ""),
+         h1 = sprintf("The effect %s is not zero: it changes the %s %s.", e$label, centre, resp),
+         h0s = if (np) sprintf("H0: effect %s = 0 (same median at both levels)", lead) else sprintf("H0: [%s] = 0", lead),
+         h1s = if (np) sprintf("H1: effect %s ≠ 0", lead) else sprintf("H1: [%s] ≠ 0", lead)) }))
   out <- lapply(ef, function(e) {
     ix <- match(e$roles, st$ffacs)
     if (e$main) {
@@ -126,12 +136,13 @@ ps_fact_hypotheses <- function(st, meta, family = "param") {
 ps_fact_model_text <- function(kind, st) {
   n <- length(st$ffacs)
   mainsum <- paste(c("αᵢ", "βⱼ", "γₖ", "δₗ", "ζₘ")[seq_len(n)], collapse = " + ")
-  core <- if (isTRUE(st$unrep)) "yᵢⱼ = μ + αᵢ + βⱼ + εᵢⱼ (no interaction term: one observation per combination)"
+  core <- if (!is.null(st$frac)) "y = μ + (one term for each set of aliased effects: the lowest-order effect stands for the set) + ε"
+          else if (isTRUE(st$unrep)) "yᵢⱼ = μ + αᵢ + βⱼ + εᵢⱼ (no interaction term: one observation per combination)"
           else if (isTRUE(st$pool)) sprintf("y = μ + %s + (interactions) + ε: one observation per combination, so the effects put into the error (chosen below) form ε", mainsum)
           else if (n == 2) "yᵢⱼₖ = μ + αᵢ + βⱼ + (αβ)ᵢⱼ + εᵢⱼₖ"
           else if (n == 3) "yᵢⱼₖₗ = μ + αᵢ + βⱼ + γₖ + (αβ)ᵢⱼ + (αγ)ᵢₖ + (βγ)ⱼₖ + (αβγ)ᵢⱼₖ + εᵢⱼₖₗ"
           else sprintf("y = μ + %s + all the interactions (two-factor up to the %d-factor interaction) + ε", mainsum, n)
-  switch(kind, fact = core, factb = paste(core, "plus a block effect"), factl = paste(core, "plus row and column effects"),
+  switch(kind, fact = core, factb = , factc = paste(core, "plus a block effect"), factl = paste(core, "plus row and column effects"),
          factg = paste(core, "plus row, column and Greek-letter effects"),
          split = if (isTRUE(st$cpool)) core else if (isTRUE(st$split_nested)) "yᵢⱼₖ = μ + αᵢ (whole-plot factor) + Wₖ₍ᵢ₎ (whole plot within αᵢ: the whole-plot error) + βⱼ (subplot factor) + (αβ)ᵢⱼ + εᵢⱼₖ (subplot error)"
                  else "yᵢⱼₖ = μ + τᵢ (block) + αⱼ (whole-plot factor) + (τα)ᵢⱼ (whole-plot error) + βₖ (subplot factor) + (αβ)ⱼₖ + εᵢⱼₖ (subplot error)")
@@ -142,9 +153,13 @@ ps_info_fact <- function(kind, st, meta, s) {
   ncell <- prod(lv); r <- unique(st$cellreps); nested <- isTRUE(st$split_nested)
   flab <- function(r) ucfirst(ps_lab(meta, r))
   design <- switch(kind,
-    fact = sprintf("Factorial design in a completely randomized layout: the %d factors are crossed, so every combination of their levels is a treatment%s.", nf,
+    fact = if (!is.null(st$frac)) sprintf("Fractional factorial design %s in a completely randomized layout: %d of the %d runs of the full 2^%d design were made (a 1/%d fraction), so every estimate stands for a set of aliased effects.",
+                                          ps_frac_name(st), st$frac$runs, 2^st$frac$k, st$frac$k, 2^st$frac$p)
+           else sprintf("Factorial design in a completely randomized layout: the %d factors are crossed, so every combination of their levels is a treatment%s.", nf,
                    if (all(lv == 2)) sprintf(" (a 2^%d design: every factor has a low and a high level)", nf) else ""),
     factb = sprintf("Factorial design in %d blocks (RCBD): every combination of the factor levels appears once in each block.", nlevels(d$block)),
+    factc = sprintf("Confounded 2^%d design: %d blocks too small for every run, so %s confounded with the blocks (it cannot be estimated separately and is left out of the model).", nf, nlevels(d$block),
+                    if (length(st$conf_codes)) paste(c("the effect", "the effects")[(length(st$conf_codes) > 1) + 1], paste(st$conf_codes, collapse = ", "), c("is", "are")[(length(st$conf_codes) > 1) + 1]) else "some effects are confounded with the blocks in some replicates only (partial confounding), so they are estimated from the other replicates, and no effect is"),
     factl = sprintf("Factorial design in a Latin square: the %d factors are crossed and the treatment combinations are placed by row and column.", nf),
     factg = sprintf("Factorial design in a Graeco-Latin square: the %d factors are crossed and the combinations are placed by row, column and Greek letter.", nf),
     split = sprintf("Split-plot design: %d whole-plot %s (hard to change: a level is set once for a whole plot) and %d subplot %s (changed within each whole plot). There are two errors: the whole-plot error and the subplot error.",
@@ -155,6 +170,7 @@ ps_info_fact <- function(kind, st, meta, s) {
           else if (isTRUE(st$pool)) "1 observation per combination (unreplicated): there is no pure error, so some effects must be put into the error. Choose them below, from the plots."
           else if (isTRUE(st$unrep)) "1 observation per combination: there is no replicate, so the interaction cannot be separated from error."
           else if (kind == "factb") sprintf("%d (one per block)", nlevels(d$block))
+          else if (kind == "factc") sprintf("%d runs in %d blocks of %s runs", nrow(d), nlevels(d$block), paste(unique(as.integer(table(d$block))), collapse = " or "))
           else if (length(r) == 1) sprintf("%d per combination (balanced)", r) else sprintf("%d to %d per combination (unbalanced; sequential sums of squares)", min(r), max(r))
   nuis <- intersect(c("block", "row", "column", "greek"), st$facs); nested <- isTRUE(st$split_nested)
   rows <- list(c("Design", design), c("Response", sprintf("%s (%s%s)", st$roles$response, ps_lab(meta, "response"), if (nzchar(meta$labels$unit %||% "")) paste0(", ", meta$labels$unit) else "")),
@@ -168,6 +184,19 @@ ps_info_fact <- function(kind, st, meta, s) {
     rows[[length(rows) + 1]] <- c("Errors", if (nested) "Whole-plot error = whole plots within the whole-plot treatments (tests the whole-plot factors). Subplot error = the within-whole-plot residual (tests the subplot factors and their interactions with the whole-plot factors)."
                                           else if ("block" %in% st$facs) "Whole-plot error = blocks × whole-plot treatments (tests the whole-plot factors). Subplot error = the within-whole-plot residual (tests the subplot factors and their interactions with the whole-plot factors)."
                                           else "No pure error: in each stratum, the effects put into the error (chosen below) form that stratum's error.")
+  }
+  if (!is.null(st$frac)) { fr <- st$frac
+    gl <- function(j) if (j <= 5) flab(PS_FACT_KEYS[j]) else ucfirst(as.character(meta$roles$extra[j - 5]))
+    rows[[length(rows) + 1]] <- c("Basic factors", sprintf("%s: a full 2^%d design in these factors", paste(LETTERS[fr$basic], collapse = ", "), fr$m))
+    rows[[length(rows) + 1]] <- c(if (fr$p > 1) "Generated factors" else "Generated factor", paste(vapply(fr$gen, function(g) sprintf("%s · %s (%s)", LETTERS[g$j], gl(g$j), sprintf("%s = %s%s", LETTERS[g$j], if (g$sign < 0) "−" else "", ps_word(g$from))), ""), collapse = "; "))
+    rows[[length(rows) + 1]] <- c("Generators", paste(ps_frac_gens(st), collapse = ", "))
+    rows[[length(rows) + 1]] <- c("Defining relation", ps_frac_defrel(st))
+    rows[[length(rows) + 1]] <- c("Resolution", sprintf("%s: %s", ps_frac_roman(fr$resolution), switch(as.character(min(fr$resolution, 5)), `3` = "main effects are aliased with two-factor interactions", `4` = "main effects are clear of two-factor interactions, but two-factor interactions are aliased with each other", "main effects and two-factor interactions are clear of each other")))
+    rows[[length(rows) + 1]] <- c("Alias structure", sprintf("%s (aliases of up to three letters are shown; each line is one estimable effect)", paste(fr$set_labels, collapse = ";   ")))
+  }
+  if (isTRUE(st$conf)) { cb <- vapply(levels(d$block), function(b) paste(ps_conf_combos(st, b), collapse = ", "), "")
+    rows[[length(rows) + 1]] <- c("Confounded with blocks", if (length(st$conf_codes)) paste(st$conf_codes, collapse = ", ") else "none completely (partial confounding: an effect is confounded in some replicates only)")
+    rows[[length(rows) + 1]] <- c("Runs in each block", paste(sprintf("%s: %s", levels(d$block), cb), collapse = "   |   "))
   }
   rows[[length(rows) + 1]] <- c("Observations", as.character(st$n))
   rows[[length(rows) + 1]] <- c("Model", ps_fact_model_text(kind, st))
@@ -185,7 +214,7 @@ ps_info_fact <- function(kind, st, meta, s) {
 
 ps_fact_effects_df <- function(eff, np_stat = NULL, perm = FALSE) {
   stat <- if (is.null(np_stat)) "F0" else np_stat
-  out <- data.frame(Effect = sprintf("%s (%s)", eff$label, eff$code), stat = ps_fmt(eff$stat, 5),
+  out <- data.frame(Effect = ps_effname(eff$label, eff$code), stat = ps_fmt(eff$stat, 5),
                     df = if (is.null(np_stat)) paste0(eff$df, ", ", eff$df2) else as.character(eff$df),
                     crit = ps_fmt(eff$crit, 4), p = ps_p(eff$p), Result = ifelse(eff$p < eff$alpha, "Significant", "Not significant"), stringsAsFactors = FALSE)
   names(out) <- c("Effect", stat, "df", if (is.null(np_stat)) "F critical" else if (perm) "Critical value (permutation)" else "χ² critical", if (perm) "P-value (permutation)" else "P-value", "Result")
@@ -235,7 +264,7 @@ ps_fact_anova <- function(out, kind, st, meta) {
     data.frame(term = t, label = sprintf("%s (%s)", ucfirst(ps_lab(meta, t)), switch(t, block = "blocks", row = "rows", column = "columns", greek = "Greek letters")),
                df = r[["Df"]], ss = r[["Sum Sq"]], ms = r[["Mean Sq"]], stat = f, p = stats::pf(f, r[["Df"]], dfe, lower.tail = FALSE), stringsAsFactors = FALSE) }))
   main_eff <- effects[!(unrep & !effects$main), , drop = FALSE]
-  tabdf <- data.frame(Source = c(if (!is.null(nrows)) nrows$label, sprintf("%s (%s)", main_eff$label, main_eff$code), "Error", "Total"),
+  tabdf <- data.frame(Source = c(if (!is.null(nrows)) nrows$label, ps_effname(main_eff$label, main_eff$code), "Error", "Total"),
                       df = c(if (!is.null(nrows)) nrows$df, main_eff$df, dfe, nrow(d) - 1),
                       `Sum of squares` = ps_fmt(c(if (!is.null(nrows)) nrows$ss, main_eff$ss, sse, sst), 6),
                       `Mean square` = c(if (!is.null(nrows)) ps_fmt(nrows$ms, 6), ps_fmt(main_eff$ms, 6), ps_fmt(mse, 6), ""),
@@ -608,7 +637,7 @@ ps_plot_fact_inter <- function(st, meta) {
 # TRUE for a completely randomized design whose factors all have exactly two levels.
 ps_fact_2level <- function(st) {
   f <- st$ffacs
-  length(f) >= 2 && all(vapply(f, function(r) nlevels(st$d[[r]]) == 2, TRUE)) && !any(c("block", "row", "column", "greek") %in% st$facs)
+  length(f) >= 2 && all(vapply(f, function(r) nlevels(st$d[[r]]) == 2, TRUE)) && (!any(c("block", "row", "column", "greek") %in% st$facs) || isTRUE(st$conf))
 }
 
 # Effect of every term of the 2^k model in coded units (low = −1, high = +1; the first level of each
@@ -617,12 +646,14 @@ ps_fact_contrasts <- function(st, meta) {
   d <- st$d; f <- st$ffacs; k <- length(f); N <- nrow(d); codes <- LETTERS[seq_len(k)]
   X <- stats::setNames(as.data.frame(lapply(f, function(r) ifelse(as.integer(d[[r]]) == 2L, 1, -1))), codes)
   X$y <- d$y
-  fit <- stats::lm(stats::as.formula(paste("y ~", paste(codes, collapse = " * "))), data = X)
-  b <- stats::coef(fit); b <- b[names(b) != "(Intercept)"]
+  if (isTRUE(st$conf)) X$.block <- d$block
+  fit <- stats::lm(stats::as.formula(paste("y ~", if (isTRUE(st$conf)) ".block +" else "", paste(codes, collapse = " * "))), data = X)
+  b <- stats::coef(fit); b <- b[!grepl("^\\(Intercept\\)$|^\\.block", names(b)) & !is.na(b)]   # the confounded effects are aliased with the blocks: no coefficient
   nm <- gsub(":", "", names(b)); ord <- nchar(nm)
-  lab <- function(cd) if (is.null(meta)) cd else paste(vapply(strsplit(cd, "")[[1]], function(ch) ucfirst(ps_lab(meta, f[match(ch, codes)])), ""), collapse = " × ")
+  lab <- function(cd) if (!is.null(st$frac)) ps_frac_label(st, cd) else if (is.null(meta)) cd else paste(vapply(strsplit(cd, "")[[1]], function(ch) ucfirst(ps_lab(meta, f[match(ch, codes)])), ""), collapse = " × ")
   out <- data.frame(code = nm, order = ord, label = vapply(nm, lab, ""), effect = 2 * unname(b), ss = N * unname(b)^2, stringsAsFactors = FALSE)
-  out <- out[match(ps_fact_codes(k), out$code), , drop = FALSE]
+  if (!is.null(st$frac)) out$code <- unname(st$frac$leader[out$code])
+  out <- out[match(setdiff(ps_fact_codes_st(st), st$conf_codes), out$code), , drop = FALSE]
   tiny <- abs(out$effect) < 1e-9 * max(1, max(abs(out$effect))); out$effect[tiny] <- 0; out$ss[out$ss < 1e-12 * max(1, max(out$ss))] <- 0   # rounding noise
   out$pct <- 100 * out$ss / sum(out$ss)
   rownames(out) <- NULL
