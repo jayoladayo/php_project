@@ -1,0 +1,41 @@
+StatDesign Studio output - Tool wear: a 2^3 in two-day blocks with ABC confounded, twice
+Layout: Confounded 2^k design (incomplete blocks). Test: Blocked 2^k ANOVA (F test). alpha = 0.05
+
+ANOVA table
+                            Source df Sum of squares Mean square       F0
+                      Day (blocks)  3        131.477     43.8256   2.2113
+                 Cutting speed (A)  1       8,616.48    8,616.48   434.76
+                          Feed (B)  1       3,585.02    3,585.02   180.89
+                  Depth of cut (C)  1        352.501     352.501   17.786
+         Cutting speed × Feed (AB)  1        1,761.9     1,761.9     88.9
+ Cutting speed × Depth of cut (AC)  1        4.30563     4.30563  0.21725
+          Feed × Depth of cut (BC)  1        1.62562     1.62562 0.082024
+                             Error  6        118.914      19.819         
+                             Total 15       14,572.2                     
+  P-value
+   0.1875
+ < 0.0001
+ < 0.0001
+   0.0056
+ < 0.0001
+   0.6576
+   0.7842
+         
+         
+
+Assumption checks on the residuals
+                                          Sample  n Shapiro-Wilk W
+ Residuals of the confounded 2^k in blocks model 16         0.9207
+ Shapiro-Wilk p Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
+         0.1732             0.2758               0.8259       0.5268 Normal
+                                 Test
+ Breusch-Pagan (on the fitted values)
+     Levene, median (for information)
+                                          Statistic   df  p-value       Result
+                                         BP = 1.477    1   0.2243     Constant
+ F very large (almost no spread inside some groups) 7, 8 < 0.0001 Not constant
+                            Test  Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 0.941  1  0.3320 Independent
+ Durbin-Watson (for information) DW = 2.152  —  0.3884 Independent
+
+All assumptions hold: TRUE

@@ -1,0 +1,41 @@
+StatDesign Studio output - Reflow oven: optimising the vital three in a replicated 2^3
+Layout: Factorial design (CRD). Test: CRD ANOVA (F test). alpha = 0.05
+
+ANOVA table
+                                                 Source df Sum of squares
+                                   Peak temperature (A)  1        1,025.6
+                                     Conveyor speed (B)  1        255.201
+                                       Oxygen level (C)  1        560.506
+                 Peak temperature × Conveyor speed (AB)  1        45.9006
+                   Peak temperature × Oxygen level (AC)  1        202.351
+                     Conveyor speed × Oxygen level (BC)  1        8.85062
+ Peak temperature × Conveyor speed × Oxygen level (ABC)  1       0.050625
+                                                  Error  8         43.635
+                                                  Total 15       2,142.09
+ Mean square        F0  P-value
+     1,025.6    188.03 < 0.0001
+     255.201    46.788   0.0001
+     560.506    102.76 < 0.0001
+     45.9006    8.4154   0.0199
+     202.351    37.099   0.0003
+     8.85062    1.6227   0.2385
+    0.050625 0.0092815   0.9256
+     5.45437                   
+                               
+
+Assumption checks on the residuals
+                               Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the factorial CRD model 16         0.9539         0.5542
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
+             0.5178               0.8110       0.5123 Normal
+                                 Test
+ Breusch-Pagan (on the fitted values)
+     Levene, median (for information)
+                                          Statistic   df  p-value       Result
+                                        BP = 0.8573    1   0.3545     Constant
+ F very large (almost no spread inside some groups) 7, 8 < 0.0001 Not constant
+                            Test  Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 1.973  1  0.1601 Independent
+ Durbin-Watson (for information) DW = 2.352  —  0.7143 Independent
+
+All assumptions hold: TRUE

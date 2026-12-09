@@ -1,0 +1,84 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-10 09:00",
+  "from": "case4_m2",
+  "note": "Line E is far more variable than the others (and its mean is lower): equal variances fail, so the plain ANOVA is not trustworthy. The Welch ANOVA and the Kruskal-Wallis test are the proper tools.",
+  "page": "crd",
+  "problem_id": "custom",
+  "title": "Potency detective: five production lines, unequal variances",
+  "edited": false,
+  "meta": {
+    "title": "Potency detective: five production lines, unequal variances",
+    "statement": "The same product is made on five production lines (A to E); ten batches per line are assayed (50 values, completely randomized). Compare the mean potency of the lines at α = 0.05. Check the assumptions of the one-way ANOVA first; if the variances differ, use Welch's ANOVA, and compare the result with the Kruskal-Wallis test. Then identify which lines differ with a post-hoc method that suits unequal variances.",
+    "parts": [],
+    "roles": {
+      "response": "Potency (% of label claim)",
+      "treatment": "Production line",
+      "factorB": "",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "",
+      "column": "",
+      "greek": ""
+    },
+    "labels": {
+      "response": "potency",
+      "unit": "% of label claim",
+      "treatment": "production line"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Production line": ["Line D", "Line A", "Line E", "Line B", "Line C", "Line E", "Line D", "Line C", "Line D", "Line E", "Line A", "Line B", "Line D", "Line E", "Line B", "Line C", "Line E", "Line E", "Line B", "Line D", "Line C", "Line D", "Line A", "Line C", "Line C", "Line D", "Line B", "Line E", "Line D", "Line B", "Line A", "Line A", "Line C", "Line E", "Line B", "Line A", "Line A", "Line B", "Line A", "Line A", "Line C", "Line C", "Line E", "Line B", "Line B", "Line A", "Line E", "Line D", "Line D", "Line C"],
+    "Potency (% of label claim)": [101.8, 99.2, 96, 100.6, 98.9, 95.1, 103.4, 100, 100.6, 100.5, 99.2, 97.6, 101.9, 105, 100.8, 96.3, 94.4, 98.1, 101.3, 99.5, 98.5, 99.4, 99.7, 99.9, 100.5, 97.8, 102.5, 96.8, 100.3, 99.1, 100.5, 100.6, 98.7, 95.9, 100.2, 100.8, 100.1, 100.5, 99.7, 98.5, 99.9, 99.4, 93.2, 100.7, 101, 100.7, 96.4, 100.3, 98.6, 97.2]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": "The mean potency is the same for all 5 production lines.",
+    "h1": "At least one production line has a different mean potency.",
+    "hs0": "The mean potency is the same for all 5 production lines.",
+    "hs1": "At least one production line has a different mean potency.",
+    "h0n": "The median potency is the same for all 5 production lines.",
+    "h1n": "At least one production line has a different median potency.",
+    "hs0n": "The median potency is the same for all 5 production lines.",
+    "hs1n": "At least one production line has a different median potency.",
+    "fh": null,
+    "fhn": null,
+    "test": "welch",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "k independent samples",
+    "test": "Welch ANOVA",
+    "p": 0.0329935365045581,
+    "reject": true,
+    "assumptions_ok": false,
+    "failed": "Normality",
+    "rank_test": "Kruskal-Wallis test",
+    "rank_p": 0.00353630858899354
+  }
+}

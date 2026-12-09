@@ -1,0 +1,113 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-10 09:00",
+  "from": "case3_m1",
+  "note": "Two error terms: batches (6 df) for the temperature and inserts within batches (18 df) for the coating and the interaction. The coating is overwhelming, the interaction is real, and the temperature main effect is not significant against the large batch-to-batch variation.",
+  "page": "split",
+  "problem_id": "custom",
+  "title": "Tool wear: coolant temperature on whole plots, insert coating on subplots",
+  "edited": false,
+  "meta": {
+    "title": "Tool wear: coolant temperature on whole plots, insert coating on subplots",
+    "statement": "In a machining cell the coolant sump temperature (15, 25 or 35 °C) can be changed only by draining and refilling the sump, so it is set once per production batch. Each of nine batches (three per temperature) then machines four inserts, one of each coating (uncoated carbide, TiN, TiAlN, AlCrN), in random order: 36 inserts. The response is the tool life in minutes (larger is better). The batch is the whole plot (coolant temperature is the whole-plot factor) and the insert is the subplot. Test the temperature against the whole-plot error and the coating and the interaction against the subplot error, at α = 0.05.",
+    "parts": [],
+    "roles": {
+      "response": "Tool life (min)",
+      "treatment": "Coolant temperature (°C)",
+      "factorB": "Insert coating",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "Batch",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "wp": "Coolant temperature (°C)"
+    },
+    "labels": {
+      "response": "tool life",
+      "unit": "min",
+      "treatment": "coolant temperature",
+      "factorB": "insert coating",
+      "block": "batch"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Batch": ["Batch 1", "Batch 1", "Batch 1", "Batch 1", "Batch 2", "Batch 2", "Batch 2", "Batch 2", "Batch 3", "Batch 3", "Batch 3", "Batch 3", "Batch 4", "Batch 4", "Batch 4", "Batch 4", "Batch 5", "Batch 5", "Batch 5", "Batch 5", "Batch 6", "Batch 6", "Batch 6", "Batch 6", "Batch 7", "Batch 7", "Batch 7", "Batch 7", "Batch 8", "Batch 8", "Batch 8", "Batch 8", "Batch 9", "Batch 9", "Batch 9", "Batch 9"],
+    "Coolant temperature (°C)": ["15", "15", "15", "15", "15", "15", "15", "15", "15", "15", "15", "15", "25", "25", "25", "25", "25", "25", "25", "25", "25", "25", "25", "25", "35", "35", "35", "35", "35", "35", "35", "35", "35", "35", "35", "35"],
+    "Insert coating": ["Uncoated carbide", "TiN", "TiAlN", "AlCrN", "Uncoated carbide", "TiN", "TiAlN", "AlCrN", "Uncoated carbide", "TiN", "TiAlN", "AlCrN", "Uncoated carbide", "TiN", "TiAlN", "AlCrN", "Uncoated carbide", "TiN", "TiAlN", "AlCrN", "Uncoated carbide", "TiN", "TiAlN", "AlCrN", "Uncoated carbide", "TiN", "TiAlN", "AlCrN", "Uncoated carbide", "TiN", "TiAlN", "AlCrN", "Uncoated carbide", "TiN", "TiAlN", "AlCrN"],
+    "Tool life (min)": [36.2, 44.8, 49.6, 48.8, 31.5, 40.4, 46.7, 46, 33.5, 40.5, 45.2, 44.4, 45.4, 51.8, 57, 55.2, 44.8, 50.2, 57.2, 50.2, 41.1, 46.3, 52.6, 48.9, 32.1, 42.9, 42, 40.1, 41.4, 50.3, 50.4, 50.8, 41.7, 48.9, 51.1, 46.5]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "Coolant temperature has no effect: the mean tool life is the same at every level of coolant temperature (15, 25, 35).",
+        "h1": "Coolant temperature affects the mean tool life: at least one level of coolant temperature gives a different mean."
+      },
+      "B": {
+        "h0": "Insert coating has no effect: the mean tool life is the same at every level of insert coating (Uncoated carbide, TiN, TiAlN, AlCrN).",
+        "h1": "Insert coating affects the mean tool life: at least one level of insert coating gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between coolant temperature and insert coating: the effect of coolant temperature on the mean tool life is the same at every level of insert coating.",
+        "h1": "Coolant temperature and insert coating interact: the effect of coolant temperature on the mean tool life depends on the level of insert coating."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "Coolant temperature has no effect: the median tool life is the same at every level of coolant temperature (15, 25, 35).",
+        "h1": "Coolant temperature affects the median tool life: at least one level of coolant temperature gives a different median."
+      },
+      "B": {
+        "h0": "Insert coating has no effect: the median tool life is the same at every level of insert coating (Uncoated carbide, TiN, TiAlN, AlCrN).",
+        "h1": "Insert coating affects the median tool life: at least one level of insert coating gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between coolant temperature and insert coating: the effect of coolant temperature on the median tool life is the same at every level of insert coating.",
+        "h1": "Coolant temperature and insert coating interact: the effect of coolant temperature on the median tool life depends on the level of insert coating."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Split-plot design",
+    "test": "Split-plot ANOVA (F test)",
+    "p": [0.0792994743393322, 1.70449542213754e-13, 0.000471041654323479],
+    "reject": true,
+    "assumptions_ok": true,
+    "failed": []
+  }
+}

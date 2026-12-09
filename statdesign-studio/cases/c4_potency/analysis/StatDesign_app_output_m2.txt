@@ -1,0 +1,17 @@
+StatDesign Studio output - Potency detective: five production lines, unequal variances
+Layout: k independent samples. Test: Welch ANOVA. alpha = 0.05
+
+        Test  Statistic       df P-value Estimate 95% confidence interval
+ Welch ANOVA F = 3.1996 4, 21.57  0.0330        —                       —
+
+Assumption checks on the residuals
+                               Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the one-way (CRD) model 50         0.8966         0.0004
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p     Result
+             0.0096               0.2907       0.0147 Not normal
+NULL
+                            Test    Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 0.02709  1  0.8693 Independent
+ Durbin-Watson (for information)   DW = 1.924  —  0.8016 Independent
+
+All assumptions hold: FALSE (not satisfied: Normality)

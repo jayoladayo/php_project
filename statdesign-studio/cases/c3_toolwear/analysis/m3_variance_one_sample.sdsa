@@ -1,0 +1,79 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-10 09:00",
+  "from": "case3_m3",
+  "note": "The chi-square test on the variance: the claim is the alternative, so a non-significant result means the data do not prove capability.",
+  "page": "one",
+  "problem_id": "custom",
+  "title": "Tool wear: is the surface roughness of the new process within its variance target?",
+  "edited": false,
+  "meta": {
+    "title": "Tool wear: is the surface roughness of the new process within its variance target?",
+    "statement": "The quality department claims that the new tool-and-coolant combination is capable: the standard deviation of the surface roughness Ra must not exceed 0.15 µm, that is a variance of at most 0.0225 µm². Twenty-five parts are measured. Test at α = 0.05 whether the variance is below 0.0225 µm² (the claim to be supported is the alternative), assuming the roughness is normal, and give a 95 % confidence interval for the standard deviation.",
+    "parts": [],
+    "roles": {
+      "response": "Surface roughness Ra (µm)",
+      "treatment": "",
+      "factorB": "",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "",
+      "column": "",
+      "greek": ""
+    },
+    "labels": {
+      "response": "roughness",
+      "unit": "µm"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "less",
+      "var0": 0.0225
+    },
+    "target": "variance",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Surface roughness Ra (µm)": [0.606, 0.837, 0.8, 1.047, 0.741, 0.568, 0.879, 0.713, 0.713, 0.933, 0.916, 1.064, 0.825, 0.756, 0.591, 0.88, 0.934, 0.797, 0.752, 0.856, 0.847, 0.671, 0.721, 0.811, 0.781]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "less",
+      "value": 0.0225,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": "The variance of roughness is 0.0225.",
+    "h1": "The variance of roughness is less than 0.0225.",
+    "hs0": "The variance of roughness is 0.0225.",
+    "hs1": "The variance of roughness is less than 0.0225.",
+    "h0n": "The variance of roughness is 0.0225.",
+    "h1n": "The variance of roughness is less than 0.0225.",
+    "hs0n": "The variance of roughness is 0.0225.",
+    "hs1n": "The variance of roughness is less than 0.0225.",
+    "fh": null,
+    "fhn": null,
+    "test": "chisq",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "One sample (variance)",
+    "test": "χ² test on one variance",
+    "p": 0.148692888340051,
+    "reject": false
+  }
+}

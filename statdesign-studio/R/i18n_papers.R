@@ -4,6 +4,14 @@
 ar_part_papers <- function() {
 ar_add(
   "Paper Replications" = "إعادة إنتاج الأبحاث",
+  "Case Lab" = "مختبر الحالات", "Solve real cases. Earn your rank." = "حلّ حالات حقيقية واكسب رتبتك.",
+  "Start your first case" = "ابدأ حالتك الأولى", "Continue your campaign" = "تابع رحلتك", "Reset progress" = "إعادة ضبط التقدم",
+  "Your rank" = "رتبتك", "Apprentice" = "متدرب", "Analyst" = "محلل", "Designer" = "مصمم", "Principal" = "رئيسي", "Professor" = "بروفيسور",
+  "cases solved" = "حالات محلولة", "missions complete" = "مهام مكتملة", "designs in your passport" = "تصاميم في جواز السفر", "badges earned" = "أوسمة مكتسبة",
+  "Design passport" = "جواز التصاميم", "Badges" = "الأوسمة", "All cases" = "كل الحالات", "Statistics" = "الإحصاء",
+  "Checkpoints" = "نقاط التحقق", "The data" = "البيانات", "The situation" = "الموقف", "Objective" = "الهدف", "What you deliver" = "ما تسلّمه",
+  "Skills you practise" = "المهارات التي تتدرب عليها", "Expert reading" = "قراءة الخبير", "Case solved" = "تم حل الحالة", "Next mission" = "المهمة التالية",
+  "Solve it in the 5 steps" = "حلّها بالخطوات الخمس", "Back to the case" = "العودة إلى الحالة", "Pick the next case" = "اختر الحالة التالية",
   "Published experiments re-created with StatDesign Studio: the paper, its data, the analysis run in the app with the same five steps, and whether the printed results tally." =
     "تجارب منشورة أُعيد إنتاجها باستخدام ستات ديزاين ستوديو: البحث وبياناته والتحليل المنفَّذ في التطبيق بالخطوات الخمس نفسها، ومدى تطابق النتائج المنشورة.",
   "Project file" = "ملف المشروع", "Load all datasets" = "تحميل جميع مجموعات البيانات",

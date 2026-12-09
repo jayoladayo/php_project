@@ -1,0 +1,84 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-10 09:00",
+  "from": "case1_m3",
+  "note": "Shifts remove a large block effect (the blocking was worth it); R2 has the highest yield, and the aggressive R3 is not better than R1.",
+  "page": "rcbd",
+  "problem_id": "custom",
+  "title": "Reflow oven: confirming four recipes across six shifts",
+  "edited": false,
+  "meta": {
+    "title": "Reflow oven: confirming four recipes across six shifts",
+    "statement": "Four oven recipes are confirmed on the line: the current Baseline, R1 (hot and slow), R2 (R1 with a thinner stencil) and R3 (a more aggressive profile). Because shifts differ in board mix and ambient humidity, each of six shifts runs every recipe once, in random order (24 lots, a randomized complete block design with the shift as the block). The response is the first-pass yield (%), larger is better. Test the recipes at α = 0.05, compare them in pairs with a method that controls the family-wise error, and recommend one recipe.",
+    "parts": [],
+    "roles": {
+      "response": "First-pass yield (%)",
+      "treatment": "Recipe",
+      "factorB": "",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "Shift",
+      "row": "",
+      "column": "",
+      "greek": ""
+    },
+    "labels": {
+      "response": "first-pass yield",
+      "unit": "%",
+      "treatment": "recipe",
+      "block": "shift"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Recipe": ["R2 R1 + thin stencil", "R2 R1 + thin stencil", "R3 aggressive", "R1 hot and slow", "Baseline", "R3 aggressive", "R3 aggressive", "R3 aggressive", "Baseline", "R1 hot and slow", "R2 R1 + thin stencil", "R1 hot and slow", "R1 hot and slow", "R1 hot and slow", "Baseline", "R2 R1 + thin stencil", "Baseline", "R3 aggressive", "R1 hot and slow", "R2 R1 + thin stencil", "R2 R1 + thin stencil", "R3 aggressive", "Baseline", "Baseline"],
+    "Shift": ["Shift 1", "Shift 2", "Shift 4", "Shift 5", "Shift 3", "Shift 5", "Shift 1", "Shift 3", "Shift 1", "Shift 6", "Shift 5", "Shift 2", "Shift 1", "Shift 4", "Shift 4", "Shift 6", "Shift 2", "Shift 6", "Shift 3", "Shift 3", "Shift 4", "Shift 2", "Shift 5", "Shift 6"],
+    "First-pass yield (%)": [97.1, 98.64, 94.53, 97.49, 94.31, 96.62, 94.02, 95.69, 92.57, 95.11, 97.94, 95.37, 94.44, 95.67, 92.93, 96.41, 93.01, 94.3, 97.51, 99.12, 96.52, 95.21, 94.84, 91.8]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": "The mean first-pass yield is the same for all 4 recipes.",
+    "h1": "At least one recipe has a different mean first-pass yield.",
+    "hs0": "The mean first-pass yield is the same for all 4 recipes.",
+    "hs1": "At least one recipe has a different mean first-pass yield.",
+    "h0n": "The median first-pass yield is the same for all 4 recipes.",
+    "h1n": "At least one recipe has a different median first-pass yield.",
+    "hs0n": "The median first-pass yield is the same for all 4 recipes.",
+    "hs1n": "At least one recipe has a different median first-pass yield.",
+    "fh": null,
+    "fhn": null,
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Randomized complete block design",
+    "test": "RCBD ANOVA (F test)",
+    "p": 6.50720333160927e-09,
+    "reject": true,
+    "assumptions_ok": true,
+    "failed": []
+  }
+}

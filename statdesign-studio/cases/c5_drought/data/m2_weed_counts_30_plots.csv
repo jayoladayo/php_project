@@ -1,0 +1,31 @@
+"Weed programme","Plot","Weeds per m2","sqrt(weeds per m2 + 0.5)"
+"Pre-emergence only",3,30,5.523
+"Control (no herbicide)",1,32,5.701
+"Pre + post",2,9,3.082
+"Pre-emergence only",6,34,5.874
+"Post-emergence only",1,13,3.674
+"Control (no herbicide)",2,99,9.975
+"Pre-emergence only",1,41,6.442
+"Control (no herbicide)",6,68,8.276
+"Pre + post",1,8,2.915
+"Pre + post",5,5,2.345
+"Post-emergence only",3,10,3.24
+"Mechanical weeding",1,16,4.062
+"Control (no herbicide)",4,48,6.964
+"Control (no herbicide)",5,43,6.595
+"Pre + post",6,8,2.915
+"Post-emergence only",2,22,4.743
+"Pre-emergence only",5,20,4.528
+"Mechanical weeding",4,41,6.442
+"Control (no herbicide)",3,23,4.848
+"Mechanical weeding",3,52,7.246
+"Pre + post",4,10,3.24
+"Post-emergence only",4,29,5.431
+"Mechanical weeding",2,21,4.637
+"Post-emergence only",5,27,5.244
+"Mechanical weeding",5,19,4.416
+"Pre + post",3,4,2.121
+"Mechanical weeding",6,24,4.95
+"Post-emergence only",6,11,3.391
+"Pre-emergence only",4,16,4.062
+"Pre-emergence only",2,17,4.183

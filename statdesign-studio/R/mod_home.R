@@ -77,6 +77,7 @@ home_ui <- function() {
             analysis_card("confounded", "cross", "Confounded 2^k", "A 2^k run in blocks too small for every run: effects confounded with blocks, and partial confounding.", c("Blocks within replicates", "Quade-type fallback")),
             analysis_card("frac", "cross", "Fractional Factorial", "Only 2^(k-p) of the runs: generators, defining relation, aliases and resolution.", c("2^(k-p), resolution III to V", "Pooled error if unreplicated")),
             analysis_card("split", "layers", "Split-Plot", "Hard-to-change whole-plot factors and easy-to-change subplot factors, tested against two errors.", c("Whole-plot and subplot error", "Rank-transform fallback")))),
+    cases_banner(),
     paper_banner(),
     div(class = "col",
         div(class = "home-sec", h2(class = "ct home-h", "Explore and compare"), span(class = "small", "Classic tests for one, two or many groups")),

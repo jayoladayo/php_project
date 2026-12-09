@@ -1,0 +1,25 @@
+StatDesign Studio output - Warehouse: the same 25 shifts with the picking device as a Greek-letter factor
+Layout: Graeco-Latin square. Test: GLSD ANOVA (F test). alpha = 0.05
+
+ANOVA table
+                         Source df Sum of squares Mean square     F0  P-value
+ Slotting strategy (treatments)  4        50.4445     12.6111 37.675 < 0.0001
+                  Picker (rows)  4        70.5893     17.6473  52.72 < 0.0001
+            Time slot (columns)  4        29.2749     7.31873 21.864   0.0002
+ Picking device (Greek letters)  4        40.3322      10.083 30.122 < 0.0001
+                          Error  8        2.67788    0.334735                
+                          Total 24        193.319                            
+
+Assumption checks on the residuals
+                                     Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the Graeco-Latin square model 25         0.9584         0.3836
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
+             0.4219               0.7954       0.4441 Normal
+                             Test  Statistic    df p-value   Result
+                    Breusch-Pagan BP = 13.43    16  0.6411 Constant
+ Levene, median (for information)  F = 1.006 4, 20  0.4278 Constant
+                            Test   Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 0.6756  1  0.4111 Independent
+ Durbin-Watson (for information)   DW = 2.11  —  0.6961 Independent
+
+All assumptions hold: TRUE

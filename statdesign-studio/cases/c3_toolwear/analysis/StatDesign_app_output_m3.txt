@@ -1,0 +1,8 @@
+StatDesign Studio output - Tool wear: is the surface roughness of the new process within its variance target?
+Layout: One sample (variance). Test: χ² test on one variance. alpha = 0.05
+
+                    Test    Statistic df P-value                      Estimate
+ χ² test on one variance χ0² = 16.938 24  0.1487 Sample variance S² = 0.015879
+ 95% confidence interval
+           [0, 0.027519]
+

@@ -1,0 +1,25 @@
+StatDesign Studio output - Drought trial: variety x irrigation in four blocks
+Layout: Factorial design in blocks (RCBD). Test: RCBD ANOVA (F test). alpha = 0.05
+
+ANOVA table
+                    Source df Sum of squares Mean square     F0  P-value
+            Block (blocks)  3        1.24105    0.413682 4.5301   0.0188
+               Variety (A)  2        15.9386      7.9693 87.269 < 0.0001
+            Irrigation (B)  1         17.357      17.357 190.07 < 0.0001
+ Variety × Irrigation (AB)  2        3.45206     1.72603 18.901 < 0.0001
+                     Error 15        1.36978   0.0913186                
+                     Total 23        39.3585                            
+
+Assumption checks on the residuals
+                                Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the factorial RCBD model 24          0.964         0.5235
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
+             0.3587               0.5702       0.1761 Normal
+                                 Test     Statistic    df p-value       Result
+ Breusch-Pagan (on the fitted values) BP = 0.006676     1  0.9349     Constant
+     Levene, median (for information)     F = 4.025 5, 18  0.0126 Not constant
+                            Test  Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 2.215  1  0.1366 Independent
+ Durbin-Watson (for information) DW = 1.355  —  0.1469 Independent
+
+All assumptions hold: TRUE

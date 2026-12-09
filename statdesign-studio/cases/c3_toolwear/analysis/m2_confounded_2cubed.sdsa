@@ -1,0 +1,143 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-10 09:00",
+  "from": "case3_m2",
+  "note": "ABC is confounded with the day blocks in both replicates (complete confounding): six of the seven effects are estimable, ABC is not. Speed, feed, depth and the speed x feed interaction are significant.",
+  "page": "confounded",
+  "problem_id": "custom",
+  "title": "Tool wear: a 2^3 in two-day blocks with ABC confounded, twice",
+  "edited": false,
+  "meta": {
+    "title": "Tool wear: a 2^3 in two-day blocks with ABC confounded, twice",
+    "statement": "Only four runs fit in a day, so a 2^3 factorial on cutting speed (A: 180 or 240 m/min), feed (B: 0.10 or 0.20 mm/rev) and depth of cut (C: 0.5 or 1.0 mm) is split into two blocks of four runs, with the three-factor interaction ABC confounded with the days. The whole experiment is repeated (two replicates, four day-blocks, 16 runs, the same confounding in both). The response is the flank wear VB (µm, smaller is better) after ten minutes. Analyse it with the days as blocks at α = 0.05 and state which effect is lost.",
+    "parts": [],
+    "roles": {
+      "response": "Flank wear VB (µm)",
+      "treatment": "Cutting speed (m/min)",
+      "factorB": "Feed (mm/rev)",
+      "factorC": "Depth of cut (mm)",
+      "factorD": "",
+      "factorE": "",
+      "block": "Block",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "levels": {
+        "treatment": ["180", "240"],
+        "factorB": ["0.10", "0.20"],
+        "factorC": ["0.5", "1.0"]
+      }
+    },
+    "labels": {
+      "response": "flank wear",
+      "unit": "µm",
+      "treatment": "cutting speed",
+      "factorB": "feed",
+      "factorC": "depth of cut",
+      "block": "day"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Block": ["Replicate 1 Day 1", "Replicate 1 Day 2", "Replicate 1 Day 1", "Replicate 2 Day 1", "Replicate 2 Day 2", "Replicate 2 Day 1", "Replicate 2 Day 2", "Replicate 2 Day 1", "Replicate 1 Day 2", "Replicate 2 Day 2", "Replicate 1 Day 2", "Replicate 2 Day 1", "Replicate 2 Day 2", "Replicate 1 Day 1", "Replicate 1 Day 1", "Replicate 1 Day 2"],
+    "Cutting speed (m/min)": ["180", "180", "240", "180", "180", "240", "240", "180", "240", "240", "180", "240", "180", "240", "180", "240"],
+    "Feed (mm/rev)": ["0.10", "0.10", "0.10", "0.10", "0.10", "0.20", "0.10", "0.20", "0.10", "0.20", "0.20", "0.10", "0.20", "0.20", "0.20", "0.20"],
+    "Depth of cut (mm)": ["0.5", "1.0", "1.0", "0.5", "1.0", "0.5", "0.5", "1.0", "0.5", "1.0", "0.5", "1.0", "0.5", "0.5", "1.0", "1.0"],
+    "Flank wear VB (µm)": [93.4, 90.7, 127.5, 84.3, 97.9, 165.4, 111.2, 109.1, 108.2, 171.3, 88.2, 121.1, 101.6, 164.2, 103.2, 170.8]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "Cutting speed has no effect: the mean flank wear is the same at every level of cutting speed (180, 240).",
+        "h1": "Cutting speed affects the mean flank wear: at least one level of cutting speed gives a different mean."
+      },
+      "B": {
+        "h0": "Feed has no effect: the mean flank wear is the same at every level of feed (0.10, 0.20).",
+        "h1": "Feed affects the mean flank wear: at least one level of feed gives a different mean."
+      },
+      "C": {
+        "h0": "Depth of cut has no effect: the mean flank wear is the same at every level of depth of cut (0.5, 1.0).",
+        "h1": "Depth of cut affects the mean flank wear: at least one level of depth of cut gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between cutting speed and feed: the effect of cutting speed on the mean flank wear is the same at every level of feed.",
+        "h1": "Cutting speed and feed interact: the effect of cutting speed on the mean flank wear depends on the level of feed."
+      },
+      "AC": {
+        "h0": "There is no interaction between cutting speed and depth of cut: the effect of cutting speed on the mean flank wear is the same at every level of depth of cut.",
+        "h1": "Cutting speed and depth of cut interact: the effect of cutting speed on the mean flank wear depends on the level of depth of cut."
+      },
+      "BC": {
+        "h0": "There is no interaction between feed and depth of cut: the effect of feed on the mean flank wear is the same at every level of depth of cut.",
+        "h1": "Feed and depth of cut interact: the effect of feed on the mean flank wear depends on the level of depth of cut."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "Cutting speed has no effect: the median flank wear is the same at every level of cutting speed (180, 240).",
+        "h1": "Cutting speed affects the median flank wear: at least one level of cutting speed gives a different median."
+      },
+      "B": {
+        "h0": "Feed has no effect: the median flank wear is the same at every level of feed (0.10, 0.20).",
+        "h1": "Feed affects the median flank wear: at least one level of feed gives a different median."
+      },
+      "C": {
+        "h0": "Depth of cut has no effect: the median flank wear is the same at every level of depth of cut (0.5, 1.0).",
+        "h1": "Depth of cut affects the median flank wear: at least one level of depth of cut gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between cutting speed and feed: the effect of cutting speed on the median flank wear is the same at every level of feed.",
+        "h1": "Cutting speed and feed interact: the effect of cutting speed on the median flank wear depends on the level of feed."
+      },
+      "AC": {
+        "h0": "There is no interaction between cutting speed and depth of cut: the effect of cutting speed on the median flank wear is the same at every level of depth of cut.",
+        "h1": "Cutting speed and depth of cut interact: the effect of cutting speed on the median flank wear depends on the level of depth of cut."
+      },
+      "BC": {
+        "h0": "There is no interaction between feed and depth of cut: the effect of feed on the median flank wear is the same at every level of depth of cut.",
+        "h1": "Feed and depth of cut interact: the effect of feed on the median flank wear depends on the level of depth of cut."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Confounded 2^k design (incomplete blocks)",
+    "test": "Blocked 2^k ANOVA (F test)",
+    "p": [7.92370396429681e-07, 1.04678455706253e-05, 0.0055775942943521, 8.09252451420831e-05, 0.657585792137124, 0.784205386668782],
+    "reject": true,
+    "assumptions_ok": true,
+    "failed": []
+  }
+}

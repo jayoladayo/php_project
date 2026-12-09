@@ -1,0 +1,42 @@
+StatDesign Studio output - Reflow oven: screening five factors in a 2^(5-1) fraction
+Layout: Factorial design (CRD). Test: CRD ANOVA (F test). alpha = 0.05
+
+ANOVA table
+   Source df Sum of squares Mean square          F0  P-value
+        A  1       3,020.59    3,020.59      255.46 < 0.0001
+        B  1       1,286.51    1,286.51       108.8 < 0.0001
+        C  1        3.31531     3.31531     0.28039   0.6037
+        D  1        1,384.7     1,384.7      117.11 < 0.0001
+ AB + CDE  1       0.165312    0.165312    0.013981   0.9073
+ AC + BDE  1      0.0378125   0.0378125   0.0031979   0.9556
+ AD + BCE  1       1,033.99    1,033.99      87.448 < 0.0001
+ BC + ADE  1        4.72781     4.72781     0.39985   0.5361
+ BD + ACE  1      0.0003125   0.0003125 0.000026429   0.9960
+ CD + ABE  1        6.39031     6.39031     0.54045   0.4729
+ DE + ABC  1      0.0153125   0.0153125    0.001295   0.9717
+ CE + ABD  1        32.6028     32.6028      2.7573   0.1163
+ BE + ACD  1        145.778     145.778      12.329   0.0029
+ AE + BCD  1      0.0703125   0.0703125   0.0059466   0.9395
+        E  1        542.028     542.028      45.841 < 0.0001
+    Error 16        189.185     11.8241                     
+    Total 31        7,650.1                                 
+
+Assumption checks on the residuals
+                               Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the factorial CRD model 32          0.991         0.9936
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
+             0.9355               0.9806       0.8191 Normal
+                                 Test
+ Breusch-Pagan (on the fitted values)
+     Levene, median (for information)
+                                          Statistic     df  p-value
+                                        BP = 0.9492      1   0.3299
+ F very large (almost no spread inside some groups) 15, 16 < 0.0001
+       Result
+     Constant
+ Not constant
+                            Test   Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 0.3586  1  0.5493 Independent
+ Durbin-Watson (for information)  DW = 2.147  —  0.6805 Independent
+
+All assumptions hold: TRUE

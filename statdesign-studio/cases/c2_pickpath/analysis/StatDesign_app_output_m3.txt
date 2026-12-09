@@ -1,0 +1,8 @@
+StatDesign Studio output - Warehouse: pilot of dynamic re-slotting against random slotting
+Layout: Two independent samples. Test: Mann-Whitney U (Wilcoxon rank-sum). alpha = 0.05
+
+                               Test Statistic df P-value
+ Mann-Whitney U (Wilcoxon rank-sum) W = 1,232  —  0.0029
+                 Estimate 95% confidence interval
+ Location shift = −5.6263          [−9.43, −2.04]
+

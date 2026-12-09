@@ -1,0 +1,23 @@
+StatDesign Studio output - Reflow oven: confirming four recipes across six shifts
+Layout: Randomized complete block design. Test: RCBD ANOVA (F test). alpha = 0.05
+
+ANOVA table
+              Source df Sum of squares Mean square     F0  P-value
+ Recipe (treatments)  3        59.8048     19.9349  66.91 < 0.0001
+      Shift (blocks)  5        21.2413     4.24826 14.259 < 0.0001
+               Error 15        4.46906    0.297938                
+               Total 23        85.5152                            
+
+Assumption checks on the residuals
+                      Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the RCBD model 24          0.935         0.1259
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
+             0.0326               0.2118       0.0102 Normal
+                             Test  Statistic    df p-value   Result
+                    Breusch-Pagan  BP = 11.1     8  0.1962 Constant
+ Levene, median (for information) F = 0.1126 3, 20  0.9517 Constant
+                            Test  Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 1.352  1  0.2449 Independent
+ Durbin-Watson (for information) DW = 1.582  —  0.2653 Independent
+
+All assumptions hold: TRUE

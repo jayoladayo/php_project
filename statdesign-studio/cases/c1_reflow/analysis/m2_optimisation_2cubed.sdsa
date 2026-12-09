@@ -1,0 +1,149 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-10 09:00",
+  "from": "case1_m2",
+  "note": "A replicated 2^3: the two lots per combination give 8 df of pure error, so all seven effects are tested.",
+  "page": "twok",
+  "problem_id": "custom",
+  "title": "Reflow oven: optimising the vital three in a replicated 2^3",
+  "edited": false,
+  "meta": {
+    "title": "Reflow oven: optimising the vital three in a replicated 2^3",
+    "statement": "The screening pointed at peak temperature (A), conveyor speed (B) and oxygen level (C). A new replicated 2^3 factorial is run in a narrower window: A 240 or 255 °C, B 55 or 70 cm/min, C 300 or 1500 ppm of oxygen, two production lots per combination (16 lots in total). The response is again solder defects per 10,000 joints. Estimate every main effect and interaction, say which are significant at α = 0.05, and explain what the significant interaction means for the choice of the final setting.",
+    "parts": [],
+    "roles": {
+      "response": "Solder defects per 10,000 joints",
+      "treatment": "Peak temperature (°C)",
+      "factorB": "Conveyor speed (cm/min)",
+      "factorC": "Oxygen level (ppm)",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "levels": {
+        "treatment": ["240", "255"],
+        "factorB": ["55", "70"],
+        "factorC": ["300", "1500"]
+      }
+    },
+    "labels": {
+      "response": "defects",
+      "unit": "per 10,000 joints",
+      "treatment": "peak temperature",
+      "factorB": "conveyor speed",
+      "factorC": "oxygen level"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Peak temperature (°C)": ["240", "240", "255", "255", "255", "240", "240", "240", "255", "255", "240", "255", "255", "240", "240", "255"],
+    "Conveyor speed (cm/min)": ["70", "70", "55", "55", "70", "55", "70", "70", "70", "70", "55", "55", "70", "55", "55", "55"],
+    "Oxygen level (ppm)": ["1500", "300", "300", "1500", "1500", "300", "1500", "300", "300", "300", "300", "1500", "1500", "1500", "1500", "300"],
+    "Solder defects per 10,000 joints": [56.3, 35, 24.4, 24.9, 38.3, 35.6, 58.8, 39, 30.3, 32.9, 32.4, 25, 37.1, 49.4, 53.3, 18.8]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "Peak temperature has no effect: the mean defects is the same at every level of peak temperature (240, 255).",
+        "h1": "Peak temperature affects the mean defects: at least one level of peak temperature gives a different mean."
+      },
+      "B": {
+        "h0": "Conveyor speed has no effect: the mean defects is the same at every level of conveyor speed (55, 70).",
+        "h1": "Conveyor speed affects the mean defects: at least one level of conveyor speed gives a different mean."
+      },
+      "C": {
+        "h0": "Oxygen level has no effect: the mean defects is the same at every level of oxygen level (300, 1500).",
+        "h1": "Oxygen level affects the mean defects: at least one level of oxygen level gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between peak temperature and conveyor speed: the effect of peak temperature on the mean defects is the same at every level of conveyor speed.",
+        "h1": "Peak temperature and conveyor speed interact: the effect of peak temperature on the mean defects depends on the level of conveyor speed."
+      },
+      "AC": {
+        "h0": "There is no interaction between peak temperature and oxygen level: the effect of peak temperature on the mean defects is the same at every level of oxygen level.",
+        "h1": "Peak temperature and oxygen level interact: the effect of peak temperature on the mean defects depends on the level of oxygen level."
+      },
+      "BC": {
+        "h0": "There is no interaction between conveyor speed and oxygen level: the effect of conveyor speed on the mean defects is the same at every level of oxygen level.",
+        "h1": "Conveyor speed and oxygen level interact: the effect of conveyor speed on the mean defects depends on the level of oxygen level."
+      },
+      "ABC": {
+        "h0": "There is no peak temperature × conveyor speed × oxygen level interaction: the peak temperature × conveyor speed interaction on the mean defects is the same at every level of oxygen level.",
+        "h1": "The peak temperature × conveyor speed × oxygen level interaction is present: the peak temperature × conveyor speed interaction on the mean defects depends on the level of oxygen level."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "Peak temperature has no effect: the median defects is the same at every level of peak temperature (240, 255).",
+        "h1": "Peak temperature affects the median defects: at least one level of peak temperature gives a different median."
+      },
+      "B": {
+        "h0": "Conveyor speed has no effect: the median defects is the same at every level of conveyor speed (55, 70).",
+        "h1": "Conveyor speed affects the median defects: at least one level of conveyor speed gives a different median."
+      },
+      "C": {
+        "h0": "Oxygen level has no effect: the median defects is the same at every level of oxygen level (300, 1500).",
+        "h1": "Oxygen level affects the median defects: at least one level of oxygen level gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between peak temperature and conveyor speed: the effect of peak temperature on the median defects is the same at every level of conveyor speed.",
+        "h1": "Peak temperature and conveyor speed interact: the effect of peak temperature on the median defects depends on the level of conveyor speed."
+      },
+      "AC": {
+        "h0": "There is no interaction between peak temperature and oxygen level: the effect of peak temperature on the median defects is the same at every level of oxygen level.",
+        "h1": "Peak temperature and oxygen level interact: the effect of peak temperature on the median defects depends on the level of oxygen level."
+      },
+      "BC": {
+        "h0": "There is no interaction between conveyor speed and oxygen level: the effect of conveyor speed on the median defects is the same at every level of oxygen level.",
+        "h1": "Conveyor speed and oxygen level interact: the effect of conveyor speed on the median defects depends on the level of oxygen level."
+      },
+      "ABC": {
+        "h0": "There is no peak temperature × conveyor speed × oxygen level interaction: the peak temperature × conveyor speed interaction on the median defects is the same at every level of oxygen level.",
+        "h1": "The peak temperature × conveyor speed × oxygen level interaction is present: the peak temperature × conveyor speed interaction on the median defects depends on the level of oxygen level."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Factorial design (CRD)",
+    "test": "CRD ANOVA (F test)",
+    "p": [7.71115879614982e-07, 0.000132299556380704, 7.6664659718647e-06, 0.0198634491668054, 0.000292397366850774, 0.238480343889566, 0.925619673536951],
+    "reject": true,
+    "assumptions_ok": true,
+    "failed": []
+  }
+}

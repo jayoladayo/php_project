@@ -1,0 +1,79 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-10 09:00",
+  "from": "case4_m1",
+  "note": "Vial 17 is a low outlier but the conclusion does not depend on it: the batch mean is below the label claim.",
+  "page": "one",
+  "problem_id": "custom",
+  "title": "Potency detective: does the batch meet its label claim?",
+  "edited": false,
+  "meta": {
+    "title": "Potency detective: does the batch meet its label claim?",
+    "statement": "A tablet batch is labelled at 100 % of label claim. A quality-control laboratory assays 24 randomly drawn vials. Test at α = 0.05 whether the mean potency differs from 100 %. Check the normality assumption (note the lowest vial), compare the t-test with the Wilcoxon signed-rank test, and decide whether one low vial changes the conclusion.",
+    "parts": [],
+    "roles": {
+      "response": "Potency (% of label claim)",
+      "treatment": "",
+      "factorB": "",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "",
+      "column": "",
+      "greek": ""
+    },
+    "labels": {
+      "response": "potency",
+      "unit": "% of label claim"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "mu0": 100
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Potency (% of label claim)": [99.3, 100.5, 95.9, 97.2, 99.3, 98.4, 98.5, 99.9, 98.9, 97.5, 101.2, 102.7, 100.4, 101, 95.6, 97.9, 90.4, 99.2, 99.2, 98.5, 97.9, 96.4, 94.5, 97]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 100,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": "The mean potency is 100 % of label claim.",
+    "h1": "The mean potency is different from 100 % of label claim.",
+    "hs0": "The mean potency is 100 % of label claim.",
+    "hs1": "The mean potency is different from 100 % of label claim.",
+    "h0n": "The median potency is 100 % of label claim.",
+    "h1n": "The median potency is different from 100 % of label claim.",
+    "hs0n": "The median potency is 100 % of label claim.",
+    "hs1n": "The median potency is different from 100 % of label claim.",
+    "fh": null,
+    "fhn": null,
+    "test": "t",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "One sample",
+    "test": "One-sample t-test",
+    "p": 0.00226297790542262,
+    "reject": true
+  }
+}

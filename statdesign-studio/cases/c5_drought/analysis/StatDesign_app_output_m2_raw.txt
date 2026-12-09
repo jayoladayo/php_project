@@ -1,0 +1,22 @@
+StatDesign Studio output - Drought trial: weed counts under five programmes (raw counts)
+Layout: k independent samples. Test: CRD ANOVA (F test). alpha = 0.05
+
+ANOVA table
+         Source df Sum of squares Mean square    F0 P-value
+ Weed programme  4          6,557    1,639.25 7.145  0.0006
+          Error 25       5,735.67     229.427              
+          Total 29       12,292.7                          
+
+Assumption checks on the residuals
+                               Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the one-way (CRD) model 30         0.9211         0.0286
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p     Result
+             0.0546               0.7024       0.2077 Not normal
+                             Test Statistic    df p-value   Result
+                    Breusch-Pagan BP = 9.12     4  0.0582 Constant
+ Levene, median (for information) F = 2.437 4, 25  0.0735 Constant
+                            Test    Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 0.06778  1  0.7946 Independent
+ Durbin-Watson (for information)   DW = 2.074  —  0.7797 Independent
+
+All assumptions hold: FALSE (not satisfied: Normality)

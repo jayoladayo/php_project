@@ -1,0 +1,37 @@
+"Batch","Coolant temperature (°C)","Insert coating","Tool life (min)"
+"Batch 1","15","Uncoated carbide",36.2
+"Batch 1","15","TiN",44.8
+"Batch 1","15","TiAlN",49.6
+"Batch 1","15","AlCrN",48.8
+"Batch 2","15","Uncoated carbide",31.5
+"Batch 2","15","TiN",40.4
+"Batch 2","15","TiAlN",46.7
+"Batch 2","15","AlCrN",46
+"Batch 3","15","Uncoated carbide",33.5
+"Batch 3","15","TiN",40.5
+"Batch 3","15","TiAlN",45.2
+"Batch 3","15","AlCrN",44.4
+"Batch 4","25","Uncoated carbide",45.4
+"Batch 4","25","TiN",51.8
+"Batch 4","25","TiAlN",57
+"Batch 4","25","AlCrN",55.2
+"Batch 5","25","Uncoated carbide",44.8
+"Batch 5","25","TiN",50.2
+"Batch 5","25","TiAlN",57.2
+"Batch 5","25","AlCrN",50.2
+"Batch 6","25","Uncoated carbide",41.1
+"Batch 6","25","TiN",46.3
+"Batch 6","25","TiAlN",52.6
+"Batch 6","25","AlCrN",48.9
+"Batch 7","35","Uncoated carbide",32.1
+"Batch 7","35","TiN",42.9
+"Batch 7","35","TiAlN",42
+"Batch 7","35","AlCrN",40.1
+"Batch 8","35","Uncoated carbide",41.4
+"Batch 8","35","TiN",50.3
+"Batch 8","35","TiAlN",50.4
+"Batch 8","35","AlCrN",50.8
+"Batch 9","35","Uncoated carbide",41.7
+"Batch 9","35","TiN",48.9
+"Batch 9","35","TiAlN",51.1
+"Batch 9","35","AlCrN",46.5

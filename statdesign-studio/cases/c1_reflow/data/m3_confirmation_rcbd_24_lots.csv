@@ -1,0 +1,25 @@
+"Shift","Recipe","First-pass yield (%)"
+"Shift 1","R2 R1 + thin stencil",97.1
+"Shift 2","R2 R1 + thin stencil",98.64
+"Shift 4","R3 aggressive",94.53
+"Shift 5","R1 hot and slow",97.49
+"Shift 3","Baseline",94.31
+"Shift 5","R3 aggressive",96.62
+"Shift 1","R3 aggressive",94.02
+"Shift 3","R3 aggressive",95.69
+"Shift 1","Baseline",92.57
+"Shift 6","R1 hot and slow",95.11
+"Shift 5","R2 R1 + thin stencil",97.94
+"Shift 2","R1 hot and slow",95.37
+"Shift 1","R1 hot and slow",94.44
+"Shift 4","R1 hot and slow",95.67
+"Shift 4","Baseline",92.93
+"Shift 6","R2 R1 + thin stencil",96.41
+"Shift 2","Baseline",93.01
+"Shift 6","R3 aggressive",94.3
+"Shift 3","R1 hot and slow",97.51
+"Shift 3","R2 R1 + thin stencil",99.12
+"Shift 4","R2 R1 + thin stencil",96.52
+"Shift 2","R3 aggressive",95.21
+"Shift 5","Baseline",94.84
+"Shift 6","Baseline",91.8

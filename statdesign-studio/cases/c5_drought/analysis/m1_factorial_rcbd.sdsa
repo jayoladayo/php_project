@@ -1,0 +1,112 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-10 09:00",
+  "from": "case5_m1",
+  "note": "Every term is significant, and the interaction is the story: the improved variety wins under full irrigation, but the drought-tolerant variety loses far less under deficit.",
+  "page": "fact",
+  "problem_id": "custom",
+  "title": "Drought trial: variety x irrigation in four blocks",
+  "edited": false,
+  "meta": {
+    "title": "Drought trial: variety x irrigation in four blocks",
+    "statement": "A plant-breeding station evaluates three maize varieties (V1 local landrace, V2 improved, V3 drought-tolerant) under full irrigation and under a deficit regime (50 % of the full water), in a factorial arrangement within four blocks along a fertility gradient (24 plots, a randomized complete block design). The response is the grain yield (t/ha). Test the variety, the irrigation and the interaction at α = 0.05, and explain what the interaction means for variety recommendation.",
+    "parts": [],
+    "roles": {
+      "response": "Grain yield (t/ha)",
+      "treatment": "Variety",
+      "factorB": "Irrigation",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "Block",
+      "row": "",
+      "column": "",
+      "greek": ""
+    },
+    "labels": {
+      "response": "grain yield",
+      "unit": "t/ha",
+      "treatment": "variety",
+      "factorB": "irrigation",
+      "block": "block"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Block": ["Block 3", "Block 4", "Block 4", "Block 3", "Block 2", "Block 1", "Block 2", "Block 4", "Block 2", "Block 3", "Block 1", "Block 2", "Block 1", "Block 3", "Block 4", "Block 3", "Block 2", "Block 3", "Block 2", "Block 4", "Block 4", "Block 1", "Block 1", "Block 1"],
+    "Variety": ["V2 Improved", "V1 Local landrace", "V2 Improved", "V3 Drought-tolerant", "V3 Drought-tolerant", "V3 Drought-tolerant", "V2 Improved", "V1 Local landrace", "V3 Drought-tolerant", "V1 Local landrace", "V2 Improved", "V2 Improved", "V1 Local landrace", "V3 Drought-tolerant", "V3 Drought-tolerant", "V2 Improved", "V1 Local landrace", "V1 Local landrace", "V1 Local landrace", "V3 Drought-tolerant", "V2 Improved", "V1 Local landrace", "V2 Improved", "V3 Drought-tolerant"],
+    "Irrigation": ["Deficit (50 %)", "Deficit (50 %)", "Full irrigation", "Full irrigation", "Deficit (50 %)", "Full irrigation", "Deficit (50 %)", "Full irrigation", "Full irrigation", "Full irrigation", "Deficit (50 %)", "Full irrigation", "Deficit (50 %)", "Deficit (50 %)", "Full irrigation", "Full irrigation", "Deficit (50 %)", "Deficit (50 %)", "Full irrigation", "Deficit (50 %)", "Deficit (50 %)", "Full irrigation", "Full irrigation", "Deficit (50 %)"],
+    "Grain yield (t/ha)": [3.53, 2.29, 5.56, 5.32, 4.25, 4.37, 2.4, 3.93, 5.37, 3.88, 2.4, 5.76, 1.66, 4.34, 4.98, 5.63, 1.65, 1.91, 3.16, 4.24, 3.4, 3.44, 5.25, 4.17]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "Variety has no effect: the mean grain yield is the same at every level of variety (V2 Improved, V1 Local landrace, V3 Drought-tolerant).",
+        "h1": "Variety affects the mean grain yield: at least one level of variety gives a different mean."
+      },
+      "B": {
+        "h0": "Irrigation has no effect: the mean grain yield is the same at every level of irrigation (Deficit (50 %), Full irrigation).",
+        "h1": "Irrigation affects the mean grain yield: at least one level of irrigation gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between variety and irrigation: the effect of variety on the mean grain yield is the same at every level of irrigation.",
+        "h1": "Variety and irrigation interact: the effect of variety on the mean grain yield depends on the level of irrigation."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "Variety has no effect: the median grain yield is the same at every level of variety (V2 Improved, V1 Local landrace, V3 Drought-tolerant).",
+        "h1": "Variety affects the median grain yield: at least one level of variety gives a different median."
+      },
+      "B": {
+        "h0": "Irrigation has no effect: the median grain yield is the same at every level of irrigation (Deficit (50 %), Full irrigation).",
+        "h1": "Irrigation affects the median grain yield: at least one level of irrigation gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between variety and irrigation: the effect of variety on the median grain yield is the same at every level of irrigation.",
+        "h1": "Variety and irrigation interact: the effect of variety on the median grain yield depends on the level of irrigation."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Factorial design in blocks (RCBD)",
+    "test": "RCBD ANOVA (F test)",
+    "p": [5.46958785506892e-09, 6.34694886989138e-10, 7.95765118146742e-05],
+    "reject": true,
+    "assumptions_ok": true,
+    "failed": []
+  }
+}

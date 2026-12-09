@@ -1,0 +1,80 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-10 09:00",
+  "from": "case2_m3",
+  "note": "Pick times are right-skewed, so normality fails and the Mann-Whitney test is the safer decision; the Welch t-test agrees here.",
+  "page": "two",
+  "problem_id": "custom",
+  "title": "Warehouse: pilot of dynamic re-slotting against random slotting",
+  "edited": false,
+  "meta": {
+    "title": "Warehouse: pilot of dynamic re-slotting against random slotting",
+    "statement": "Before the roll-out, dynamic re-slotting (S5) is piloted for a month. The pick time per order line of 60 order batches under the old random slotting and of 60 order batches under dynamic re-slotting are recorded (120 values, independent batches). The times are right-skewed. Test at α = 0.05 whether the pick time is lower under dynamic re-slotting, checking the assumptions of the t-test first and moving to the rank test if they fail.",
+    "parts": [],
+    "roles": {
+      "response": "Pick time per order line (s)",
+      "treatment": "Group",
+      "factorB": "",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "",
+      "column": "",
+      "greek": ""
+    },
+    "labels": {
+      "response": "pick time",
+      "unit": "s",
+      "treatment": "slotting"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Group": ["After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "Before: random slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "Before: random slotting", "After: dynamic re-slotting", "After: dynamic re-slotting", "After: dynamic re-slotting"],
+    "Pick time per order line (s)": [22.48, 30.64, 28.8, 62.8, 28.69, 30.71, 42.17, 32.27, 49.66, 35.61, 33.58, 31.94, 35.24, 31.35, 34.77, 15.77, 20.35, 34.06, 27.23, 25.75, 30.21, 15.45, 26, 38.82, 21.82, 34.34, 25.18, 35.88, 47.16, 36.08, 52.97, 25.33, 18.61, 21.04, 18.5, 22.26, 13.4, 32.19, 37.25, 24.98, 49.88, 22.37, 32.66, 26.07, 19.74, 20.5, 47.33, 21.23, 24.81, 40.7, 39.68, 35.96, 25.83, 27.36, 27.46, 27.04, 48.93, 32.45, 29.55, 41.77, 47.79, 16.56, 45.97, 52.16, 26.97, 39.47, 49.4, 24.91, 29.28, 44.59, 42.13, 37.85, 32.11, 25.42, 45.68, 16.85, 28.52, 43.51, 23.86, 50.45, 39.27, 34.52, 39.38, 29.55, 28.11, 39.41, 23, 46.75, 35.49, 23.64, 27.43, 17.48, 23.56, 34.86, 28.7, 47.6, 26.37, 35.39, 32.89, 27.1, 28.69, 35.66, 28.81, 15.99, 24.56, 22.13, 25.76, 32.8, 67.35, 57.97, 36.39, 20.54, 52.98, 19.66, 23.82, 30.44, 26.13, 29.53, 13.24, 21.36]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": "The mean pick time is the same for After: dynamic re-slotting and Before: random slotting.",
+    "h1": "The mean pick time differs between After: dynamic re-slotting and Before: random slotting.",
+    "hs0": "The mean pick time is the same for After: dynamic re-slotting and Before: random slotting.",
+    "hs1": "The mean pick time differs between After: dynamic re-slotting and Before: random slotting.",
+    "h0n": "The median pick time is the same for After: dynamic re-slotting and Before: random slotting.",
+    "h1n": "The median pick time differs between After: dynamic re-slotting and Before: random slotting.",
+    "hs0n": "The median pick time is the same for After: dynamic re-slotting and Before: random slotting.",
+    "hs1n": "The median pick time differs between After: dynamic re-slotting and Before: random slotting.",
+    "fh": null,
+    "fhn": null,
+    "test": "mw",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Two independent samples",
+    "test": "Mann-Whitney U (Wilcoxon rank-sum)",
+    "p": 0.00289556363720383,
+    "reject": true
+  }
+}

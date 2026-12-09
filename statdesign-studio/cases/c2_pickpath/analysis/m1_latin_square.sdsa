@@ -1,0 +1,88 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-10 09:00",
+  "from": "case2_m1",
+  "note": "Two sources of nuisance variation are removed by the square, but the picking device (which the pickers used) is still in the error: the error mean square is large and the strategy effect is only just significant.",
+  "page": "lsd",
+  "problem_id": "custom",
+  "title": "Warehouse: five slotting strategies in a 5 x 5 Latin square",
+  "edited": false,
+  "meta": {
+    "title": "Warehouse: five slotting strategies in a 5 x 5 Latin square",
+    "statement": "An e-commerce fulfilment centre compares five slotting strategies (S1 random, S2 ABC velocity, S3 family grouping, S4 golden zone, S5 dynamic re-slotting). Pickers differ in speed and the pick time drifts through the shift, so the experiment is a 5 × 5 Latin square: five pickers (rows) and five time slots (columns), each strategy appearing once in every row and every column (25 shifts). The response is the mean pick time per order line (seconds, smaller is better). Analyse it at α = 0.05 as a Latin square, ignoring the picking device, and note how large the error is.",
+    "parts": [],
+    "roles": {
+      "response": "Pick time per order line (s)",
+      "treatment": "Slotting strategy",
+      "factorB": "",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "Picker",
+      "column": "Time slot",
+      "greek": ""
+    },
+    "labels": {
+      "response": "pick time",
+      "unit": "s",
+      "treatment": "slotting strategy",
+      "row": "picker",
+      "column": "time slot"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Picker": ["Picker 5", "Picker 3", "Picker 2", "Picker 2", "Picker 4", "Picker 2", "Picker 3", "Picker 1", "Picker 5", "Picker 3", "Picker 5", "Picker 4", "Picker 2", "Picker 1", "Picker 5", "Picker 1", "Picker 5", "Picker 3", "Picker 4", "Picker 4", "Picker 2", "Picker 4", "Picker 3", "Picker 1", "Picker 1"],
+    "Time slot": ["06-08 h", "08-10 h", "14-16 h", "08-10 h", "12-14 h", "12-14 h", "12-14 h", "08-10 h", "12-14 h", "14-16 h", "08-10 h", "10-12 h", "06-08 h", "06-08 h", "14-16 h", "10-12 h", "10-12 h", "10-12 h", "08-10 h", "14-16 h", "10-12 h", "06-08 h", "06-08 h", "14-16 h", "12-14 h"],
+    "Slotting strategy": ["S5 Dynamic re-slotting", "S4 Golden zone", "S1 Random (chaotic)", "S3 Family grouping", "S2 ABC velocity", "S5 Dynamic re-slotting", "S1 Random (chaotic)", "S2 ABC velocity", "S3 Family grouping", "S2 ABC velocity", "S1 Random (chaotic)", "S1 Random (chaotic)", "S2 ABC velocity", "S1 Random (chaotic)", "S4 Golden zone", "S3 Family grouping", "S2 ABC velocity", "S5 Dynamic re-slotting", "S5 Dynamic re-slotting", "S3 Family grouping", "S4 Golden zone", "S4 Golden zone", "S3 Family grouping", "S5 Dynamic re-slotting", "S4 Golden zone"],
+    "Pick time per order line (s)": [28.62, 28.09, 31.37, 27.14, 30.7, 27.09, 32.58, 23.81, 36.28, 32.91, 33.08, 32.11, 27.28, 29.56, 29.87, 28.18, 29.59, 28.76, 31.04, 33.15, 28.71, 26.63, 27.69, 26.05, 26.66]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": "The mean pick time is the same for all 5 slotting strategies.",
+    "h1": "At least one slotting strategy has a different mean pick time.",
+    "hs0": "The mean pick time is the same for all 5 slotting strategies.",
+    "hs1": "At least one slotting strategy has a different mean pick time.",
+    "h0n": "The median pick time is the same for all 5 slotting strategies.",
+    "h1n": "At least one slotting strategy has a different median pick time.",
+    "hs0n": "The median pick time is the same for all 5 slotting strategies.",
+    "hs1n": "At least one slotting strategy has a different median pick time.",
+    "fh": null,
+    "fhn": null,
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Latin square",
+    "test": "LSD ANOVA (F test)",
+    "p": 0.0402760036564506,
+    "reject": true,
+    "assumptions_ok": false,
+    "failed": "Normality",
+    "rank_test": "Quade's test",
+    "rank_p": 0.0011998800119988
+  }
+}

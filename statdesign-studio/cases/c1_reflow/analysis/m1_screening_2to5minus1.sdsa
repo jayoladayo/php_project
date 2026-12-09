@@ -1,0 +1,219 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-10 09:00",
+  "from": "case1_m1",
+  "note": "Resolution V: main effects are aliased with four-factor interactions and two-factor interactions with three-factor interactions, so every main effect and two-factor interaction can be read directly. The two lots per run give pure error (16 df).",
+  "page": "frac",
+  "problem_id": "custom",
+  "title": "Reflow oven: screening five factors in a 2^(5-1) fraction",
+  "edited": false,
+  "meta": {
+    "title": "Reflow oven: screening five factors in a 2^(5-1) fraction",
+    "statement": "Solder-bridge defects at a contract electronics manufacturer must fall from about 60 to below 30 per 10,000 joints. Five oven and stencil factors are screened in a half fraction (16 runs, E = ABCD, resolution V) with two production lots per run (32 lots): A peak temperature (235 or 250 °C), B conveyor speed (60 or 80 cm/min), C soak time (60 or 90 s), D oxygen level (500 or 2000 ppm) and E stencil thickness (100 or 125 µm). The response is the number of solder defects per 10,000 joints (fewer is better). Identify the aliases, decide which main effects and two-factor interactions are active at α = 0.05, and name the factors worth carrying into the next experiment.",
+    "parts": [],
+    "roles": {
+      "response": "Solder defects per 10,000 joints",
+      "treatment": "Peak temperature (°C)",
+      "factorB": "Conveyor speed (cm/min)",
+      "factorC": "Soak time (s)",
+      "factorD": "Oxygen level (ppm)",
+      "factorE": "Stencil thickness (µm)",
+      "block": "",
+      "row": "",
+      "column": "",
+      "greek": "",
+      "levels": {
+        "treatment": ["235", "250"],
+        "factorB": ["60", "80"],
+        "factorC": ["60", "90"],
+        "factorD": ["500", "2000"],
+        "factorE": ["100", "125"]
+      }
+    },
+    "labels": {
+      "response": "defects",
+      "unit": "per 10,000 joints",
+      "treatment": "peak temperature",
+      "factorB": "conveyor speed",
+      "factorC": "soak time",
+      "factorD": "oxygen level",
+      "factorE": "stencil thickness"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Peak temperature (°C)": ["250", "235", "235", "235", "235", "235", "250", "250", "235", "235", "235", "250", "235", "250", "235", "235", "250", "235", "250", "250", "235", "235", "250", "250", "250", "250", "235", "250", "235", "250", "250", "250"],
+    "Conveyor speed (cm/min)": ["60", "60", "80", "80", "60", "80", "80", "60", "60", "60", "80", "60", "60", "60", "80", "80", "80", "60", "60", "80", "60", "80", "60", "80", "80", "80", "60", "60", "80", "80", "60", "80"],
+    "Soak time (s)": ["90", "90", "90", "60", "90", "90", "90", "60", "90", "60", "60", "60", "60", "90", "60", "90", "90", "90", "60", "90", "60", "90", "60", "60", "60", "60", "60", "90", "60", "60", "90", "90"],
+    "Oxygen level (ppm)": ["2000", "2000", "500", "500", "2000", "2000", "500", "2000", "500", "2000", "500", "500", "2000", "500", "2000", "500", "500", "500", "500", "2000", "500", "2000", "2000", "500", "500", "2000", "500", "500", "2000", "2000", "2000", "2000"],
+    "Stencil thickness (µm)": ["100", "125", "125", "100", "125", "100", "100", "125", "100", "100", "100", "100", "100", "125", "125", "125", "100", "100", "100", "125", "125", "100", "125", "125", "125", "100", "125", "125", "125", "100", "100", "125"],
+    "Solder defects per 10,000 joints": [40, 77.5, 66.2, 62.9, 76.6, 76.1, 46.7, 45.9, 45.4, 71.5, 52.3, 44.1, 75.3, 43.7, 91, 72.7, 46.7, 45.7, 40, 65.2, 55.5, 84.4, 43.7, 57.2, 62.6, 52.8, 48.1, 43.3, 92.6, 48, 40.6, 62.4]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "The effect A is zero: it does not change the mean defects.",
+        "h1": "The effect A is not zero: it changes the mean defects."
+      },
+      "B": {
+        "h0": "The effect B is zero: it does not change the mean defects.",
+        "h1": "The effect B is not zero: it changes the mean defects."
+      },
+      "C": {
+        "h0": "The effect C is zero: it does not change the mean defects.",
+        "h1": "The effect C is not zero: it changes the mean defects."
+      },
+      "D": {
+        "h0": "The effect D is zero: it does not change the mean defects.",
+        "h1": "The effect D is not zero: it changes the mean defects."
+      },
+      "AB": {
+        "h0": "The effect AB + CDE is zero: it does not change the mean defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AB).",
+        "h1": "The effect AB + CDE is not zero: it changes the mean defects."
+      },
+      "AC": {
+        "h0": "The effect AC + BDE is zero: it does not change the mean defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AC).",
+        "h1": "The effect AC + BDE is not zero: it changes the mean defects."
+      },
+      "AD": {
+        "h0": "The effect AD + BCE is zero: it does not change the mean defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AD).",
+        "h1": "The effect AD + BCE is not zero: it changes the mean defects."
+      },
+      "BC": {
+        "h0": "The effect BC + ADE is zero: it does not change the mean defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, BC).",
+        "h1": "The effect BC + ADE is not zero: it changes the mean defects."
+      },
+      "BD": {
+        "h0": "The effect BD + ACE is zero: it does not change the mean defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, BD).",
+        "h1": "The effect BD + ACE is not zero: it changes the mean defects."
+      },
+      "CD": {
+        "h0": "The effect CD + ABE is zero: it does not change the mean defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, CD).",
+        "h1": "The effect CD + ABE is not zero: it changes the mean defects."
+      },
+      "DE": {
+        "h0": "The effect DE + ABC is zero: it does not change the mean defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, DE).",
+        "h1": "The effect DE + ABC is not zero: it changes the mean defects."
+      },
+      "CE": {
+        "h0": "The effect CE + ABD is zero: it does not change the mean defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, CE).",
+        "h1": "The effect CE + ABD is not zero: it changes the mean defects."
+      },
+      "BE": {
+        "h0": "The effect BE + ACD is zero: it does not change the mean defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, BE).",
+        "h1": "The effect BE + ACD is not zero: it changes the mean defects."
+      },
+      "AE": {
+        "h0": "The effect AE + BCD is zero: it does not change the mean defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AE).",
+        "h1": "The effect AE + BCD is not zero: it changes the mean defects."
+      },
+      "E": {
+        "h0": "The effect E is zero: it does not change the mean defects.",
+        "h1": "The effect E is not zero: it changes the mean defects."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "The effect A is zero: it does not change the median defects.",
+        "h1": "The effect A is not zero: it changes the median defects."
+      },
+      "B": {
+        "h0": "The effect B is zero: it does not change the median defects.",
+        "h1": "The effect B is not zero: it changes the median defects."
+      },
+      "C": {
+        "h0": "The effect C is zero: it does not change the median defects.",
+        "h1": "The effect C is not zero: it changes the median defects."
+      },
+      "D": {
+        "h0": "The effect D is zero: it does not change the median defects.",
+        "h1": "The effect D is not zero: it changes the median defects."
+      },
+      "AB": {
+        "h0": "The effect AB + CDE is zero: it does not change the median defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AB).",
+        "h1": "The effect AB + CDE is not zero: it changes the median defects."
+      },
+      "AC": {
+        "h0": "The effect AC + BDE is zero: it does not change the median defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AC).",
+        "h1": "The effect AC + BDE is not zero: it changes the median defects."
+      },
+      "AD": {
+        "h0": "The effect AD + BCE is zero: it does not change the median defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AD).",
+        "h1": "The effect AD + BCE is not zero: it changes the median defects."
+      },
+      "BC": {
+        "h0": "The effect BC + ADE is zero: it does not change the median defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, BC).",
+        "h1": "The effect BC + ADE is not zero: it changes the median defects."
+      },
+      "BD": {
+        "h0": "The effect BD + ACE is zero: it does not change the median defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, BD).",
+        "h1": "The effect BD + ACE is not zero: it changes the median defects."
+      },
+      "CD": {
+        "h0": "The effect CD + ABE is zero: it does not change the median defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, CD).",
+        "h1": "The effect CD + ABE is not zero: it changes the median defects."
+      },
+      "DE": {
+        "h0": "The effect DE + ABC is zero: it does not change the median defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, DE).",
+        "h1": "The effect DE + ABC is not zero: it changes the median defects."
+      },
+      "CE": {
+        "h0": "The effect CE + ABD is zero: it does not change the median defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, CE).",
+        "h1": "The effect CE + ABD is not zero: it changes the median defects."
+      },
+      "BE": {
+        "h0": "The effect BE + ACD is zero: it does not change the median defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, BE).",
+        "h1": "The effect BE + ACD is not zero: it changes the median defects."
+      },
+      "AE": {
+        "h0": "The effect AE + BCD is zero: it does not change the median defects (the aliased effects cannot be told apart, so a significant result is read as the lowest-order effect, AE).",
+        "h1": "The effect AE + BCD is not zero: it changes the median defects."
+      },
+      "E": {
+        "h0": "The effect E is zero: it does not change the median defects.",
+        "h1": "The effect E is not zero: it changes the median defects."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Factorial design (CRD)",
+    "test": "CRD ANOVA (F test)",
+    "p": [2.93825534964052e-11, 1.52236290475883e-08, 0.603718016173916, 9.05699975399791e-09, 0.907348125040909, 0.955603669591504, 6.92558238582218e-08, 0.536100771683649, 0.995961703267696, 0.472885396684889, 0.971738271771277, 0.116277096770757, 0.00289392952434627, 0.939488985433252, 4.49537571645092e-06],
+    "reject": true,
+    "assumptions_ok": true,
+    "failed": []
+  }
+}

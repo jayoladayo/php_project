@@ -1,0 +1,26 @@
+"Picker","Time slot","Slotting strategy","Picking device","Pick time per order line (s)"
+"Picker 5","06-08 h","S5 Dynamic re-slotting","AGV tote",28.62
+"Picker 3","08-10 h","S4 Golden zone","AGV tote",28.09
+"Picker 2","14-16 h","S1 Random (chaotic)","AGV tote",31.37
+"Picker 2","08-10 h","S3 Family grouping","Voice-guided tote",27.14
+"Picker 4","12-14 h","S2 ABC velocity","AGV tote",30.7
+"Picker 2","12-14 h","S5 Dynamic re-slotting","Pick-to-light",27.09
+"Picker 3","12-14 h","S1 Random (chaotic)","Voice-guided tote",32.58
+"Picker 1","08-10 h","S2 ABC velocity","Pick-to-light",23.81
+"Picker 5","12-14 h","S3 Family grouping","Manual cart",36.28
+"Picker 3","14-16 h","S2 ABC velocity","Manual cart",32.91
+"Picker 5","08-10 h","S1 Random (chaotic)","Two-tier cart",33.08
+"Picker 4","10-12 h","S1 Random (chaotic)","Pick-to-light",32.11
+"Picker 2","06-08 h","S2 ABC velocity","Two-tier cart",27.28
+"Picker 1","06-08 h","S1 Random (chaotic)","Manual cart",29.56
+"Picker 5","14-16 h","S4 Golden zone","Pick-to-light",29.87
+"Picker 1","10-12 h","S3 Family grouping","AGV tote",28.18
+"Picker 5","10-12 h","S2 ABC velocity","Voice-guided tote",29.59
+"Picker 3","10-12 h","S5 Dynamic re-slotting","Two-tier cart",28.76
+"Picker 4","08-10 h","S5 Dynamic re-slotting","Manual cart",31.04
+"Picker 4","14-16 h","S3 Family grouping","Two-tier cart",33.15
+"Picker 2","10-12 h","S4 Golden zone","Manual cart",28.71
+"Picker 4","06-08 h","S4 Golden zone","Voice-guided tote",26.63
+"Picker 3","06-08 h","S3 Family grouping","Pick-to-light",27.69
+"Picker 1","14-16 h","S5 Dynamic re-slotting","Voice-guided tote",26.05
+"Picker 1","12-14 h","S4 Golden zone","Two-tier cart",26.66

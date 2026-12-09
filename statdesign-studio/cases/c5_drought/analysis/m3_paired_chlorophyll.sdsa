@@ -1,0 +1,82 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-10 09:00",
+  "from": "case5_m3",
+  "note": "Pairing removes the plot-to-plot variation: the paired t-test and the signed-rank test agree that the deficit lowers chlorophyll by about four SPAD units.",
+  "page": "two",
+  "problem_id": "custom",
+  "title": "Drought trial: chlorophyll of the same plots under full and deficit irrigation (paired)",
+  "edited": false,
+  "meta": {
+    "title": "Drought trial: chlorophyll of the same plots under full and deficit irrigation (paired)",
+    "statement": "At flowering, the chlorophyll content (SPAD reading) of the drought-tolerant variety is measured on 12 plots under full irrigation and, after the deficit treatment, on the same 12 plots (24 readings in 12 pairs). The plots differ a lot among themselves, so the analysis must use the pairing. Test at α = 0.05 whether the deficit lowers the chlorophyll content, checking the normality of the 12 differences, and compare with the Wilcoxon signed-rank test.",
+    "parts": [],
+    "roles": {
+      "response": "Chlorophyll (SPAD)",
+      "treatment": "Irrigation",
+      "factorB": "",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "Plot",
+      "row": "",
+      "column": "",
+      "greek": ""
+    },
+    "labels": {
+      "response": "chlorophyll",
+      "unit": "SPAD",
+      "treatment": "irrigation",
+      "block": "plot"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Plot": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+    "Irrigation": ["Full irrigation", "Full irrigation", "Full irrigation", "Full irrigation", "Full irrigation", "Full irrigation", "Full irrigation", "Full irrigation", "Full irrigation", "Full irrigation", "Full irrigation", "Full irrigation", "Deficit (50 %)", "Deficit (50 %)", "Deficit (50 %)", "Deficit (50 %)", "Deficit (50 %)", "Deficit (50 %)", "Deficit (50 %)", "Deficit (50 %)", "Deficit (50 %)", "Deficit (50 %)", "Deficit (50 %)", "Deficit (50 %)"],
+    "Chlorophyll (SPAD)": [34.6, 44, 39.2, 44.1, 40.9, 36.1, 41.3, 39.9, 40, 41.4, 47.1, 32.6, 31, 39.8, 36.3, 35.7, 36.3, 32.9, 38.7, 37.8, 32.5, 39.5, 43, 24.9]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": "There is no difference in mean chlorophyll between Full irrigation and Deficit (50 %).",
+    "h1": "The mean chlorophyll differs between Full irrigation and Deficit (50 %).",
+    "hs0": "There is no difference in mean chlorophyll between Full irrigation and Deficit (50 %).",
+    "hs1": "The mean chlorophyll differs between Full irrigation and Deficit (50 %).",
+    "h0n": "There is no difference in median chlorophyll between Full irrigation and Deficit (50 %).",
+    "h1n": "The median chlorophyll differs between Full irrigation and Deficit (50 %).",
+    "hs0n": "There is no difference in median chlorophyll between Full irrigation and Deficit (50 %).",
+    "hs1n": "The median chlorophyll differs between Full irrigation and Deficit (50 %).",
+    "fh": null,
+    "fhn": null,
+    "test": "paired",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Two dependent (paired) samples",
+    "test": "Paired t-test",
+    "p": 3.07985144113994e-05,
+    "reject": true
+  }
+}

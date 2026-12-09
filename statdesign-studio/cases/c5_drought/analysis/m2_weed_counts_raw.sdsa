@@ -1,0 +1,85 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-10 09:00",
+  "from": "case5_m2_raw",
+  "note": "Equal variances fail for the raw counts: the standard deviation grows with the mean.",
+  "page": "crd",
+  "problem_id": "custom",
+  "title": "Drought trial: weed counts under five programmes (raw counts)",
+  "edited": false,
+  "meta": {
+    "title": "Drought trial: weed counts under five programmes (raw counts)",
+    "statement": "Weeds per square metre are counted in 30 plots under five weed-control programmes (control, pre-emergence only, post-emergence only, pre + post, mechanical weeding; six plots each, completely randomized). Counts are small integers whose spread grows with their mean. Analyse the raw counts at α = 0.05, check the assumptions, and compare the conclusion with the Kruskal-Wallis test.",
+    "parts": [],
+    "roles": {
+      "response": "Weeds per m2",
+      "treatment": "Weed programme",
+      "factorB": "",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "",
+      "column": "",
+      "greek": ""
+    },
+    "labels": {
+      "response": "weeds",
+      "unit": "per m2",
+      "treatment": "weed programme"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Weed programme": ["Pre-emergence only", "Control (no herbicide)", "Pre + post", "Pre-emergence only", "Post-emergence only", "Control (no herbicide)", "Pre-emergence only", "Control (no herbicide)", "Pre + post", "Pre + post", "Post-emergence only", "Mechanical weeding", "Control (no herbicide)", "Control (no herbicide)", "Pre + post", "Post-emergence only", "Pre-emergence only", "Mechanical weeding", "Control (no herbicide)", "Mechanical weeding", "Pre + post", "Post-emergence only", "Mechanical weeding", "Post-emergence only", "Mechanical weeding", "Pre + post", "Mechanical weeding", "Post-emergence only", "Pre-emergence only", "Pre-emergence only"],
+    "Plot": ["3", "1", "2", "6", "1", "2", "1", "6", "1", "5", "3", "1", "4", "5", "6", "2", "5", "4", "3", "3", "4", "4", "2", "5", "5", "3", "6", "6", "4", "2"],
+    "Weeds per m2": [30, 32, 9, 34, 13, 99, 41, 68, 8, 5, 10, 16, 48, 43, 8, 22, 20, 41, 23, 52, 10, 29, 21, 27, 19, 4, 24, 11, 16, 17]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": "The mean weeds is the same for all 5 weed programmes.",
+    "h1": "At least one weed programme has a different mean weeds.",
+    "hs0": "The mean weeds is the same for all 5 weed programmes.",
+    "hs1": "At least one weed programme has a different mean weeds.",
+    "h0n": "The median weeds is the same for all 5 weed programmes.",
+    "h1n": "At least one weed programme has a different median weeds.",
+    "hs0n": "The median weeds is the same for all 5 weed programmes.",
+    "hs1n": "At least one weed programme has a different median weeds.",
+    "fh": null,
+    "fhn": null,
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "k independent samples",
+    "test": "CRD ANOVA (F test)",
+    "p": 0.000557675473241678,
+    "reject": true,
+    "assumptions_ok": false,
+    "failed": "Normality",
+    "rank_test": "Kruskal-Wallis test",
+    "rank_p": 0.000610324201222851
+  }
+}

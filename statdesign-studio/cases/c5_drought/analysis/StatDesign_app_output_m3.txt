@@ -1,0 +1,8 @@
+StatDesign Studio output - Drought trial: chlorophyll of the same plots under full and deficit irrigation (paired)
+Layout: Two dependent (paired) samples. Test: Paired t-test. alpha = 0.05
+
+          Test  Statistic df  P-value              Estimate
+ Paired t-test t = 6.7686 11 < 0.0001 Mean difference = 4.4
+ 95% confidence interval
+        [2.9692, 5.8308]
+

@@ -1,0 +1,17 @@
+"Block","Cutting speed (m/min)","Feed (mm/rev)","Depth of cut (mm)","Flank wear VB (µm)"
+"Replicate 1 Day 1","180","0.10","0.5",93.4
+"Replicate 1 Day 2","180","0.10","1.0",90.7
+"Replicate 1 Day 1","240","0.10","1.0",127.5
+"Replicate 2 Day 1","180","0.10","0.5",84.3
+"Replicate 2 Day 2","180","0.10","1.0",97.9
+"Replicate 2 Day 1","240","0.20","0.5",165.4
+"Replicate 2 Day 2","240","0.10","0.5",111.2
+"Replicate 2 Day 1","180","0.20","1.0",109.1
+"Replicate 1 Day 2","240","0.10","0.5",108.2
+"Replicate 2 Day 2","240","0.20","1.0",171.3
+"Replicate 1 Day 2","180","0.20","0.5",88.2
+"Replicate 2 Day 1","240","0.10","1.0",121.1
+"Replicate 2 Day 2","180","0.20","0.5",101.6
+"Replicate 1 Day 1","240","0.20","0.5",164.2
+"Replicate 1 Day 1","180","0.20","1.0",103.2
+"Replicate 1 Day 2","240","0.20","1.0",170.8
