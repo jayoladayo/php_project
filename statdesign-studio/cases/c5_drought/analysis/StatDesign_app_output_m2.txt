@@ -1,0 +1,30 @@
+StatDesign Studio output - Drought trial: five weed programmes in a 5 x 5 Latin square
+Layout: Latin square. Test: LSD ANOVA (F test). alpha = 0.05
+
+ANOVA table
+                            Source df Sum of squares Mean square     F0
+       Weed programme (treatments)  4       5,092.66    1,273.17  193.4
+            Fertility strip (rows)  4        495.454     123.864 18.816
+ Distance from the canal (columns)  4         232.45     58.1126 8.8278
+                             Error 12        78.9952     6.58293       
+                             Total 24       5,899.56                   
+  P-value
+ < 0.0001
+ < 0.0001
+   0.0015
+         
+         
+
+Assumption checks on the residuals
+                              Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the Latin square model 25          0.976         0.7972
+ Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
+             0.8178               0.9773       0.8366 Normal
+                             Test  Statistic    df p-value   Result
+                    Breusch-Pagan BP = 15.31    12  0.2247 Constant
+ Levene, median (for information)  F = 0.155 4, 20  0.9585 Constant
+                            Test    Statistic df p-value      Result
+         Breusch-Godfrey (lag 1) LM = 0.02498  1  0.8744 Independent
+ Durbin-Watson (for information)   DW = 1.954  —  0.9747 Independent
+
+All assumptions hold: TRUE

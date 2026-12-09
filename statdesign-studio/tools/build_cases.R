@@ -97,8 +97,10 @@ set.seed(20261111)
 ln <- LETTERS[1:5]; mu <- c(99.8, 100.4, 98.7, 101.0, 97.6); sdv <- c(1.0, 1.1, 1.4, 1.2, 4.6)
 c4m2 <- data.frame(`Production line` = rep(paste("Line", ln), each = 10), Batch = rep(1:10, 5), `Potency (% of label claim)` = round(unlist(lapply(1:5, function(i) rnorm(10, mu[i], sdv[i]))), 1), check.names = FALSE)
 set.seed(20261112)
-mth <- c("Gravimetric", "Volumetric", "Serial dilution", "Automated liquid handler"); me <- c(100.0, 99.4, 98.1, 100.2); ae <- c(-1.2, 0.6, 1.3, -0.4, 0.9, -1.2)
-c4m3 <- do.call(rbind, lapply(1:6, function(a) data.frame(Analyst = paste("Analyst", a), `Preparation method` = mth, `Potency (% of label claim)` = round(me + ae[a] + rnorm(4, 0, 0.45), 2), check.names = FALSE)))
+sv <- c("Methanol", "Ethanol", "Acetonitrile"); tm <- c("10 min", "30 min")
+cellm <- rbind(c(98.4, 98.7), c(97.6, 97.3), c(98.0, 101.2))
+c4m3 <- do.call(rbind, lapply(1:3, function(i) do.call(rbind, lapply(1:2, function(j) data.frame(`Extraction solvent` = sv[i], `Sonication time` = tm[j],
+  `Recovery (% of label claim)` = round(cellm[i, j] + rnorm(4, 0, 0.55), 2), check.names = FALSE)))))
 # ---------- Case 5: drought trial (Statistics) ----------
 set.seed(20261113)
 va <- c("V1 Local landrace", "V2 Improved", "V3 Drought-tolerant"); ir <- c("Full irrigation", "Deficit (50 %)")
@@ -107,9 +109,11 @@ rows <- list(); for (b in 1:4) for (v in 1:3) for (i in 1:2) rows[[length(rows) 
   `Grain yield (t/ha)` = round(cell[v, i] + bg[b] + rnorm(1, 0, 0.28), 2), check.names = FALSE)
 c5m1 <- do.call(rbind, rows)
 set.seed(20261114)
-pg <- c("Control (no herbicide)", "Pre-emergence only", "Post-emergence only", "Pre + post", "Mechanical weeding"); mw <- c(48, 22, 18, 7, 30)
-cnt <- unlist(lapply(1:5, function(i) rnbinom(6, mu = mw[i], size = 6)))
-c5m2 <- data.frame(`Weed programme` = rep(pg, each = 6), Plot = rep(1:6, 5), `Weeds per m2` = cnt, `sqrt(weeds per m2 + 0.5)` = round(sqrt(cnt + 0.5), 3), check.names = FALSE)
+pg <- c("Control (no herbicide)", "Pre-emergence only", "Post-emergence only", "Pre + post", "Mechanical weeding"); mw <- c(62, 38, 33, 20, 45)
+sr <- paste("Strip", 1:5); dc <- paste("Distance", 1:5); re <- c(-6, -3, 0, 3, 6); ce <- c(5, 2, 0, -2, -5)
+g5 <- expand.grid(i = 0:4, j = 0:4); g5$L <- (g5$i + g5$j) %% 5
+c5m2 <- data.frame(`Fertility strip` = sr[g5$i + 1], `Distance from the canal` = dc[g5$j + 1], `Weed programme` = pg[g5$L + 1],
+  `Weed biomass (g/m2)` = round(mw[g5$L + 1] + re[g5$i + 1] + ce[g5$j + 1] + rnorm(25, 0, 2.4), 1), check.names = FALSE)
 set.seed(20261115)
 base <- rnorm(12, 41, 3.5); c5m3 <- data.frame(Plot = rep(1:12, 2), Irrigation = rep(ir, each = 12),
   `Chlorophyll (SPAD)` = round(c(base, base - 4.2 + rnorm(12, 0, 2.6)), 1), check.names = FALSE)
@@ -207,11 +211,11 @@ r <- sdsa(CS(id, "analysis", "m2_crd_five_lines.sdsa"), "crd", "case4_m2", "Pote
   list(response = "Potency (% of label claim)", treatment = "Production line"), list(response = "potency", unit = "% of label claim", treatment = "production line"), "welch",
   "Line E is far more variable than the others (and its mean is lower): equal variances fail, so the plain ANOVA is not trustworthy. The Welch ANOVA and the Kruskal-Wallis test are the proper tools.", c4m2[-2], ph = "tukey")
 OUT(id, "StatDesign_app_output_m2.txt", r)
-wcsv(c4m3, CS(id, "data", "m3_interlab_rcbd_24_assays.csv"))
-r <- sdsa(CS(id, "analysis", "m3_rcbd_analysts.sdsa"), "rcbd", "case4_m3", "Potency detective: four standard-preparation methods compared across six analysts",
-  "Four ways of preparing the reference standard (gravimetric, volumetric, serial dilution, automated liquid handler) are compared. Because analysts differ systematically, each of six analysts prepares and assays the same lot with every method once, in random order (24 assays; a randomized complete block design with the analyst as the block). The response is the measured potency (% of label claim). Test the methods at α = 0.05, quantify how much the analysts matter, and decide which methods are interchangeable.",
-  list(response = "Potency (% of label claim)", treatment = "Preparation method", block = "Analyst"), list(response = "potency", unit = "% of label claim", treatment = "preparation method", block = "analyst"), "anova",
-  "The analyst block accounts for most of the variation; after removing it the methods differ clearly, with serial dilution reading low.", c4m3[c("Preparation method", "Analyst", "Potency (% of label claim)")])
+wcsv(c4m3, CS(id, "data", "m3_extraction_factorial_24_assays.csv"))
+r <- sdsa(CS(id, "analysis", "m3_factorial_extraction.sdsa"), "fact", "case4_m3", "Potency detective: extraction solvent x sonication time",
+  "The recovery of the active ingredient from the tablet matrix is tested with three extraction solvents (methanol, ethanol, acetonitrile) and two sonication times (10 and 30 minutes), four assays per combination, run in random order (24 assays; a two-factor factorial in a completely randomized design). The response is the recovery (% of label claim). Test the solvent, the sonication time and their interaction at α = 0.05, and decide whether one setting can be recommended for every solvent.",
+  list(response = "Recovery (% of label claim)", treatment = "Extraction solvent", factorB = "Sonication time"), list(response = "recovery", unit = "% of label claim", treatment = "extraction solvent", factorB = "sonication time"), "anova",
+  "The interaction is the result: a longer sonication helps acetonitrile but not the other two solvents, so the best time depends on the solvent.", c4m3)
 OUT(id, "StatDesign_app_output_m3.txt", r)
 
 # ---- Case 5: drought (Statistics) ----
@@ -222,18 +226,12 @@ r <- sdsa(CS(id, "analysis", "m1_factorial_rcbd.sdsa"), "fact", "case5_m1", "Dro
   list(response = "Grain yield (t/ha)", treatment = "Variety", factorB = "Irrigation", block = "Block"), list(response = "grain yield", unit = "t/ha", treatment = "variety", factorB = "irrigation", block = "block"), "anova",
   "Every term is significant, and the interaction is the story: the improved variety wins under full irrigation, but the drought-tolerant variety loses far less under deficit.", c5m1)
 OUT(id, "StatDesign_app_output_m1.txt", r)
-wcsv(c5m2, CS(id, "data", "m2_weed_counts_30_plots.csv"))
-wc <- c5m2[c("Weed programme", "Plot", "Weeds per m2")]; ws <- c5m2[c("Weed programme", "Plot", "sqrt(weeds per m2 + 0.5)")]
-r <- sdsa(CS(id, "analysis", "m2_weed_counts_raw.sdsa"), "crd", "case5_m2_raw", "Drought trial: weed counts under five programmes (raw counts)",
-  "Weeds per square metre are counted in 30 plots under five weed-control programmes (control, pre-emergence only, post-emergence only, pre + post, mechanical weeding; six plots each, completely randomized). Counts are small integers whose spread grows with their mean. Analyse the raw counts at α = 0.05, check the assumptions, and compare the conclusion with the Kruskal-Wallis test.",
-  list(response = "Weeds per m2", treatment = "Weed programme"), list(response = "weeds", unit = "per m2", treatment = "weed programme"), "anova",
-  "Equal variances fail for the raw counts: the standard deviation grows with the mean.", wc)
-OUT(id, "StatDesign_app_output_m2_raw.txt", r)
-r <- sdsa(CS(id, "analysis", "m2_weed_counts_sqrt.sdsa"), "crd", "case5_m2_sqrt", "Drought trial: weed counts under five programmes (square-root transform)",
-  "The same 30 weed counts are transformed with the variance-stabilising square root, sqrt(count + 0.5), the classical choice for counts. Repeat the analysis at α = 0.05 on the transformed values, check the assumptions again, and say what changes.",
-  list(response = "sqrt(weeds per m2 + 0.5)", treatment = "Weed programme"), list(response = "square root of weeds", unit = "", treatment = "weed programme"), "anova",
-  "After the square-root transform the variances are stable and the ANOVA assumptions hold; the programmes differ.", ws)
-OUT(id, "StatDesign_app_output_m2_sqrt.txt", r)
+wcsv(c5m2, CS(id, "data", "m2_weed_latin_25_plots.csv"))
+r <- sdsa(CS(id, "analysis", "m2_latin_weed_programmes.sdsa"), "lsd", "case5_m2", "Drought trial: five weed programmes in a 5 x 5 Latin square",
+  "The field has a fertility gradient across it (five strips, the rows) and a moisture gradient with the distance from the irrigation canal (five distances, the columns). Five weed-control programmes (control, pre-emergence only, post-emergence only, pre + post, mechanical weeding) are laid out in a 5 × 5 Latin square, each programme once in every strip and at every distance (25 plots). The response is the weed dry biomass (g/m²), smaller is better. Analyse it at α = 0.05 as a Latin square and say which programmes differ.",
+  list(response = "Weed biomass (g/m2)", treatment = "Weed programme", row = "Fertility strip", column = "Distance from the canal"), list(response = "weed biomass", unit = "g/m2", treatment = "weed programme", row = "fertility strip", column = "distance from the canal"), "anova",
+  "Both gradients are removed from the error by the square, so the programme differences stand out clearly.", c5m2[c("Fertility strip", "Distance from the canal", "Weed programme", "Weed biomass (g/m2)")])
+OUT(id, "StatDesign_app_output_m2.txt", r)
 wcsv(c5m3, CS(id, "data", "m3_chlorophyll_paired_24_readings.csv"))
 r <- sdsa(CS(id, "analysis", "m3_paired_chlorophyll.sdsa"), "two", "case5_m3", "Drought trial: chlorophyll of the same plots under full and deficit irrigation (paired)",
   "At flowering, the chlorophyll content (SPAD reading) of the drought-tolerant variety is measured on 12 plots under full irrigation and, after the deficit treatment, on the same 12 plots (24 readings in 12 pairs). The plots differ a lot among themselves, so the analysis must use the pairing. Test at α = 0.05 whether the deficit lowers the chlorophyll content, checking the normality of the 12 differences, and compare with the Wilcoxon signed-rank test.",

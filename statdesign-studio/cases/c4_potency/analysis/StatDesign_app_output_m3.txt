@@ -1,23 +1,30 @@
-StatDesign Studio output - Potency detective: four standard-preparation methods compared across six analysts
-Layout: Randomized complete block design. Test: RCBD ANOVA (F test). alpha = 0.05
+StatDesign Studio output - Potency detective: extraction solvent x sonication time
+Layout: Factorial design (CRD). Test: CRD ANOVA (F test). alpha = 0.05
 
 ANOVA table
-                          Source df Sum of squares Mean square     F0  P-value
- Preparation method (treatments)  3        14.6872     4.89573  34.95 < 0.0001
-                Analyst (blocks)  5          33.12       6.624 47.288 < 0.0001
-                           Error 15        2.10115    0.140077                
-                           Total 23        49.9083                            
+                                    Source df Sum of squares Mean square     F0
+                    Extraction solvent (A)  2        26.8056     13.4028 60.551
+                       Sonication time (B)  1        1.76584     1.76584 7.9777
+ Extraction solvent × Sonication time (AB)  2        6.01218     3.00609 13.581
+                                     Error 18        3.98422    0.221346       
+                                     Total 23        38.5678                   
+  P-value
+ < 0.0001
+   0.0112
+   0.0003
+         
+         
 
 Assumption checks on the residuals
-                      Sample  n Shapiro-Wilk W Shapiro-Wilk p
- Residuals of the RCBD model 24         0.9616         0.4704
+                               Sample  n Shapiro-Wilk W Shapiro-Wilk p
+ Residuals of the factorial CRD model 24         0.9741         0.7680
  Anderson-Darling p Kolmogorov-Smirnov p Lilliefors p Result
-             0.5852               0.9453       0.8141 Normal
-                             Test  Statistic    df p-value   Result
-                    Breusch-Pagan BP = 12.75     8  0.1208 Constant
- Levene, median (for information) F = 0.4866 3, 20  0.6954 Constant
+             0.6902               0.9423       0.6812 Normal
+                                 Test  Statistic    df p-value       Result
+ Breusch-Pagan (on the fitted values) BP = 0.898     1  0.3433     Constant
+     Levene, median (for information)  F = 3.393 5, 18  0.0247 Not constant
                             Test   Statistic df p-value      Result
-         Breusch-Godfrey (lag 1) LM = 0.4683  1  0.4938 Independent
- Durbin-Watson (for information)  DW = 1.733  —  0.4626 Independent
+         Breusch-Godfrey (lag 1) LM = 0.0773  1  0.7810 Independent
+ Durbin-Watson (for information)  DW = 1.874  —  0.7003 Independent
 
 All assumptions hold: TRUE

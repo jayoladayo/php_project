@@ -1,0 +1,110 @@
+{
+  "app": "StatDesign Studio",
+  "kind": "analysis",
+  "version": 1,
+  "saved": "2026-12-10 09:00",
+  "from": "case4_m3",
+  "note": "The interaction is the result: a longer sonication helps acetonitrile but not the other two solvents, so the best time depends on the solvent.",
+  "page": "fact",
+  "problem_id": "custom",
+  "title": "Potency detective: extraction solvent x sonication time",
+  "edited": false,
+  "meta": {
+    "title": "Potency detective: extraction solvent x sonication time",
+    "statement": "The recovery of the active ingredient from the tablet matrix is tested with three extraction solvents (methanol, ethanol, acetonitrile) and two sonication times (10 and 30 minutes), four assays per combination, run in random order (24 assays; a two-factor factorial in a completely randomized design). The response is the recovery (% of label claim). Test the solvent, the sonication time and their interaction at α = 0.05, and decide whether one setting can be recommended for every solvent.",
+    "parts": [],
+    "roles": {
+      "response": "Recovery (% of label claim)",
+      "treatment": "Extraction solvent",
+      "factorB": "Sonication time",
+      "factorC": "",
+      "factorD": "",
+      "factorE": "",
+      "block": "",
+      "row": "",
+      "column": "",
+      "greek": ""
+    },
+    "labels": {
+      "response": "recovery",
+      "unit": "% of label claim",
+      "treatment": "extraction solvent",
+      "factorB": "sonication time"
+    },
+    "settings": {
+      "alpha": 0.05,
+      "alt": "two.sided"
+    },
+    "target": "mean",
+    "control": null,
+    "9": null,
+    "10": null,
+    "11": null,
+    "random_wp": false
+  },
+  "data": {
+    "Extraction solvent": ["Ethanol", "Acetonitrile", "Methanol", "Acetonitrile", "Ethanol", "Acetonitrile", "Methanol", "Acetonitrile", "Ethanol", "Ethanol", "Ethanol", "Methanol", "Methanol", "Methanol", "Ethanol", "Methanol", "Ethanol", "Methanol", "Acetonitrile", "Acetonitrile", "Acetonitrile", "Methanol", "Acetonitrile", "Ethanol"],
+    "Sonication time": ["30 min", "10 min", "30 min", "10 min", "30 min", "30 min", "30 min", "10 min", "10 min", "30 min", "30 min", "10 min", "10 min", "30 min", "10 min", "10 min", "10 min", "30 min", "30 min", "30 min", "30 min", "10 min", "10 min", "10 min"],
+    "Recovery (% of label claim)": [96.99, 98.53, 99.04, 98.95, 96.82, 100.84, 98.91, 99.5, 97.39, 96.85, 96.87, 98.74, 97.98, 98.56, 97.32, 99.57, 97.08, 98.43, 101.12, 100.27, 100.34, 97.91, 97.96, 97.6]
+  },
+  "state": {
+    "s": {
+      "alpha": 0.05,
+      "alt": "two.sided",
+      "value": 0,
+      "var_mode": "auto",
+      "var_test": "levene",
+      "family": "auto",
+      "posthoc": "tukey"
+    },
+    "h0": null,
+    "h1": null,
+    "hs0": null,
+    "hs1": null,
+    "h0n": null,
+    "h1n": null,
+    "hs0n": null,
+    "hs1n": null,
+    "fh": {
+      "A": {
+        "h0": "Extraction solvent has no effect: the mean recovery is the same at every level of extraction solvent (Ethanol, Acetonitrile, Methanol).",
+        "h1": "Extraction solvent affects the mean recovery: at least one level of extraction solvent gives a different mean."
+      },
+      "B": {
+        "h0": "Sonication time has no effect: the mean recovery is the same at every level of sonication time (30 min, 10 min).",
+        "h1": "Sonication time affects the mean recovery: at least one level of sonication time gives a different mean."
+      },
+      "AB": {
+        "h0": "There is no interaction between extraction solvent and sonication time: the effect of extraction solvent on the mean recovery is the same at every level of sonication time.",
+        "h1": "Extraction solvent and sonication time interact: the effect of extraction solvent on the mean recovery depends on the level of sonication time."
+      }
+    },
+    "fhn": {
+      "A": {
+        "h0": "Extraction solvent has no effect: the median recovery is the same at every level of extraction solvent (Ethanol, Acetonitrile, Methanol).",
+        "h1": "Extraction solvent affects the median recovery: at least one level of extraction solvent gives a different median."
+      },
+      "B": {
+        "h0": "Sonication time has no effect: the median recovery is the same at every level of sonication time (30 min, 10 min).",
+        "h1": "Sonication time affects the median recovery: at least one level of sonication time gives a different median."
+      },
+      "AB": {
+        "h0": "There is no interaction between extraction solvent and sonication time: the effect of extraction solvent on the median recovery is the same at every level of sonication time.",
+        "h1": "Extraction solvent and sonication time interact: the effect of extraction solvent on the median recovery depends on the level of sonication time."
+      }
+    },
+    "test": "anova",
+    "test_user": false,
+    "ph": "tukey",
+    "step": 5,
+    "seen": 5
+  },
+  "summary": {
+    "layout": "Factorial design (CRD)",
+    "test": "CRD ANOVA (F test)",
+    "p": [1.0172671279689e-08, 0.011231026349734, 0.000253806110399649],
+    "reject": true,
+    "assumptions_ok": true,
+    "failed": []
+  }
+}
