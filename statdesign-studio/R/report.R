@@ -57,7 +57,6 @@ pin_observers <- function(input, session, store, items, src) {
     if (!length(it)) { showNotification("Run the analysis first.", type = "warning"); return() }
     showModal(modalDialog(
       title = "Pin to report", easyClose = TRUE,
-      p(class = "small", "Choose what to add to your report. Pinned items keep these numbers even if you run the analysis again."),
       div(class = "pinpick", checkboxGroupInput(ns("pin_pick"), NULL, choices = setNames(names(it), vapply(it, `[[`, "", "label")),
                                                 selected = names(it)[vapply(it, function(x) isTRUE(x$default), TRUE)])),
       footer = tagList(modalButton("Cancel"), btn(ns("pin_ok"), "Pin selected", "pin", "bp"))))
@@ -369,7 +368,7 @@ report_xlsx <- function(pins, file) {
 report_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    page_head("Report",
+    page_head("Report", NULL,
               div(class = "hrow", btn(ns("preview"), "Preview", "eye", size = "bsm"),
                   downloadButton(ns("dl_top"), label = tagList(icon("download", 14), "Export"), icon = NULL, class = "btn-k bp bsm"))),
     div(class = "split rep",
@@ -451,8 +450,7 @@ report_server <- function(id, store, lang = NULL) {
 
     preview_html <- reactive({
       ps <- pins()
-      if (!length(ps)) return(div(class = "rpaper empty-paper", div(class = "empty", icon("file", 30), h3(class = "ct", "Your report appears here"),
-        p(class = "small", "Run an analysis, press Pin to report, and the tables, charts and interpretation you choose are laid out here."))))
+      if (!length(ps)) return(div(class = "rpaper empty-paper", div(class = "empty", icon("file", 30), h3(class = "ct", "Your report appears here"))))
       div(class = "rpaper", tags$style(HTML(REPORT_CSS)), HTML(report_html_body(ps, srcs(), opts())))
     })
     output$preview_body <- renderUI(preview_html())

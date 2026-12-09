@@ -21,7 +21,7 @@ papers_ui <- function(id) {
   tabsetPanel(id = ns("views"), type = "hidden", selected = "list",
     # ---------- The list of papers ----------
     tabPanelBody("list",
-      page_head("Paper Replications",
+      page_head("Paper Replications", NULL,
                 tags$a(class = "btn-k bs bsm", href = "paperfiles/StatDesign_26_papers_all_datasets.sdproj", download = "StatDesign_26_papers_all_datasets.sdproj",
                        `data-tip` = "The project file of the replication pack", icon("download", 15), "Project file"),
                 btn(ns("load_all"), "Load all datasets", "database", "bp", "bsm")),

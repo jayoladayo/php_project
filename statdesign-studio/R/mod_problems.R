@@ -127,7 +127,7 @@ problems_ui <- function(id, mode = NULL) {
   tabsetPanel(id = ns("views"), type = "hidden", selected = if (is.null(md)) "list" else "edit",
     # ---------- Problem list ----------
     tabPanelBody("list", if (is.null(md)) tagList(
-      page_head("Problem Sets",
+      page_head("Problem Sets", NULL,
                 btn(ns("new_custom"), "Create custom problem", "plus", "bp", "bsm")),
       uiOutput(ns("resume")),
       kcard(class = "ps-toolbar", div(class = "hrow", style = "align-items:center",
@@ -156,7 +156,7 @@ problems_ui <- function(id, mode = NULL) {
                   tabPanelBody("13", uiOutput(ns("s13"))), tabPanelBody("14", uiOutput(ns("s14"))))),
     # ---------- Custom problem editor ----------
     tabPanelBody("edit",
-      if (is.null(md)) page_head("Custom problem",
+      if (is.null(md)) page_head("Custom problem", NULL,
                 btn(ns("edit_back"), "Back to problems", "arrowl", "bs", "bsm"))
       else page_head(md$title),
       div(class = "split wide",
@@ -253,10 +253,9 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
     # ---------- List ----------
     output$cat_blurb <- renderUI({
       k <- input$cat %||% "ch2"
-      if (k == "custom") return(p(class = "small", style = "margin:12px 0 0", "Write or paste your own problem, enter or upload the data, and work through the same steps."))
+      if (k == "custom") return(NULL)
       ch <- PS_CHAPTERS[[k]]
-      div(style = "margin-top:12px", h3(class = "ct", ch$title), p(class = "small", style = "margin:4px 0 0",
-          paste(ch$blurb, "Filter by problem type, test type, post-hoc and (for factorial designs) replication, and choose how the problems are grouped. Click a heading to collapse it.")))
+      h3(class = "ct", style = "margin-top:12px", ch$title)
     })
     # The filter choices list only what the chapter holds.
     observeEvent(input$cat, {
@@ -590,11 +589,9 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
         # the worked solution is offered only to a student who has been through the steps, not one who jumped to the last dot
         went <- all(2:6 %in% as.integer(cur$visited))
         tagList(
-          if (end && !went) div(class = "ps-export lock", div(class = "ps-export-t", icon("check", 14, 2.6), "End of the analysis"),
-                                p(class = "small", "The worked solution (PDF) and the R script appear here once you have been through every step, from the hypotheses to the decision.")),
+          if (end && !went) div(class = "ps-export lock", div(class = "ps-export-t", icon("check", 14, 2.6), "End of the analysis")),
           if (end && went) div(class = "ps-export",
                        div(class = "ps-export-t", icon("check", 14, 2.6), "End of the analysis"),
-                       p(class = "small", "Keep your work: the worked solution as a PDF, or an R script you can run to check the numbers yourself."),
                        div(class = "hrow", style = "gap:10px;flex-wrap:wrap",
                            downloadButton(ns(paste0("dl_solution_", n)), label = tagList(icon("download", 15), "Download solution (PDF)"), icon = NULL, class = "btn-k bp"),
                            downloadButton(ns(paste0("dl_script_", n)), label = tagList(icon("code", 15), "R script"), icon = NULL, class = "btn-k bs"))),
@@ -606,7 +603,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
     step_card <- function(n, sub, ...) {
       kcard(class = "ps-step",
             div(class = "ps-step-head", div(class = paste("ps-stepn", if (n >= 9) "np"), ps_step_num(n)),
-                div(h2(class = "ct", sname(n)), p(class = "sub", sub))),
+                div(h2(class = "ct", sname(n)))),
             div(class = "ps-step-body", ...), uiOutput(ns(paste0("nav", n))))
     }
     tbl <- function(df) if (!is.null(df) && nrow(df)) div(class = "tscroll", html_table(df))
@@ -634,8 +631,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
                     if (!identical(m$id, "custom")) btn(ns("edit_this"), "Copy to Custom Problem", "copy", "bs", "bsm"))),
                 if (isTRUE(m$edited)) note(kind = "w", ic = "edit", "You are working with edited data: every step uses your values, not the printed ones. Press Reset data to go back to the printed values."),
                 div(class = "tscroll ps-data", html_table(m$display)),
-                p(class = "small", style = "margin:0", sprintf("%d observations, as printed in the problem%s.", sum(!is.na(m$data[[m$roles$response]])),
-                                                            if (any(is.na(m$data[[m$roles$response]]))) " (a cell marked missing is estimated in step 5)" else "")))))
+                p(class = "small", style = "margin:0", sprintf("%d observations", sum(!is.na(m$data[[m$roles$response]])))))))
     })
     output$dl_data <- downloadHandler(filename = function() sprintf("problem_%s.csv", gsub("[^A-Za-z0-9]+", "_", cur$meta$id)),
                                       content = function(file) utils::write.csv(cur$meta$data, file, row.names = FALSE))

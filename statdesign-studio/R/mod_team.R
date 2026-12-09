@@ -34,7 +34,7 @@ aims_card <- function() kcard(class = "tm-aims",
 
 team_ui <- function() {
   tagList(
-    page_head("About the team",
+    page_head("About the team", NULL,
               tags$button(class = "btn-k bs bsm", onclick = nav_js("home"), icon("arrowl", 15), "Back to Home")),
     kcard(class = "tm-intro",
           div(class = "tm-intro-row",

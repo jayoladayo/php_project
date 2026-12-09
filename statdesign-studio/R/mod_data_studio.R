@@ -10,9 +10,7 @@ no_numbro_locales <- function(x) {
 data_studio_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    page_head("Data Studio",
-              tags$button(class = "btn-k bs bsm", onclick = sprintf("Shiny.setInputValue('%s', 'examples', {priority: 'event'})", ns("tab")),
-                          icon("flask", 15), "Load a class example")),
+    page_head("Data Studio"),
     uiOutput(ns("tabbar")),
     tabsetPanel(
       id = ns("tabs"), type = "hidden",
@@ -39,15 +37,13 @@ upload_tab_ui <- function(ns) {
           div(class = "dropzone", id = ns("dz"),
               ico_box("upload", "ig", 20),
               div(class = "dz-txt",
-                  div(class = "dz-t", "Drop an Excel or CSV file here, or browse"),
-                  div(class = "small", ".xlsx, .xls, .csv, .txt · up to 50 MB · delimiter and decimal mark detected automatically")),
+                  div(class = "dz-t", "Drop an Excel or CSV file here, or browse")),
               fileInput(ns("file"), NULL, accept = c(".xlsx", ".xls", ".csv", ".txt", ".tsv"),
                         buttonLabel = "Browse files", placeholder = NULL)),
           uiOutput(ns("fileinfo")),
           uiOutput(ns("sheetpick")),
           uiOutput(ns("upload_actions"))),
       div(class = "col",
-          uiOutput(ns("upload_help")),
           uiOutput(ns("preview"))))
 }
 
@@ -59,8 +55,7 @@ edit_tab_ui <- function(ns) {
 paste_tab_ui <- function(ns) {
   div(class = "split", style = "margin-top:20px",
       kcard(div(class = "col", style = "gap:14px",
-                div(h2(class = "ct", "Paste cells from Excel or Google Sheets"),
-                    p(class = "small", "Select the block in your spreadsheet including the header row, copy it, and paste it below.")),
+                div(h2(class = "ct", "Paste cells from Excel or Google Sheets")),
                 textAreaInput(ns("paste_txt"), NULL, rows = 12, width = "100%",
                               placeholder = "Farm\tFertilizer\tYield\n1\t1\t50\n1\t2\t48"),
                 checkboxInput(ns("paste_header"), "The first row contains column names", TRUE))),
@@ -93,11 +88,9 @@ open_tab_ui <- function(ns) {
   div(class = "split", style = "margin-top:20px",
       kcard(div(class = "col", style = "gap:14px",
                 h2(class = "ct", "Open a saved project"),
-                p(class = "small", style = "margin:0", "Projects are saved with the Save project button at the top. They hold your datasets, column types, names, labels and analysis settings."),
                 div(class = "dropzone",
                     ico_box("save", "ig", 20),
-                    div(class = "dz-txt", div(class = "dz-t", "Choose a .sdproj file"),
-                        div(class = "small", "Opening a project adds its datasets to the ones you already have.")),
+                    div(class = "dz-txt", div(class = "dz-t", "Choose a .sdproj file")),
                     fileInput(ns("proj_file"), NULL, accept = c(".sdproj", ".json"), buttonLabel = "Browse files", placeholder = NULL)))),
       kcard(div(class = "col", style = "gap:10px",
                 h3(class = "ct", "Your datasets in this session"),
@@ -114,17 +107,6 @@ data_studio_server <- function(id, store, goto, open_project) {
     })
     observeEvent(store$ds_tab, { if (!is.null(store$ds_tab)) { tab(store$ds_tab); updateTabsetPanel(session, "tabs", selected = store$ds_tab); store$ds_tab <- NULL } })
 
-    # Before any data are in, say what to do and give a one-click way to try the app.
-    output$upload_help <- renderUI({
-      if (length(store$datasets)) return(NULL)
-      go <- function(k) sprintf("Shiny.setInputValue('%s', '%s', {priority: 'event'})", ns("tab"), k)
-      kcard(class = "ds-start", div(class = "hrow", ico_box("spark", "io", 20), div(h2(class = "ct", "No data yet? Start here"), span(class = "small", "Your data stay in this session and are shared by every analysis."))),
-            div(class = "ds-opts",
-                tags$button(class = "ds-opt", onclick = go("examples"), icon("flask", 18), div(tags$b("Try a class example"), span("One click loads a real dataset from the course."))),
-                tags$button(class = "ds-opt", onclick = go("paste"), icon("copy", 18), div(tags$b("Paste from Excel"), span("Copy the cells, including the header row."))),
-                tags$button(class = "ds-opt", onclick = go("edit"), icon("edit", 18), div(tags$b("Type the values"), span("A small table you fill in by hand.")))),
-            p(class = "small", style = "margin:12px 0 0", "After that, pick an analysis in the menu. It reads your columns and walks you through the 5 steps."))
-    })
     output$tabbar <- renderUI({
       div(class = "ktabs", lapply(DS_TABS, function(t)
         tags$button(class = paste("ktab", if (tab() == t$key) "on"),
@@ -190,7 +172,6 @@ data_studio_server <- function(id, store, goto, open_project) {
       kcard(div(class = "col", style = "gap:16px",
                 if (length(sh)) div(
                   h2(class = "ct", "Which sheet should we use?"),
-                  p(class = "small", sprintf("We found %d sheet%s in this workbook. Pick the one that holds your measurements.", length(sh), if (length(sh) > 1) "s" else "")),
                   div(class = "optcards", radioButtons(ns("sheet"), NULL, selected = sel,
                     choiceNames = lapply(sh, function(s) tagList(
                       span(span(class = "oc-t", s$name),
@@ -198,7 +179,7 @@ data_studio_server <- function(id, store, goto, open_project) {
                            span(class = "oc-p", pill(s$status, switch(s$status, Ready = "pass", Empty = "neu", "warn"))))
                     )),
                     choiceValues = vapply(sh, `[[`, "", "name")))
-                ) else div(h2(class = "ct", "Read options"), p(class = "small", "Adjust these if the preview does not look right.")),
+                ) else div(h2(class = "ct", "Read options")),
                 div(class = "grid g3",
                     selectInput(ns("header"), "Header row", c("Row 1 contains column names" = "yes", "No header row" = "no"), isolate(input$header) %||% "yes"),
                     numericInput(ns("skip"), "Skip rows at top", isolate(input$skip) %||% 0, min = 0, max = 100, step = 1),
@@ -253,8 +234,7 @@ data_studio_server <- function(id, store, goto, open_project) {
     })
     output$paste_preview <- renderUI({
       d <- pasted()
-      if (is.null(d)) return(kcard(div(class = "empty", ico_box("copy", "ip", 24), h3(class = "ct", "Nothing pasted yet"),
-                                        p(class = "small", "A preview of your table appears here."))))
+      if (is.null(d)) return(kcard(div(class = "empty", ico_box("copy", "ip", 24), h3(class = "ct", "Nothing pasted yet"))))
       if (inherits(d, "readerr")) return(kcard(note(kind = "e", ic = "alert", d$msg)))
       kcard(div(class = "col", style = "gap:12px",
                 div(class = "hrow", h2(class = "ct", "Preview"), span(class = "small ml", sprintf("%d rows · %d columns", nrow(d), ncol(d)))),
@@ -298,7 +278,6 @@ data_studio_server <- function(id, store, goto, open_project) {
       if (!length(dss)) {
         return(kcard(div(class = "empty", ico_box("edit", "ig", 24),
                          h2(class = "ct", "Start a new table"),
-                         p(class = "sub", style = "max-width:480px", "Type your data straight into a grid. You can also upload a file, paste from Excel, or load a class example."),
                          div(class = "hrow", style = "justify-content:center",
                              btn(ns("new_blank"), "New blank table", "plus", "bp"),
                              tags$button(class = "btn-k bs", onclick = sprintf("Shiny.setInputValue('%s', 'examples', {priority: 'event'})", ns("tab")), icon("flask", 15), "Class examples")))))
@@ -318,8 +297,7 @@ data_studio_server <- function(id, store, goto, open_project) {
                             downloadButton(ns("dl_xlsx"), label = tagList(icon("download", 14), "Excel"), icon = NULL, class = "btn-k bs bsm"),
                             downloadButton(ns("dl_csv"), label = tagList(icon("download", 14), "CSV"), icon = NULL, class = "btn-k bs bsm"),
                             btn(ns("del_ds"), "Remove", "x", "bdel", "bsm"))),
-                    div(class = "gridbox", no_numbro_locales(rhandsontable::rHandsontableOutput(ns("grid")))),
-                    p(class = "small", style = "margin:0", "Tip: copy a block of cells in Excel and press Ctrl V in the grid. Right-click the grid to insert or remove rows."))),
+                    div(class = "gridbox", no_numbro_locales(rhandsontable::rHandsontableOutput(ns("grid")))))),
           div(class = "col", uiOutput(ns("health")), uiOutput(ns("types")), uiOutput(ns("notes"))))
     })
 
@@ -483,7 +461,6 @@ data_studio_server <- function(id, store, goto, open_project) {
     output$types <- renderUI({
       col_key(); ds <- isolate(cur()); req(ds)
       kcard(h2(class = "ct", "Column types"),
-            p(class = "small", "Numbers are measurements. Categories are groups, even when they are stored as codes like 1, 2, 3."),
             lapply(seq_along(ds$data), function(j) {
               nm <- names(ds$data)[j]
               div(class = "kv-row", style = "align-items:center", span(nm),

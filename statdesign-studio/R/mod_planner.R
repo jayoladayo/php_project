@@ -110,8 +110,7 @@ planner_ui <- function(id) {
                           downloadButton(ns("dl_map"), label = tagList(icon("download", 14), "Field map (PDF)"), icon = NULL, class = "btn-k bs bsm"),
                           downloadButton(ns("dl_sheet"), label = tagList(icon("sheet", 14), "Data sheet (Excel)"), icon = NULL, class = "btn-k bp bsm"))),
                   div(class = "plan-wrap", uiOutput(ns("grid")), uiOutput(ns("legend")))),
-            kcard(div(class = "hrow", style = "flex-wrap:wrap", h2(class = "ct", "Data collection sheet preview"),
-                      span(class = "small ml", "Fill in the response column, then upload the sheet in Data Studio")),
+            kcard(div(class = "hrow", style = "flex-wrap:wrap", h2(class = "ct", "Data collection sheet preview")),
                   div(class = "tscroll", style = "margin-top:10px", uiOutput(ns("sheet"))))))
   )
 }
@@ -253,8 +252,7 @@ planner_server <- function(id) {
         tags$table(class = "kt",
           tags$thead(tags$tr(lapply(seq_along(show), function(j) tags$th(class = if (j == resp) "resp", names(show)[j])))),
           tags$tbody(lapply(seq_len(nrow(show)), function(i) tags$tr(lapply(seq_along(show), function(j)
-            tags$td(class = if (j == resp) "resp", if (j == resp) "" else as.character(show[[j]][i]))))))),
-        if (n > 6) p(class = "small", style = "margin:8px 0 0", sprintf("Showing 6 of %d plots. The Excel file has them all.", n)))
+            tags$td(class = if (j == resp) "resp", if (j == resp) "" else as.character(show[[j]][i]))))))))
     })
 
     output$power <- renderUI({
@@ -280,7 +278,7 @@ planner_server <- function(id) {
     output$power_out <- renderUI({
       c <- cfg(); delta <- input$pw_delta; sd <- input$pw_sd
       if (is.null(delta) || is.null(sd) || is.na(delta) || is.na(sd) || sd <= 0 || delta <= 0)
-        return(p(class = "small", style = "margin:0", "Enter a difference and an SD (from a pilot study or past data) to estimate the power at α = 0.05."))
+        return(NULL)
       dfe <- plan_error_df(c$design, c$t, c$reps, c$nblocks)
       n_per <- switch(c$design, CRD = c$reps, RCBD = c$nblocks, c$t)
       pw <- plan_power(c$design, c$t, n_per, dfe, delta, sd)

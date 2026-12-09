@@ -167,6 +167,7 @@ The problem sheets supplied are Montgomery Chapter 2 (Simple Comparative Experim
 ## What is new in stage 25: a quieter interface
 - **Home is a launcher:** the hero (two buttons, the 5 steps by name) and three groups of tiles (Start, Designs, Tests), each an icon and a name. The long cards, chips, banners, dataset list, class examples and project sections were removed: the same content lives in Data Studio (class examples), About the team and the sidebar.
 - **Page headers lost their taglines** (Data Studio, Problem Sets, Paper Replications, Learn, Planner, Report, About the team, Test Advisor, the design pages and the custom-problem editor), and the design set-up pages lost their helper lines and the "You will be guided through" strip. The Case Lab cards lost the tagline and the design route; the passport and badges captions were cut.
+- **Second pass:** the step descriptions under each of the 14 step titles, the chapter blurbs, the export helper lines, the Data Studio helper lines and its duplicate start card and header button, and the Planner and Report helper lines were removed. The statistical explanations inside the steps (what a test shows, how to read a plot) stay: they are the teaching content.
 - Dead code removed: the home dataset list and class-example handlers, the two home banners, the team home card and the step strip/list helpers. Arabic strings follow the new labels.
 
 ## What is new in stage 24: the Case Lab
