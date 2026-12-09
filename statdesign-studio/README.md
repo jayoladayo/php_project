@@ -289,3 +289,4 @@ Open `deploy.R` in RStudio, paste your account name, token and secret from shiny
 - `www/app.css`, `www/app.js`: styling and small browser helpers.
 
 - Third pass: Test Advisor (question subtitles, option descriptions, hints, tip), Paper Replications (step subtitles, group and design blurbs, tile subtext), Problem Sets (group blurbs) and Descriptive statistics empty states no longer carry helper text.
+- Fourth pass: analysis steps lose their how-to-read paragraphs (effect definitions, plot guides, share/edit instructions, factor-pick hints, calculation captions, empty-result prompts). Interpretations of results, warnings and decisions stay.

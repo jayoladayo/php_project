@@ -704,7 +704,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
       div(class = "ps-kv",
           div(class = "kv-row", span("α (Type I error)"), span(format(a))),
           div(class = "kv-row", span("Confidence level for intervals, 1 − α"), span(sprintf("%g%%", 100 * (1 - a)))),
-          p(class = "small", style = "margin:8px 0 0", sprintf("If H0 is true, a test at α = %s wrongly rejects it %g%% of the time. A smaller α makes rejecting harder.", format(a), 100 * a)))
+          NULL)
     })
 
     # ---------- Step 4: information available ----------
@@ -734,8 +734,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
           span(class = "ps-chipstep", paste("5 ·", pname(kind, test))), icon("arrowr", 14), span(class = "ps-chipstep", "6 · Decision"), icon("arrowr", 14),
           span(class = "ps-chipstep alt", "7 · Post-hoc (only if H0 is rejected)"), icon("arrowr", 14), span(class = "ps-chipstep", "8 · Assumption checks"), icon("arrowr", 14),
           span(class = "ps-chipstep np", sprintf("Non-parametric restart: %s (only if an assumption fails)", ps_np_name(kind)))),
-      p(class = "small", style = "margin:8px 0 0", sprintf("If every assumption holds, the %s result is the answer. If any fails, the process starts again for the non-parametric test: hypotheses about medians (η), α, information, the %s, its decision and post-hoc.",
-                                                     pname_lc(kind, test), ps_np_name(kind))))
+      NULL)
     # ---------- Which effects go into the error (2^k, one observation per combination) ----------
     output$pool_ui <- renderUI({
       req(cur$key, isTRUE(cur$st$cpool)); st <- cur$st; ce <- ps_fact_contrasts(st, cur$meta)
@@ -770,7 +769,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
         eff2k <- if (ps_fact_2level(cur$st)) {
           ce <- ps_fact_contrasts(cur$st, m)
           div(class = "col", style = "gap:8px", h3(class = "ct", sprintf("Effect estimates of the 2%s design", c("²", "³", "⁴", "⁵")[min(max(nf - 1, 1), 4)])),
-              p(class = "small", style = "margin:0", "Each effect is the average response at the high level minus the average at the low level (for an interaction, the same contrast of the product of the coded levels, −1 and +1). The sum of squares of an effect is N × (effect/2)², and the % contribution is its share of the total of all effects."),
+              NULL,
               tbl({ x <- data.frame(Effect = ps_effname(ce$label, ce$code), `Effect estimate` = ps_fmt(ce$effect, 5), `Sum of squares` = ps_fmt(ce$ss, 6), `% contribution` = sprintf("%.2f", ce$pct), check.names = FALSE)
                     if (isTRUE(cur$st$split)) x <- cbind(x[1], Stratum = ifelse(ce$code %in% ps_split_strata_codes(cur$st)$sp, "Subplot", "Whole plot"), x[-1])
                     x }),
@@ -782,13 +781,13 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
         }
         return(tagList(facts, data_block(m, "The data"),
           div(class = "col", style = "gap:8px", h3(class = "ct", "Plots of the data"),
-              p(class = "small", style = "margin:0", "Look at the data before testing: the main-effects plot shows how the mean response changes with each factor, the interaction plots show whether the effect of one factor depends on the level of another (non-parallel lines), and the boxplots show the spread of every treatment combination."),
+              NULL,
               if (nf >= 4) tagList(pl2[[1]], pl2[[2]]) else div(class = "grid g2", style = "align-items:start", pl2[[1]], pl2[[2]]),
               plot_box("pl_fbox", "Boxplots by treatment combination", 280)),
           eff2k, plan_ui(kind, info()$suggest)))
       }
       box4 <- div(class = "col", style = "gap:8px", h3(class = "ct", "Plot of the data"),
-                  p(class = "small", style = "margin:0", "As in the lecture, look at the data before testing: the boxplot of the response for each treatment shows the centre and the spread. Diamond: the mean."),
+                  NULL,
                   plot_box("pl_box4", "Boxplot of the response by treatment", 280))
       if (kind %in% PS_BLOCK_KINDS) return(tagList(facts, data_block(m, "The data"), box4, plan_ui(kind, info()$suggest)))
       norm_card <- if (!is.null(inf$normality)) div(class = "kcard soft ps-card-s", h3(class = "ct", "Normality"),
@@ -870,7 +869,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
             tile("Significant effects", if (length(sg)) paste(sg, collapse = ", ") else "None", sprintf("at α = %s", format(r$alpha))),
             if (identical(r$kind, "split")) tile("Error df (whole plot · subplot)", sprintf("%d · %d", r$an$wp$df, r$an$sp$df), sprintf("MS = %s · %s%s", ps_fmt(r$an$wp$ms, 5), ps_fmt(r$an$sp$ms, 5), if (anova_t) "" else " (on the ranks)"))
             else tile(if (anova_t) "Error df" else "Statistic", if (anova_t) as.character(r$an$dfe) else sprintf("%s per effect", r$stat_name), if (anova_t) sprintf("MS_E = %s", ps_fmt(r$an$mse, 5)) else if (identical(r$test, "quadef")) "permutation test" else "χ² distribution")),
-        tags$details(class = "ps-calc", tags$summary(icon("chev", 14), "How the statistics are computed", span(class = "small", "show the calculation")), div(class = "am-formula", lapply(r$formula, div))),
+        tags$details(class = "ps-calc", tags$summary(icon("chev", 14), "How the statistics are computed"), div(class = "am-formula", lapply(r$formula, div))),
         if (!is.null(r$anova_df)) div(class = "col", style = "gap:6px", h3(class = "ct", "ANOVA table"), tbl(r$anova_df),
             p(class = "small", style = "margin:0", if (identical(r$kind, "split") && length(r$pooled)) sprintf("There is one observation per combination, so there is no pure error. Each stratum has its own error line, which pools the effects you put into that error in step 4 (%s); every whole-plot effect is tested against the whole-plot error and every effect that contains a subplot factor against the subplot error.", paste(r$pooled, collapse = ", "))
                                                   else if (identical(r$kind, "split")) "A split-plot has two error terms. The whole-plot factors are tested against the whole-plot error (blocks × whole-plot treatments) and the subplot factors and their interactions with the whole-plot factors against the subplot error (the within-whole-plot residual)."
@@ -908,7 +907,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
             h3(class = "ct", if (fill$n == 1) "Estimated missing value" else "Estimated missing values"),
             tbl(stats::setNames(transform(fill$est, Estimate = ps_fmt(Estimate, 6)), c(vapply(names(fill$est)[-ncol(fill$est)], function(k) ucfirst(ps_lab(m, k)), ""), "Estimated value"))),
             p(class = "small", style = "margin:8px 0 0", "The value that makes the error sum of squares smallest is put in the empty cell, and one error degree of freedom is removed for each estimated value.")),
-        tags$details(class = "ps-calc", tags$summary(icon("chev", 14), "How the statistic is computed", span(class = "small", "show the calculation")), div(class = "am-formula", lapply(r$formula, div))),
+        tags$details(class = "ps-calc", tags$summary(icon("chev", 14), "How the statistic is computed"), div(class = "am-formula", lapply(r$formula, div))),
         if (!is.null(r$anova_df)) div(class = "col", style = "gap:6px", h3(class = "ct", "ANOVA table"), tbl(r$anova_df),
                                       if (!is.null(block_note(r))) p(class = "small", style = "margin:0", block_note(r))),
         if (!is.null(r$exact)) div(class = "col", style = "gap:6px", h3(class = "ct", "Approximate and exact analysis"), tbl(r$exact),
@@ -924,7 +923,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
       r <- cur$res; inf <- info()
       adv <- ps_test_advice(cur$kind, cur$test, inf$suggest, choices(), if (is_multi()) asm_base())
       choice_note <- if (!is.null(adv)) note(kind = if (adv$level == "w") "w" else "i", ic = if (adv$level == "w") "alert" else "info", adv$text)
-      if (is.null(r)) return(tagList(choice_note, div(class = "ps-empty", icon("play", 20), p(class = "sub", "Press Run test to compute the test statistic and p-value."))))
+      if (is.null(r)) return(tagList(choice_note, div(class = "ps-empty", icon("play", 20))))
       tagList(result_ui(r, stale(), choice_note), if (!is.null(r[["rank_table"]])) div(class = "col", style = "gap:6px;margin-top:8px", h3(class = "ct", r[["rank_title"]]), tbl(r[["rank_table"]])))
     })
 
@@ -961,7 +960,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
       if (ps_is_fact(r$kind)) { cd <- fsel("eff6", r); er <- dec_res()
         return(tagList(decision_ui(d, er, cur$fh[[cd]]$h0, cur$fh[[cd]]$h1, c("pl_rr", "pl_ci", "pl_pv")),
           div(class = "kcard ps-method", div(class = "hrow", h3(class = "ct", sprintf("Effect plot: %s", r$ef[[cd]]$label))), plotOutput(ns("pl_eff"), height = 260),
-              p(class = "small", style = "margin:8px 0 0", if (r$ef[[cd]]$main) "The line joins the mean of each level; the dots are the observations." else "Parallel lines mean no interaction; lines that cross or fan out mean the effect of one factor depends on the level of the other.")),
+              NULL),
           if (any(r$effects$p[!r$effects$main] < r$alpha) && r$ef[[cd]]$main) note(kind = "w", ic = "alert", "An interaction is significant, so the main effects of the factors in it cannot be read alone: the post-hoc step compares levels within each level of the other factor (simple effects)."),
           note(kind = "i", ic = "info", if (any(r$effects$p < r$alpha)) "At least one effect is significant, so the next step finds which levels differ (post-hoc). The assumptions are checked after that."
                                          else if (rank_first()) "No effect is significant, so no post-hoc analysis is needed. The next step shows the ANOVA assumption checks, which tell whether the rank test was needed."
@@ -970,7 +969,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
               if (isTRUE(m$scaled_t) && !is.null(r$ph_all)) div(class = "kcard ps-method",
                   div(class = "hrow", h3(class = "ct", "Treatment means against a scaled t distribution")),
                   plotOutput(ns("pl_st"), height = 230),
-                  p(class = "small", style = "margin:8px 0 0", "The curve is a t distribution with the error degrees of freedom, scaled by √(MSE/n). Imagine sliding it along the axis: means that fit under the curve together are not different; a mean far outside it differs from the others.")),
+                  NULL),
               if (is_multi()) note(kind = "i", ic = "info", if (d$reject) "H0 is rejected, so the next step finds which treatments differ (post-hoc). The assumptions are checked after that."
                                                             else if (rank_first()) "H0 is not rejected, so no post-hoc analysis is needed. The next step shows the ANOVA assumption checks, which tell whether the rank test was needed."
                                                             else "H0 is not rejected, so no post-hoc analysis is needed. The next step checks the ANOVA assumptions."))
@@ -1059,7 +1058,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
             else tagList(tbl(a$variance), p(class = "small", sprintf("H0: the residuals have constant variance (Breusch-Pagan test: the squared residuals regressed on %s). p ≥ %s means the spread can be treated as constant. The Breusch-Pagan test decides; Levene's test of the lecture is shown for comparison.",
                                                                     if (ps_is_fact(kind)) "the fitted values; with a term for every combination and two replicates, the usual version would reject whatever the data" else "the model terms", format(al)))),
             div(class = "grid g2", plot_box("pl_rvf", "Residuals versus fitted values"), plot_box("pl_box", "Spread of each treatment"))),
-        sec("Independence", a$indep_ok, tbl(a$independence), p(class = "small", "The Breusch-Godfrey test decides; the Durbin-Watson test of the lecture is shown for comparison."),
+        sec("Independence", a$indep_ok, tbl(a$independence), NULL,
             p(class = "small", if (identical(kind, "split")) "H0: the whole-plot residuals are independent (no correlation between consecutive whole plots). The subplots of one whole plot share its error, so they are correlated by design; independence is checked on the whole plots, in the order they are listed."
               else if (ps_is_fact(kind)) "H0: the residuals are independent (no correlation between consecutive observations). The observations are listed replicate by replicate: every combination once, then the next replicate." else "H0: the residuals are independent (no correlation between consecutive observations, in the order the data are listed)."),
             plot_box("pl_ord", "Residuals in the order listed", 210)),
@@ -1115,7 +1114,6 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
               div(class = "kv-row", span("α (Type I error)"), span(format(a))),
               div(class = "kv-row", span(sprintf("The %s rejects H0 when", ps_np_name(cur$kind))), span(sprintf("p-value < %s", format(a))))),
           div(class = "col", style = "gap:10px",
-              note(kind = "i", ic = "info", sprintf("α = %s is kept from step 3, so both analyses use the same level.", format(a))),
               div(class = "hrow", actionLink(ns("np_alpha_edit"), tagList(icon("edit", 14), " Change α in step 3"), class = "small ps-link"))))
     })
     observeEvent(input$np_alpha_edit, go(3))
@@ -1165,7 +1163,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
     })
     output$np_body <- renderUI({
       r <- cur$res_np
-      if (is.null(r)) return(div(class = "ps-empty", icon("play", 20), p(class = "sub", sprintf("Press Run test to compute the %s statistic.", ps_np_name(cur$kind)))))
+      if (is.null(r)) return(div(class = "ps-empty", icon("play", 20)))
       tagList(result_ui(r, stale_np()), if (!is.null(r[["rank_table"]])) div(class = "col", style = "gap:6px", h3(class = "ct", r[["rank_title"]]), tbl(r[["rank_table"]])))
     })
     decres_np <- reactive({ r <- cur$res_np; req(r); if (ps_is_fact(r$kind)) ps_fact_effect_res(r, fsel("eff13", r)) else r })
@@ -1302,7 +1300,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
     observeEvent(input$edit_data, {
       m <- cur$meta; req(m); show_ed_msg(NULL)
       showModal(modalDialog(title = sprintf("Edit the data of Problem %s", m$id), size = "l", easyClose = FALSE,
-        p(class = "small", "Change a value, add a row (right-click) or delete one. Keep the columns as they are. Press Apply to run the steps on your data."),
+        NULL,
         div(class = "gridbox", no_numbro_locales(rhandsontable::rHandsontableOutput(ns("ed_grid")))), uiOutput(ns("ed_msg")),
         footer = tagList(modalButton("Cancel"), if (isTRUE(m$edited)) actionButton(ns("ed_reset"), "Reset to the printed data", class = "btn-k bs"),
                          actionButton(ns("ed_apply"), "Apply", class = "btn-k bp"))))
@@ -1383,13 +1381,13 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
     observeEvent(input$share, {
       req(cur$meta)
       showModal(modalDialog(title = "Share this analysis", size = "m", easyClose = TRUE,
-        p(class = "small", "Whoever opens it sees exactly this analysis: your data, settings and wording, the test and post-hoc you chose, and the step you are on. The results are recomputed and checked against yours."),
+        NULL,
         div(class = "grid g2", style = "gap:12px", textInput(ns("share_name"), "Your name (optional)", width = "100%"),
             div()), textAreaInput(ns("share_note"), "Note for the lecturer (optional)", rows = 2, width = "100%"),
         div(class = "hrow", style = "gap:10px;flex-wrap:wrap", downloadButton(ns("dl_share"), label = tagList(icon("download", 15), "Download file"), icon = NULL, class = "btn-k bp"),
             tags$button(type = "button", class = "btn-k bs", onclick = sprintf("return sdsCopyShare('%s', this, 'link');", ns("share_code_box")), icon("link", 15), "Copy link"),
             tags$button(type = "button", class = "btn-k bs", onclick = sprintf("return sdsCopyShare('%s', this, 'code');", ns("share_code_box")), icon("copy", 15), "Copy code")),
-        p(class = "small", style = "margin:12px 0 4px", "Send the link, the file or the code. The other person opens the link in their browser, or uses Open shared analysis (at the top) with the file or the code."),
+        NULL,
         uiOutput(ns("share_code_ui")),
         footer = modalButton("Close")))
     })
@@ -1481,7 +1479,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
               div(style = "flex:1;min-width:220px", selectizeInput(ns("c_stack"), "Columns to stack", names(df), selected = names(df)[isnum], multiple = TRUE, width = "100%")),
               div(style = "width:150px", textInput(ns("c_stack_name"), "Group column name", "Group")),
               btn(ns("c_stack_go"), "Stack", "layers", "bs", "bsm")),
-          p(class = "small", style = "margin:6px 0 0", "Columns you do not stack (for example a Pair ID) are kept and repeated for every stacked value."))
+          NULL)
     })
     observeEvent(input$c_stack_go, {
       df <- cdata(); cols <- intersect(input$c_stack, names(df)); req(length(cols) >= 2)
@@ -1524,7 +1522,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
       seed <- ud$ps_seed$roles$extra; sel <- isolate(input$c_extra); sel <- intersect(if (is.null(sel)) seed else sel, cand)
       div(class = "kcard soft ps-card-s", style = "padding:12px 14px",
           selectizeInput(ns("c_extra"), "More two-level factors (F, G, H: a design with six to eight factors, optional)", choices = stats::setNames(cand, cand), selected = sel, multiple = TRUE, options = list(maxItems = 3)),
-          p(class = "small", style = "margin:0", "They are only used to find the generators and the aliases; the basic factors (a full factorial in the other columns) carry the analysis."))
+          NULL)
     })
     # Split-plot: which of the chosen factor columns are the whole-plot factors (the others are subplot factors).
     split_on <- function() identical(mode, "split") || (is.null(mode) && length(ud$ps_seed$roles$wp))
@@ -1541,7 +1539,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
       seed <- ud$ps_seed$roles$wp; sel <- isolate(input$c_wp); sel <- intersect(if (is.null(sel)) (if (length(seed)) seed else fcols[1]) else sel, fcols)
       div(class = "kcard soft ps-card-s", style = "padding:12px 14px",
           checkboxGroupInput(ns("c_wp"), "Whole-plot factors (hard to change: a level is set once for a whole plot)", choices = stats::setNames(fcols, fcols), selected = sel, width = "100%"),
-          p(class = "small", style = "margin:0 0 8px", "The factors you leave unticked are the subplot factors, changed within each whole plot. Tick at least one whole-plot factor and leave at least one subplot factor."),
+          NULL,
           checkboxInput(ns("c_random_wp"), "The whole-plot factor is random (a sample of levels from a larger population)", isTRUE(ud$ps_seed$random_wp)))
     })
     # A control group is chosen only when the problem names one; Dunnett's test then compares every treatment with it.
