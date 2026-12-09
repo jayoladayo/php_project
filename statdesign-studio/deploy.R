@@ -23,7 +23,7 @@ if (!requireNamespace("rsconnect", quietly = TRUE)) install.packages("rsconnect"
 # on this computer, so install whatever is missing first.
 pkgs <- c("shiny", "bslib", "ggplot2", "jsonlite", "readxl", "writexl", "rhandsontable", "car", "lmtest",
           "nortest", "multcomp", "emmeans", "coin", "officer", "flextable", "gridExtra", "png", "base64enc",
-          "htmltools", "curl", "promises", "later", "commonmark")
+          "htmltools", "curl", "promises", "later", "commonmark", "digest", "openssl")
 repo <- getOption("repos"); if (is.null(repo) || identical(unname(repo["CRAN"]), "@CRAN@")) options(repos = c(CRAN = "https://cloud.r-project.org"))
 # Follow the requirements of both the installed versions (what rsconnect checks) and the
 # current CRAN versions (what install.packages() will fetch), until nothing new turns up.

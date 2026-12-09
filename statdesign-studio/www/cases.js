@@ -1,10 +1,11 @@
-// Case Lab: the student's progress (XP, rank, badges, design passport) lives in this browser only (localStorage);
-// the answers are checked on the server, which replies with the verdict and the explanation.
+// Case Lab: the server keeps the student's answers and hints and hands them back as a signed token. This file keeps the
+// token in localStorage, sends it back on the next visit and derives XP, rank, badges and the passport from the state the
+// server returns. A token that was edited is refused by the server, so the stored progress cannot be changed by hand.
 window.CL = (function () {
-  var KEY = 'sds_caselab_v1', S = { ans: {}, hints: {} };
-  try { var raw = localStorage.getItem(KEY); if (raw) S = JSON.parse(raw) || S; } catch (e) {}
-  S.ans = S.ans || {}; S.hints = S.hints || {}; S.seen = S.seen || {};
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  var KEY = 'sds_caselab_v2', S = { ans: {}, hints: {}, seen: {} };
+  try { localStorage.removeItem('sds_caselab_v1'); } catch (e) {}
+  function setState(st) { S = st || {}; S.ans = S.ans || {}; S.hints = S.hints || {}; S.seen = S.seen || {}; }
+  function send(name, v) { if (window.Shiny) Shiny.setInputValue((window.CL_NS || 'cases') + '-' + name, v, { priority: 'event' }); }
   function meta() { return window.CL_META || { ranks: [], cases: [], designs: [] }; }
   function q(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function key(c, m, i) { return c + '|' + m + '|' + i; }
@@ -59,7 +60,7 @@ window.CL = (function () {
     document.body.appendChild(box); setTimeout(function () { box.remove(); }, 2600);
   }
 
-  function unlock(c, m) { S.seen[c + '|' + m] = 1; save(); paint(); }
+  function unlock(c, m) { send('seen', { c: c, m: m, t: Math.random() }); }
   function paint() {
     var M = meta(), xp = totalXp(), r = rank(xp);
     var set = function (id, txt) { var e = document.getElementById(id); if (e) e.textContent = txt; };
@@ -108,13 +109,15 @@ window.CL = (function () {
     if (qdone(c, m, i) || !window.Shiny) return;
     Shiny.setInputValue((window.CL_NS || 'cases') + '-answer', { c: c, m: m, q: i, choice: choice, t: Math.random() }, { priority: 'event' });
   }
-  function onAnswer(r) {
-    var k = key(r.c, r.m, r.q), a = S.ans[k] || { tries: 0, wrong: [] }, before = { mission: false, cs: false, badges: earned() };
-    var cs = meta().cases.filter(function (x) { return x.id === r.c; })[0]; if (!cs) return;
-    before.mission = mDone(cs, +r.m); before.cs = cDone(cs);
-    a.tries = (a.tries || 0) + 1;
-    if (r.ok) { a.ok = true; a.choice = r.choice; a.why = r.why; } else { a.wrong = (a.wrong || []).concat([r.choice]); }
-    S.ans[k] = a; save(); paint();
+  function onState(r) {
+    var before = { mission: false, cs: false, badges: earned() };
+    var cs = r.c ? meta().cases.filter(function (x) { return x.id === r.c; })[0] : null;
+    if (cs) { before.mission = mDone(cs, +r.m); before.cs = cDone(cs); }
+    setState(r.state);
+    try { localStorage.setItem(KEY, r.token); } catch (e) {}
+    paint();
+    if (!cs) return;
+    var a = S.ans[key(r.c, r.m, r.q)] || {};
     if (r.ok) {
       var xp = a.tries === 1 ? '+10 XP' : '+4 XP';
       if (!before.mission && mDone(cs, +r.m)) { toast('Mission complete! +' + cs.missions[r.m - 1].xp + ' XP bonus. The expert reading is unlocked.', 'gold'); confetti(40); }
@@ -123,7 +126,7 @@ window.CL = (function () {
       var now = earned(); now.filter(function (b) { return before.badges.indexOf(b) < 0; }).forEach(function (b, n) { var bb = BADGES.filter(function (x) { return x.id === b; })[0]; setTimeout(function () { toast('Badge earned: ' + bb.n, 'gold'); }, 1800 + n * 1200); });
     } else toast('Not quite. Check the results and try again.', 'bad');
   }
-  function hint(c, m) { var k = c + '|' + m; if (S.hints[k]) return; S.hints[k] = 1; save(); paint(); }
+  function hint(c, m) { if (S.hints[c + '|' + m]) return; send('hint', { c: c, m: m, t: Math.random() }); }
   function filter(f) {
     q('.cl-chipbtn').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-f') === f); });
     q('.cl-card').forEach(function (c) { c.style.display = (f === 'all' || c.getAttribute('data-dept') === f) ? '' : 'none'; });
@@ -134,13 +137,15 @@ window.CL = (function () {
   }
   function resetAll() {
     if (!window.confirm('Reset your Case Lab progress (XP, rank, badges and the passport) on this browser?')) return;
-    S = { ans: {}, hints: {}, seen: {} }; save(); paint(); toast('Progress reset.', '');
+    send('reset', Math.random()); toast('Progress reset.', '');
   }
 
   function init() {
     if (window.Shiny) {
-      Shiny.addCustomMessageHandler('cl_answer', onAnswer);
+      Shiny.addCustomMessageHandler('cl_state', onState);
       Shiny.addCustomMessageHandler('cl_paint', function (m) { setTimeout(paint, 80); });
+      var tok = ''; try { tok = localStorage.getItem(KEY) || ''; } catch (e) {}
+      send('restore', { tok: tok, t: Math.random() });
     }
     $(document).on('shiny:value', function (e) { if (/(^|-)cases-(cards|detail)$/.test(e.name || '')) setTimeout(paint, 30); });
     paint();

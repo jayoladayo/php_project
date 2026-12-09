@@ -173,6 +173,8 @@ The problem sheets supplied are Montgomery Chapter 2 (Simple Comparative Experim
 - Third pass: Test Advisor (question subtitles, option descriptions, hints, tip), Paper Replications (step subtitles, group and design blurbs, tile subtext), Problem Sets (group blurbs) and Descriptive statistics empty states no longer carry helper text.
 - Fourth pass: analysis steps lose their how-to-read paragraphs (effect definitions, plot guides, share/edit instructions, factor-pick hints, calculation captions, empty-result prompts). Interpretations of results, warnings and decisions stay.
 
+- **Case Lab progress is signed:** answers and hints are held by the server and stored in the browser as a signed token; XP, rank and badges are derived from it, so editing the stored data no longer changes them.
+
 ## What is new in stage 24: the Case Lab
 - **A new page, Case Lab** (sidebar, Practice, between Problem Sets and Paper Replications; also a banner on the home page). Five practical cases, three from Industrial & Systems Engineering (Zero-Defect Reflow, The Pick-Path Showdown, Cutting-Edge Tool Life) and two from Statistics (The Potency Detective, The Drought Trial). Each case has a situation, a stakeholder, an objective and three missions (15 missions, 16 saved analyses).
 - **Designs crossed:** fractional factorial 2^(5-1), replicated 2^3, RCBD (three times), Latin square, Graeco-Latin square, two samples (Mann-Whitney), split-plot, confounded 2^3, one-sample variance, one sample, k samples (Welch), factorial in blocks, k samples on raw and square-root counts, and paired samples. A "design passport" lights up the designs the student has used.
@@ -297,4 +299,5 @@ Open `deploy.R` in RStudio, paste your account name, token and secret from shiny
 - Run: `shiny::runApp()` from this folder (R 4.x; packages as in `deploy.R`).
 - The built-in AI key goes in `ai_key.txt` (copy `ai_key.example.txt`). The file is not in git; keep it private.
 - Checks: `paper_check()` re-runs every saved paper and case analysis and compares it with the saved numbers.
-- Known limits: Case Lab XP lives in the browser (`localStorage`) and can be edited by the student; RCBD and k samples appear in more than one case.
+- Case Lab progress: the server keeps the answers and hints and gives the browser an HMAC-signed token (key from `CASELAB_SECRET`, else `.caselab_secret`, created on first run and not in git; set the variable on a host where files do not persist). A token that was edited is refused and the progress starts again. Known limits: a student can keep an old valid token and go back to it, and progress from before this change (`sds_caselab_v1`) is not carried over.
+- Known limit: RCBD and k samples appear in more than one case.

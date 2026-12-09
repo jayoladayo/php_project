@@ -1,11 +1,48 @@
 # Case Lab (sidebar, under Practice): practical scenarios from Industrial and Systems Engineering and Statistics,
 # each a short campaign of missions. A mission has a problem, its data, the saved analysis (re-run live on this version
 # of the app and opened in the matching design page at the five steps), checkpoint questions, a hint and the expert reading.
-# The progress (XP, rank, badges, the designs used) is the student's own and lives in the browser (www/cases.js); the
-# answers are checked here, on the server, so the answer key is never sent with the page.
+# The progress (answers, hints) is kept by the server and handed to the browser as a signed token (HMAC-SHA256), which the
+# browser stores and sends back on the next visit; XP, rank, badges and the passport are derived from it (www/cases.js).
+# The answers are checked here, so the answer key is never sent with the page and a stored state that was edited is refused.
 
 cl_stars <- function(n) span(class = "cl-stars", `aria-label` = sprintf("Difficulty %d of 3", n),
                               lapply(1:3, function(i) span(class = if (i <= n) "on" else "", icon("star", 13, 2))))
+
+cl_secret <- local({
+  key <- NULL
+  function() {
+    if (!is.null(key)) return(key)
+    key <<- Sys.getenv("CASELAB_SECRET", "")
+    if (!nzchar(key)) {
+      f <- ".caselab_secret"
+      key <<- tryCatch(if (file.exists(f)) readLines(f, n = 1L, warn = FALSE) else "", error = function(e) "")
+      if (!nzchar(key)) {
+        key <<- paste(as.character(openssl::rand_bytes(32)), collapse = "")
+        tryCatch(writeLines(key, f), error = function(e) NULL)   # when it cannot be written, the key lasts until the app restarts
+      }
+    }
+    key
+  }
+})
+cl_empty <- function() list(ans = structure(list(), names = character(0)), hints = structure(list(), names = character(0)), seen = structure(list(), names = character(0)))
+cl_sign <- function(state) {
+  payload <- base64enc::base64encode(charToRaw(as.character(jsonlite::toJSON(state, auto_unbox = TRUE, null = "null"))))
+  paste0(payload, ".", digest::hmac(cl_secret(), payload, "sha256"))
+}
+# the state held in a token, or NULL when the token is missing, edited or from another key
+cl_verify <- function(tok, C) {
+  if (!is.character(tok) || length(tok) != 1L || is.na(tok) || nchar(tok) > 20000L) return(NULL)
+  parts <- strsplit(tok, ".", fixed = TRUE)[[1]]; if (length(parts) != 2L) return(NULL)
+  if (!identical(digest::hmac(cl_secret(), parts[1], "sha256"), parts[2])) return(NULL)
+  st <- tryCatch(jsonlite::fromJSON(rawToChar(base64enc::base64decode(parts[1])), simplifyVector = FALSE), error = function(e) NULL)
+  if (!is.list(st)) return(NULL)
+  ok_key <- function(k, n) { v <- strsplit(k, "|", fixed = TRUE)[[1]]; length(v) == n && !is.null(C[[v[1]]]) && !is.na(suppressWarnings(as.integer(v[2]))) && as.integer(v[2]) %in% seq_along(C[[v[1]]]$missions) }
+  out <- cl_empty()
+  for (k in names(st$ans)) if (ok_key(k, 3L)) out$ans[[k]] <- st$ans[[k]]
+  for (k in names(st$hints)) if (ok_key(k, 2L)) out$hints[[k]] <- 1L
+  for (k in names(st$seen)) if (ok_key(k, 2L)) out$seen[[k]] <- 1L
+  out
+}
 
 cl_meta_json <- function() {
   cs <- cases_all()
@@ -66,10 +103,30 @@ cases_server <- function(id, store, show_crumb, open_analysis, open_data) {
     observeEvent(input$pick, open_case(input$pick))
     observeEvent(input$mission, { j <- suppressWarnings(as.integer(input$mission)); req(length(j) == 1L, !is.na(j), !is.null(sel()), j >= 1L, j <= length(C[[sel()]]$missions)); mi(j); session$sendCustomMessage("scroll_top", list()); session$sendCustomMessage("cl_paint", list()) })
     observeEvent(input$back, { view("list", c("Practice", "Case Lab")); session$sendCustomMessage("cl_paint", list()) })
+    # ---------- Progress: held here, signed, and handed to the browser ----------
+    st <- reactiveVal(cl_empty())
+    push <- function(extra = list()) { s <- st(); session$sendCustomMessage("cl_state", c(list(state = s, token = cl_sign(s)), extra)) }
+    one_int <- function(x) { v <- suppressWarnings(as.integer(x)); if (length(v) == 1L && !is.na(v)) v else NA_integer_ }
+    mkey <- function(a) {   # "case|mission" for a valid pair, else NULL
+      cid <- a$c; j <- one_int(a$m)
+      if (is.character(cid) && length(cid) == 1L && !is.null(C[[cid]]) && !is.na(j) && j %in% seq_along(C[[cid]]$missions)) sprintf("%s|%d", cid, j)
+    }
+    observeEvent(input$restore, {
+      tok <- input$restore$tok; st(cl_verify(tok, C) %||% cl_empty()); push()
+    })
     observeEvent(input$answer, {
       a <- input$answer; r <- tryCatch(case_check(a$c, a$m, a$q, a$choice), error = function(e) NULL); req(r)
-      session$sendCustomMessage("cl_answer", c(a[c("c", "m", "q", "choice")], list(ok = r$ok, ans = r$ans, why = r$why)))   # ans and why are NULL for a wrong answer
+      k <- sprintf("%s|%d|%d", a$c, one_int(a$m), one_int(a$q)); s <- st()
+      cur <- s$ans[[k]] %||% list(tries = 0L, wrong = list(), ok = FALSE)
+      if (isTRUE(cur$ok)) return()
+      cur$tries <- as.integer(cur$tries) + 1L
+      if (r$ok) { cur$ok <- TRUE; cur$choice <- one_int(a$choice); cur$why <- r$why } else cur$wrong <- c(cur$wrong, list(one_int(a$choice)))
+      s$ans[[k]] <- cur; st(s)
+      push(list(c = a$c, m = one_int(a$m), q = one_int(a$q), ok = isTRUE(r$ok)))
     })
+    observeEvent(input$hint, { k <- mkey(input$hint); req(k); s <- st(); s$hints[[k]] <- 1L; st(s); push() })
+    observeEvent(input$seen, { k <- mkey(input$seen); req(k); s <- st(); s$seen[[k]] <- 1L; st(s); push() })
+    observeEvent(input$reset, { st(cl_empty()); push() })
 
     # ---------- The list ----------
     output$cards <- renderUI({
