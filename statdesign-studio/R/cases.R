@@ -41,19 +41,19 @@ list(id = "c1_reflow", dept = "ise", title = "Zero-Defect Reflow", icon = "targe
     list(key = "m2_optimisation_2cubed", title = "Optimise the vital three", design = "2^k Factorial", data = "m2_optimisation_2cubed_16_lots.csv", xp = 110,
       brief = "Temperature, speed and oxygen are now run in a replicated 2^3 in a narrower window: two lots per combination, so all seven effects are tested against a pure error with 8 degrees of freedom.",
       qs = list(
-        cq("Which effects are significant at α = 0.05?", c("All three main effects, AB and AC", "Only the main effects", "Only A and the ABC interaction", "Every effect"), 1, "A, B and C (p ≤ 0.0001), AB (p = 0.0199) and AC (p = 0.0003) are significant; BC (p = 0.24) and ABC (p = 0.93) are not."),
-        cq("What does the significant A × C (temperature × oxygen) interaction mean for the final setting?", c("The temperature effect is the same at every oxygen level", "The temperature gain is larger at high oxygen, but the best cell is hot with low oxygen", "Oxygen should be maximised", "Temperature should be ignored"), 2, "Hot and low oxygen is the lowest-defect cell (26.6 per 10,000 joints). At 1500 ppm the temperature effect is large (54.4 to 31.3) but the cell never gets as low as the hot, low-oxygen cell."),
+        cq("Which effects are significant at α = 0.05?", c("All three main effects, AB and AC", "Only the main effects", "Only A and the ABC interaction", "Every effect"), 1, "A (p < 0.0001), B (p = 0.0001), C (p < 0.0001), AB (p = 0.0199) and AC (p = 0.0003) are significant; BC (p = 0.24) and ABC (p = 0.93) are not."),
+        cq("What does the significant A × C (temperature × oxygen) interaction mean for the final setting?", c("The temperature effect is the same at every oxygen level", "The temperature gain is larger at high oxygen, but the best cell is hot with low oxygen", "Oxygen should be maximised", "Temperature should be ignored"), 2, "Hot and low oxygen is the lowest-defect combination (26.6 per 10,000 joints averaged over speed; 21.6 at the slow speed of 55 cm/min). At 1500 ppm the temperature effect is large (54.4 to 31.3) but the cell never gets as low as the hot, low-oxygen cell."),
         cq("Which recipe does the experiment recommend?", c("240 °C, 70 cm/min, 1500 ppm", "255 °C, 55 cm/min, 300 ppm", "240 °C, 55 cm/min, 1500 ppm", "255 °C, 70 cm/min, 1500 ppm"), 2, "All three main effects point to the same corner: the high temperature, the low speed and the low oxygen level; the interactions confirm it.")),
       hint = "Interpret main effects only after the interactions: in step 4 check AB and AC first, then compare the cell means in the table.",
-      reading = c("With two lots per cell the error is estimated purely, so five of seven effects are detected and the three-factor interaction is shown to be negligible. The recommended corner (255 °C, 55 cm/min, 300 ppm) brings the experimental cell to about 27 defects per 10,000 joints, under the contract limit of 30, but a corner of the design region is a prediction until it is run on the real line: this is the purpose of the next mission.")),
+      reading = c("With two lots per cell the error is estimated purely, so five of seven effects are detected and the three-factor interaction is shown to be negligible. The recommended corner (255 °C, 55 cm/min, 300 ppm) brings the experimental cell to a mean of 21.6 defects per 10,000 joints (26.6 when averaged over the two speeds), under the contract limit of 30, but a corner of the design region is a prediction until it is run on the real line: this is the purpose of the next mission.")),
     list(key = "m3_confirmation_rcbd", title = "Confirm four recipes across six shifts", design = "RCBD", data = "m3_confirmation_rcbd_24_lots.csv", xp = 100,
       brief = "Shifts differ in board mix and humidity, so each of six shifts runs every recipe once in random order. The shift is the block; the response is the first-pass yield.",
       qs = list(
         cq("Why is a randomized complete block design the right layout here?", c("Every recipe is run once in every shift, so shift-to-shift variation is removed from the error", "It needs fewer lots than a CRD", "Shifts are the treatment", "Randomisation is not needed"), 1, "The shift mean square (4.25, F = 14.3) is removed from the error, leaving 0.30 with 15 degrees of freedom; a CRD would have buried it in the error."),
         cq("What is the F statistic for the recipe effect?", c("About 3", "About 14", "About 67", "About 0.3"), 3, "Recipe MS 19.93 over error MS 0.298 gives F = 66.9 (p < 0.0001)."),
         cq("Which recipe has the highest mean first-pass yield?", c("Baseline", "R1 hot and slow", "R2 R1 with a thinner stencil", "R3 aggressive"), 3, "R2 reaches 97.6 %, against 93.2 % for the baseline, 95.9 % for R1 and 95.1 % for R3. Run Tukey in step 4 to see which differences are separated.")),
-      hint = "Open the post-hoc table in step 4 and look at the letters or the adjusted p-values: R2 against R1 is the pair that decides the recommendation.",
-      reading = c("The campaign closes with a recipe, R2, that raises the first-pass yield by about four percentage points over the baseline and wins consistently across shifts. The block effect is large: ignoring the shifts would have made the error mean square about five times larger (1.43 against 0.30) and weakened every comparison. This is the argument to give the plant manager: the improvement is not a lucky shift."))),
+      hint = "Open the post-hoc table in step 4 and look at the letters or the adjusted p-values: R2 against the baseline and against R3 is separated; R2 against R1 is not (p = 0.077), so R1 stays a close second.",
+      reading = c("The campaign closes with a recipe, R2, that raises the first-pass yield by about four percentage points over the baseline, has the highest mean in every one of the six shifts, and is clearly better than R3. R1 is statistically indistinguishable from R2 (Tukey p = 0.077), so R2 is the best estimate, not a proven winner over R1. The block effect is large: ignoring the shifts would have made the error mean square more than four times larger (1.29 against 0.30) and weakened every comparison. This is the argument to give the plant manager: the improvement is not a lucky shift."))),
   debrief = c("Sequential experimentation spent 32 + 16 + 24 = 72 lots to reach a confirmed recipe. A single full factorial on five factors would have needed 32 runs before any refinement, and would not have been replicated or confirmed.",
               "Each stage used a different design for a different question: a fractional factorial to find the vital few, a full replicated factorial to understand interactions, and a blocked design to confirm under real conditions."),
   challenge = "PhD extension: the aliases AD + BCE and BE + ACD assume the three-factor terms are negligible. Design the smallest fold-over that would separate AD from BCE and say what it would cost in oven lots."),
@@ -91,7 +91,7 @@ list(id = "c2_pickpath", dept = "ise", title = "The Pick-Path Showdown", icon = 
         cq("Dynamic re-slotting reduced the median pick time by about:", c("0.5 s", "4.3 s", "10 s", "No difference"), 2, "The medians are 28.0 s and 32.4 s: a reduction of 4.3 s (Hodges-Lehmann shift about 5.6 s; Mann-Whitney p = 0.0029)."),
         cq("The pilot gives p = 0.0029. What can the director conclude?", c("Dynamic re-slotting is better in 99.7 % of cases", "There is strong evidence the pick-time distribution is lower under dynamic re-slotting", "The effect is large in practice", "Nothing"), 2, "A small p-value is evidence of a shift; the practical size comes from the estimate and its interval (the shift is about 5.6 s per order line, with an interval of about 2 to 9 s).")),
       hint = "In step 3 read the Normality and Q-Q results before you pick the test; step 4 gives the location-shift estimate with its interval.",
-      reading = c("The pilot confirms the design experiment: dynamic re-slotting is faster than random slotting. At 40,000 lines a day, one second per line is about eleven picker-hours, so even the lower end of the interval is a labour-plan decision. The honest reporting is the median reduction with its interval, not the p-value alone."))),
+      reading = c("The pilot is consistent with the design experiment: dynamic re-slotting is faster than random slotting. Caveat: before and after batches are not randomised, so the shift is also confounded with anything else that changed over the month; a stronger pilot would alternate the strategies across days. At 40,000 lines a day, one second per line is about eleven picker-hours, so even the lower end of the interval is a labour-plan decision. The honest reporting is the median reduction with its interval, not the p-value alone."))),
   debrief = c("The same 25 shifts gave p = 0.040 under a Latin square and p < 0.0001 under a Graeco-Latin square. The design, not the data, made the difference.",
               "The pilot is a different question (before against after, independent batches) and needed a different test: the app followed the data, not the habit."),
   challenge = "PhD extension: S4 and S5 are statistically close. Plan a follow-up with the Design Planner and size it so that a 0.5 s difference between S4 and S5 is detected with 90 % power."),
@@ -149,16 +149,16 @@ list(id = "c4_potency", dept = "stat", title = "The Potency Detective", icon = "
       qs = list(
         cq("What is the sample mean potency?", c("98.2 %", "100.0 %", "101.5 %", "95.0 %"), 1, "The mean is 98.22 % with a standard deviation of 2.54 %."),
         cq("What does the one-sample t-test conclude at α = 0.05?", c("Mean differs from 100 % (p = 0.0023)", "Mean equals 100 % (p = 0.80)", "Cannot be computed", "Mean is above 100 %"), 1, "t = −3.4 on 23 degrees of freedom, p = 0.0023: the batch is, on average, under-potent."),
-        cq("Does removing the lowest vial change the conclusion?", c("Yes, the batch then passes", "No: p stays below 0.01 with or without it", "Only the Wilcoxon test changes", "The vial cannot be removed"), 2, "Without the 90.4 % vial the t-test p is 0.0019, and the Wilcoxon signed-rank test gives p = 0.0018: the conclusion is robust. A vial should be excluded only for a documented cause, not for convenience.")),
+        cq("Does removing the lowest vial change the conclusion?", c("Yes, the batch then passes", "No: p stays below 0.01 with or without it", "Only the Wilcoxon test changes", "The vial cannot be removed"), 2, "Without the 90.4 % vial the t-test p is 0.0019 and the Wilcoxon signed-rank test gives p = 0.0030 (0.0018 with the vial): the conclusion is robust. A vial should be excluded only for a documented cause, not for convenience.")),
       hint = "Run the t-test and the Wilcoxon signed-rank test side by side: they should agree.",
       reading = c("The outlier is a distraction, not the cause: even without it the mean potency is below the label claim, and the rank test agrees. The statistician's lesson is to check the assumption (normality passes, p = 0.11), run the robust alternative, and report that the conclusion does not depend on the suspicious vial.")),
     list(key = "m2_crd_five_lines", title = "Five lines, unequal spread", design = "k samples (CRD)", data = "m2_five_lines_50_batches.csv", xp = 110,
       brief = "Ten batches from each of five lines. Line E is much more variable (SD 3.4) than line A (SD 0.8), so the equal-variance assumption of the ANOVA is in doubt.",
       qs = list(
-        cq("Which assumption of the classical one-way ANOVA is in doubt?", c("Normality of the batches", "Equal variances across lines", "Independence of the lines", "Balanced sample sizes"), 2, "The line standard deviations range from 0.8 to 3.4, and the assumption check of the app (step 3) shows it."),
+        cq("The line standard deviations range from 0.8 to 3.4. Which assumption of the classical one-way ANOVA is therefore in doubt?", c("Normality of the batches", "Equal variances across lines", "Independence of the lines", "Balanced sample sizes"), 2, "Equal variances. Bartlett's test rejects it (p = 0.0003); Levene's median-based test is less sensitive here (p = 0.13), which is why the app's step 4 lists both, and a spread ratio of 4 to 1 is enough reason to prefer Welch's ANOVA. The app also flags the normality of the residuals; read the Bartlett and Levene rows to see the variance evidence."),
         cq("What does Welch's ANOVA conclude?", c("No difference between lines", "Lines differ (F = 3.20, p = 0.033)", "Lines are identical", "It cannot be applied"), 2, "Welch F = 3.20 on (4, 21.6) degrees of freedom, p = 0.033; the Kruskal-Wallis test is stronger (p = 0.0035)."),
         cq("Which line stands out?", c("Line A", "Line B", "Line D", "Line E: lower mean (97.1 %) and the largest spread"), 4, "Line E averages 97.1 % against about 100 % for A, B and D, and its variability is four times larger: it is the line to investigate.")),
-      hint = "Check the assumptions tile first, then use the post-hoc comparison of step 4 and read it together with the standard deviations of the lines.",
+      hint = "Compare the Bartlett and Levene rows of the assumption check, then use the post-hoc comparison of step 4 and read it together with the standard deviations of the lines.",
       reading = c("The classical ANOVA would have pooled the variances and understated the uncertainty of the comparisons with line E. Welch's ANOVA and the rank test both flag a difference, and the practical finding is the combination of a lower mean and a larger variance on line E, which is the reason to inspect that line first.")),
     list(key = "m3_rcbd_analysts", title = "Preparation methods across analysts", design = "RCBD", data = "m3_interlab_rcbd_24_assays.csv", xp = 100,
       brief = "Six analysts each prepare and assay the same lot with four reference-standard preparation methods in random order. The analyst is the block.",
@@ -212,6 +212,15 @@ list(id = "c5_drought", dept = "stat", title = "The Drought Trial", icon = "flas
   challenge = "PhD extension: fit the weed counts with a Poisson or negative-binomial generalised linear model and compare its programme test with the square-root ANOVA. When does the transform lose?")
 )
 
+# Spread the correct answers evenly over A to D: move each correct option to a position that cycles A, B, C, D
+# (the other options keep their order), so the position of the key carries no information.
+CASE_META <- local({
+  n <- 0L
+  lapply(CASE_META, function(cs) { cs$missions <- lapply(cs$missions, function(m) { m$qs <- lapply(m$qs, function(q) {
+    n <<- n + 1L; k <- length(q$opts); target <- ((n * 3L) %% k) + 1L; keep <- q$opts[-q$ans]
+    q$opts <- append(keep, q$opts[q$ans], after = target - 1L); q$ans <- target; q }); m }); cs })
+})
+
 # ---- Reading the folders ----
 case_read_csv <- function(path) tryCatch(utils::read.csv(path, check.names = FALSE, stringsAsFactors = FALSE, encoding = "UTF-8"), error = function(e) NULL)
 
@@ -240,8 +249,15 @@ case_file_url <- function(cs, sub, name) paste0("casefiles/", cs$id, "/", sub, "
 
 # The answer key lives on the server: the browser sends the choice and receives the verdict.
 case_check <- function(case_id, mission, q, choice) {
+  one <- function(x) { v <- suppressWarnings(as.integer(x)); if (length(v) != 1L || is.na(v)) NA_integer_ else v }
+  if (!is.character(case_id) || length(case_id) != 1L) return(NULL)
   cs <- cases_all()[[case_id]]; if (is.null(cs)) return(NULL)
-  m <- cs$missions[[as.integer(mission)]]; if (is.null(m)) return(NULL)
-  qq <- m$qs[[as.integer(q)]]; if (is.null(qq)) return(NULL)
-  list(ok = identical(as.integer(choice), as.integer(qq$ans)), ans = qq$ans, why = qq$why)
+  mi <- one(mission); qi <- one(q); ch <- one(choice)
+  if (is.na(mi) || mi < 1L || mi > length(cs$missions)) return(NULL)
+  m <- cs$missions[[mi]]
+  if (is.na(qi) || qi < 1L || qi > length(m$qs)) return(NULL)
+  qq <- m$qs[[qi]]
+  ok <- !is.na(ch) && ch == as.integer(qq$ans)
+  # the key and the explanation are returned only for a right answer
+  list(ok = ok, ans = if (ok) qq$ans, why = if (ok) qq$why)
 }

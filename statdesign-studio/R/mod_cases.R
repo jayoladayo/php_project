@@ -33,7 +33,8 @@ cases_ui <- function(id) {
             div(class = "cl-rank", `aria-live` = "polite",
                 div(class = "cl-rank-top", div(class = "cl-medal", icon("star", 26, 2)), div(div(class = "cl-rank-l", "Your rank"), div(class = "cl-rank-n", id = "cl-rank-name", "Apprentice"))),
                 div(class = "cl-xpbar", div(id = "cl-xp-fill", class = "cl-xp-fill")),
-                div(class = "cl-xp-row", span(id = "cl-xp", "0 XP"), span(id = "cl-next", "200 XP to Analyst")))),
+                div(class = "cl-xp-row", span(id = "cl-xp", "0 XP"), span(id = "cl-next", "200 XP to Analyst")),
+                div(class = "cl-xp-note", "Saved in this browser only: a different browser or device starts from zero."))),
         div(class = "cl-stats",
             div(class = "cl-stat", div(class = "cl-sv", id = "cl-s-cases", "0"), div(class = "cl-sl", "cases solved")),
             div(class = "cl-stat", div(class = "cl-sv", id = "cl-s-missions", "0"), div(class = "cl-sl", "missions complete")),
@@ -59,16 +60,16 @@ cases_server <- function(id, store, show_crumb, open_analysis, open_data) {
     sel <- reactiveVal(NULL); mi <- reactiveVal(1)
     view <- function(v, crumb) { updateTabsetPanel(session, "views", selected = v); show_crumb(crumb); session$sendCustomMessage("scroll_top", list()) }
     open_case <- function(cid, at = 1) {
-      if (is.null(C[[cid]])) return()
+      if (!is.character(cid) || length(cid) != 1L || is.null(C[[cid]])) return()
       sel(cid); mi(at); view("detail", c("Practice", "Case Lab", C[[cid]]$title))
       session$sendCustomMessage("cl_paint", list())
     }
     observeEvent(input$pick, open_case(input$pick))
-    observeEvent(input$mission, { mi(as.integer(input$mission)); session$sendCustomMessage("scroll_top", list()); session$sendCustomMessage("cl_paint", list()) })
+    observeEvent(input$mission, { j <- suppressWarnings(as.integer(input$mission)); req(length(j) == 1L, !is.na(j), !is.null(sel()), j >= 1L, j <= length(C[[sel()]]$missions)); mi(j); session$sendCustomMessage("scroll_top", list()); session$sendCustomMessage("cl_paint", list()) })
     observeEvent(input$back, { view("list", c("Practice", "Case Lab")); session$sendCustomMessage("cl_paint", list()) })
     observeEvent(input$answer, {
-      a <- input$answer; r <- case_check(a$c, a$m, a$q, a$choice); req(r)
-      session$sendCustomMessage("cl_answer", c(a[c("c", "m", "q", "choice")], list(ok = r$ok, ans = r$ans, why = r$why)))
+      a <- input$answer; r <- tryCatch(case_check(a$c, a$m, a$q, a$choice), error = function(e) NULL); req(r)
+      session$sendCustomMessage("cl_answer", c(a[c("c", "m", "q", "choice")], list(ok = r$ok, ans = r$ans, why = r$why)))   # ans and why are NULL for a wrong answer
     })
 
     # ---------- The list ----------
@@ -156,7 +157,7 @@ cases_server <- function(id, store, show_crumb, open_analysis, open_data) {
                             tags$button(class = "btn-k bs bsm", onclick = sprintf("Shiny.setInputValue('%s', {c: '%s', f: '%s', t: Math.random()}, {priority: 'event'})", ns("to_studio"), cs$id, m$data), icon("database", 14), "Open in Data Studio")))),
                 lapply(m$keys, function(k) kcard(live_result(cs, k, j)))),
             div(class = "cl-qcol",
-                kcard(class = "cl-quiz", div(class = "hrow", ico_box("question", "ig", 18), div(h3(class = "ct", "Checkpoints"), span(class = "small", "Answer after you have run the analysis. First try = 10 XP.")),
+                kcard(class = "cl-quiz", div(class = "hrow", ico_box("question", "ig", 18), div(h3(class = "ct", "Checkpoints"), span(class = "small", "Run the analysis below first, then answer. First try = 10 XP, a later try = 4 XP.")),
                                               div(class = "ml cl-qprog", `data-qprog` = sprintf("%s|%d", cs$id, j))),
                       lapply(seq_along(m$qs), function(qi) { q <- m$qs[[qi]]
                         div(class = "cl-q", `data-q` = sprintf("%s|%d|%d", cs$id, j, qi),
@@ -181,11 +182,11 @@ cases_server <- function(id, store, show_crumb, open_analysis, open_data) {
                       div(class = "hrow", style = "margin-top:12px", tags$button(class = "btn-k bp", onclick = sprintf("Shiny.setInputValue('%s', Math.random(), {priority: 'event'})", ns("back")), "Pick the next case", icon("arrowr", 15)))))))
     })
     observeEvent(input$open_an, {
-      o <- input$open_an; cs <- C[[o$c]]; req(cs); x <- cs$analyses[[o$k]]; req(x)
+      o <- input$open_an; req(is.character(o$c), length(o$c) == 1L, is.character(o$k), length(o$k) == 1L); cs <- C[[o$c]]; req(cs); x <- cs$analyses[[o$k]]; req(x)
       open_analysis(x, cs, cs$missions[[mi()]])
     })
     observeEvent(input$to_studio, {
-      o <- input$to_studio; cs <- C[[o$c]]; req(cs, o$f %in% vapply(cs$missions, `[[`, "", "data"))
+      o <- input$to_studio; req(is.character(o$c), length(o$c) == 1L); cs <- C[[o$c]]; req(cs, is.character(o$f), length(o$f) == 1L, o$f %in% vapply(cs$missions, `[[`, "", "data"))
       df <- case_read_csv(file.path(CASES_DIR, cs$id, "data", o$f))
       if (is.null(df)) { showNotification("The file could not be read.", type = "error"); return() }
       open_data(sprintf("Case Lab · %s – %s", cs$title, sub("\\.csv$", "", o$f)), df)

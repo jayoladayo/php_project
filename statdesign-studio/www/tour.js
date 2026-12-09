@@ -374,7 +374,7 @@
     var n = document.createElement('div'); n.id = 'tour-nudge'; n.className = 'tour-nudge';
     n.innerHTML = '<b>New here?</b> Take a quick guided tour: boxes show you each part of the app, one step at a time.' +
       '<div><button class="btn-k bp bsm" data-a="go">Start the tour</button><button class="btn-k bs bsm" data-a="no">Not now</button></div>';
-    document.body.appendChild(n);
+    document.body.appendChild(n); setTimeout(T.nudgeOff, 12000);   // it must not stay over the page
     var r = b.getBoundingClientRect(); n.style.top = (r.bottom + 10) + 'px'; n.style.left = Math.max(10, Math.min(window.innerWidth - n.offsetWidth - 10, r.right - n.offsetWidth)) + 'px';
     n.addEventListener('click', function (e) { var a = e.target.closest('button[data-a]'); if (!a) return;
       if (a.getAttribute('data-a') === 'go') T.overview(); else { try { localStorage.setItem('sds_tour_seen', '1'); } catch (x) { /* ignore */ } T.nudgeOff(); } });

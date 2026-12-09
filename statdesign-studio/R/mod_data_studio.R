@@ -1,3 +1,10 @@
+# rhandsontable bundles numbro locale files written for CommonJS ("exports.bg = ..."), which throw
+# "exports is not defined" in the browser on every page. The grid does not use them, so the dependency is dropped.
+no_numbro_locales <- function(x) {
+  attr(x, "html_dependencies") <- Filter(function(d) !identical(d$name, "numbro.languages"), htmltools::htmlDependencies(x))
+  x
+}
+
 # Data Studio: upload files, pick sheets, type or paste data, check data health.
 
 data_studio_ui <- function(id) {
@@ -311,7 +318,7 @@ data_studio_server <- function(id, store, goto, open_project) {
                             downloadButton(ns("dl_xlsx"), label = tagList(icon("download", 14), "Excel"), icon = NULL, class = "btn-k bs bsm"),
                             downloadButton(ns("dl_csv"), label = tagList(icon("download", 14), "CSV"), icon = NULL, class = "btn-k bs bsm"),
                             btn(ns("del_ds"), "Remove", "x", "bdel", "bsm"))),
-                    div(class = "gridbox", rhandsontable::rHandsontableOutput(ns("grid"))),
+                    div(class = "gridbox", no_numbro_locales(rhandsontable::rHandsontableOutput(ns("grid")))),
                     p(class = "small", style = "margin:0", "Tip: copy a block of cells in Excel and press Ctrl V in the grid. Right-click the grid to insert or remove rows."))),
           div(class = "col", uiOutput(ns("health")), uiOutput(ns("types")), uiOutput(ns("notes"))))
     })

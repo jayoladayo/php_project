@@ -179,7 +179,7 @@ problems_ui <- function(id, mode = NULL) {
                       div(style = "flex:1;min-width:220px", selectInput(ns("c_ex"), NULL, setNames(names(CLASS_EXAMPLES), vapply(CLASS_EXAMPLES, `[[`, "", "title")), width = "100%")),
                       btn(ns("c_use_ex"), "Load", "check", "bs", "bsm"))),
                     uiOutput(ns("c_wide")),
-                    div(style = "margin-top:12px", class = "gridbox", rhandsontable::rHandsontableOutput(ns("c_grid"))),
+                    div(style = "margin-top:12px", class = "gridbox", no_numbro_locales(rhandsontable::rHandsontableOutput(ns("c_grid")))),
                     p(class = "small", style = "margin:8px 0 0", "Edit cells directly. Right-click the grid to add or remove rows.")),
               if (!is.null(md)) tags$details(class = "kcard setup-opt",
                     tags$summary(ico_box("edit", "ip", 18), div(h2(class = "ct", "Your question (optional)"), span(class = "small", "A title and the wording of the problem. Writing α = 0.01, μ0 = … or σ = … fills those settings in.")), icon("chev", 16)),
@@ -1310,7 +1310,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
       m <- cur$meta; req(m); show_ed_msg(NULL)
       showModal(modalDialog(title = sprintf("Edit the data of Problem %s", m$id), size = "l", easyClose = FALSE,
         p(class = "small", "Change a value, add a row (right-click) or delete one. Keep the columns as they are. Press Apply to run the steps on your data."),
-        div(class = "gridbox", rhandsontable::rHandsontableOutput(ns("ed_grid"))), uiOutput(ns("ed_msg")),
+        div(class = "gridbox", no_numbro_locales(rhandsontable::rHandsontableOutput(ns("ed_grid")))), uiOutput(ns("ed_msg")),
         footer = tagList(modalButton("Cancel"), if (isTRUE(m$edited)) actionButton(ns("ed_reset"), "Reset to the printed data", class = "btn-k bs"),
                          actionButton(ns("ed_apply"), "Apply", class = "btn-k bp"))))
     })
