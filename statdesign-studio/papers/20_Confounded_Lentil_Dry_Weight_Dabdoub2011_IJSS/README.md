@@ -2,7 +2,7 @@
 
 **Paper.** Dabdoub, M. A. (2011). Iraqi Journal of Statistical Sciences, 11(2), 163–183. https://doi.org/10.33899/iqjoss.2011.027612
 
-**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
+**Licence.** Not recorded (see the journal page). The PDF is the copy the journal serves openly and is kept unmodified in `paper/`.
 
 **Design.** 2^3 factorial (A, B, C: planting, herbicide and moisture treatments) in 7 replicates of two blocks of four plots (14 blocks, 56 observations); response = dry weight of lentil (mg per 10 plants). Two layouts of the same observations: ABC confounded in every replicate (complete confounding, Appendix 4) and ABC confounded in replicates 1 to 4 and AC in replicates 5 to 7 (partial confounding, Appendix 6).
 
@@ -43,6 +43,7 @@ The checks against the paper are limited to what the practice catalog states: th
 - `scripts/Dabdoub2011_verify_confounding.R`
 - `source_supplement/16_lentil_complete_confounding.csv`
 - `source_supplement/16_lentil_partial_confounding.csv`
+- `paper/Dabdoub2011_IJSS_missing_units_factorial.pdf` (the paper)
 - `paper/PAPER_LINK.txt` (the link to the paper)
 
 `scripts/` recomputes the analysis independently in base R (no packages); run it from inside `scripts/` with `Rscript`. Its printed output is saved in `analysis/*_output.txt`; the app's own ANOVA and assumption-check text is in `analysis/StatDesign_app_output_*.txt`.
