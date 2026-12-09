@@ -287,3 +287,5 @@ Open `deploy.R` in RStudio, paste your account name, token and secret from shiny
 - `R/mod_data_studio.R`, `R/mod_doe.R`, `R/mod_home.R`: pages.
 - `R/examples.R`: class datasets from the course scripts.
 - `www/app.css`, `www/app.js`: styling and small browser helpers.
+
+- Third pass: Test Advisor (question subtitles, option descriptions, hints, tip), Paper Replications (step subtitles, group and design blurbs, tile subtext), Problem Sets (group blurbs) and Descriptive statistics empty states no longer carry helper text.

@@ -328,7 +328,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
         (!nzchar(q) || grepl(q, tolower(paste(ps[[i]]$id, ps[[i]]$title, paste(ps[[i]]$statement, collapse = " "), c$test, c$type, c$posthoc, c$rep)), fixed = TRUE)) &&
           (!nzchar(ft) || c$type == ft) && (!nzchar(ff) || c$family == ff) && (!nzchar(fp) || c$posthoc == fp) && (!nzchar(fr) || c$rep == fr)
       }, TRUE)
-      if (!any(hit)) return(kcard(div(class = "empty", ico_box("search", "io", 24), h2(class = "ct", "No problems match"), p(class = "sub", "Change a filter or the search, or choose All."))))
+      if (!any(hit)) return(kcard(div(class = "empty", ico_box("search", "io", 24), h2(class = "ct", "No problems match"), NULL)))
       grid_of <- function(idx) div(class = "grid g3", lapply(idx, function(i) card(ps[[i]], cls[[i]], cur_id)))
       done_n <- sum(vapply(ps[hit], function(p) identical(progress_of(p$id)$kind, "done"), TRUE))
       count_line <- div(class = "ps-count", span(tags$b(sum(hit)), sprintf(" of %d problems", length(ps))), if (done_n > 0) span(class = "ps-prog done", icon("check", 12, 3), sprintf("%d completed", done_n)))
@@ -341,7 +341,7 @@ problems_server <- function(id, store, show_crumb, open_design = NULL, mode = NU
         idx <- which(hit & key == g)
         group_box(switch(gb, posthoc = if (g == "None") "No post-hoc (H0 not rejected)" else if (g == "Not applicable") "No post-hoc (one or two samples)" else paste("Post-hoc:", g),
                             rep = if (g == "Not applicable") "Not a factorial design" else if (g == "No replicate") "No replicate (one observation per combination)" else g, g),
-                  length(idx), if (!is.na(PS_TYPE_DESC[g])) unname(PS_TYPE_DESC[g]), grid_of(idx))
+                  length(idx), NULL, grid_of(idx))
       }))
     })
     output$resume <- renderUI({

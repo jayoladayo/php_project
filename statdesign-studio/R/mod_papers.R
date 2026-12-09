@@ -29,7 +29,6 @@ papers_ui <- function(id) {
       kcard(class = "ps-toolbar pp-toolbar", div(class = "hrow", style = "align-items:center",
                 div(seg_input(ns("design"), dz, "all")),
                 div(class = "ml ps-search", textInput(ns("q"), NULL, placeholder = "Search by author, topic, journal or finding"))),
-            uiOutput(ns("design_blurb")),
             div(class = "ps-filters pp-filters",
                 div(class = "ps-filter", selectInput(ns("f_tally"), "Do the values tally?", c("All verdicts" = "", stats::setNames(names(PAPER_TALLY), PAPER_TALLY)), width = "100%")),
                 div(class = "ps-filter", selectInput(ns("f_field"), "Field", c("All fields" = "", stats::setNames(PAPER_FIELDS, PAPER_FIELDS)), width = "100%")),
@@ -81,16 +80,10 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
       ty <- vapply(P, `[[`, "", "tally")
       tile <- function(v, l, s = NULL) div(class = "pp-stat", div(class = "pp-sv", v), div(class = "pp-sl", l), if (!is.null(s)) div(class = "pp-ss", s))
       div(class = "pp-stats",
-          tile(length(P), "papers", sprintf("published %d to %d", min(vapply(P, `[[`, 0, "year")), max(vapply(P, `[[`, 0, "year")))),
-          tile(n_an, "saved analyses", "each re-run on this version"),
-          tile(length(unique(vapply(P, `[[`, "", "design"))), "designs", "one sample, CRD, RCBD, Latin, Graeco-Latin, factorial, 2^k, confounded, fractional, split-plot"),
+          tile(length(P), "papers"),
+          tile(n_an, "saved analyses"),
+          tile(length(unique(vapply(P, `[[`, "", "design"))), "designs"),
           tile(sum(ty == "yes"), "reproduce exactly", sprintf("%d partly · %d with discrepancies", sum(ty == "partly"), sum(ty == "no"))))
-    })
-    output$design_blurb <- renderUI({
-      d <- input$design %||% "all"
-      txt <- if (d == "all") "Every paper was analysed with one of the app's design pages and the analysis saved with Share analysis. Filter by verdict or field, group the papers, and click a paper to go through it step by step."
-             else sprintf("%s %s", PAPER_DESIGNS[[d]]$desc, sprintf("These papers were analysed on the %s page.", PAPER_DESIGNS[[d]]$label))
-      p(class = "small", style = "margin:12px 0 0", txt)
     })
     observeEvent(input$f_reset, {
       for (n in c("f_tally", "f_field")) updateSelectInput(session, n, selected = "")
@@ -123,7 +116,7 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
           (!nzchar(q) || grepl(q, tolower(paste(p$num, p$title, p$who, p$year, p$journal, p$finding, p$field, PAPER_DESIGNS[[p$design]]$label,
                                                 p$readme$cite, p$readme$did, paste(p$readme$insights, collapse = " "))), fixed = TRUE))
       }, TRUE)
-      if (!any(hit)) return(kcard(div(class = "empty", ico_box("search", "io", 24), h2(class = "ct", "No papers match"), p(class = "sub", "Change a filter or the search, or choose All designs."))))
+      if (!any(hit)) return(kcard(div(class = "empty", ico_box("search", "io", 24), h2(class = "ct", "No papers match"), NULL)))
       grid_of <- function(x) div(class = "grid g3", lapply(x, card))
       count_line <- div(class = "ps-count", span(tags$b(sum(hit)), sprintf(" of %d papers", length(P))))
       if (gb == "none") return(div(class = "col ps-groups", count_line, grid_of(ps[hit])))
@@ -133,7 +126,7 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
       div(class = "col ps-groups", count_line, lapply(groups, function(g) {
         x <- ps[hit & key == g]
         title <- switch(gb, design = PAPER_DESIGNS[[g]]$label, tally = PAPER_TALLY[[g]], field = g)
-        desc <- switch(gb, design = PAPER_DESIGNS[[g]]$desc, tally = PAPER_TALLY_DESC[[g]], field = NULL)
+        desc <- NULL
         tags$details(class = "ps-group kcard", open = NA,
                      tags$summary(span(class = "ps-chev", icon("chev", 14)), span(class = "ps-gt", title), span(class = "pill neu", plural(length(x), "paper")),
                                   if (!is.null(desc)) span(class = "small ps-gd", desc)),
@@ -185,7 +178,7 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
     step_card <- function(n, ...) {
       last <- n == length(PP_STEPS); k <- names(P); i <- match(sel(), k)
       kcard(class = "ps-step",
-            div(class = "ps-step-head", div(class = "ps-stepn", n), div(h2(class = "ct", PP_STEPS[n]), p(class = "sub", PP_STEP_SUB[n]))),
+            div(class = "ps-step-head", div(class = "ps-stepn", n), h2(class = "ct", PP_STEPS[n])),
             div(class = "ps-step-body", ...),
             div(class = "ps-nav",
                 if (n > 1) nav_btn(n - 1, sprintf("Back: %s", PP_STEPS[n - 1]), back = TRUE), div(class = "ml"),

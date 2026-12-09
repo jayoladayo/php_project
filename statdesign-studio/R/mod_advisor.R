@@ -174,21 +174,18 @@ advisor_server <- function(id, goto, set_method) {
           kcard(div(class = "col", style = "gap:18px",
                     div(class = "hrow", span(style = "color:var(--green);font-weight:600;font-size:13px", sprintf("Question %d of %d", i, total)),
                         div(class = "adv-prog", lapply(seq_len(total), function(j) span(class = if (j <= i) "on")))),
-                    div(h2(class = "ct", style = "font-size:22px", q$title), p(class = "sub", style = "margin-top:6px", q$sub)),
+                    h2(class = "ct", style = "font-size:22px", q$title),
                     div(class = paste("adv-opts", if (length(q$opts) == 4) "four"),
                         lapply(q$opts, function(o) {
                           on <- identical(a()[[k]], o$v)
-                          tags$button(class = paste("adv-opt", if (on) "on"),
+                          tags$button(class = paste("adv-opt", if (on) "on"), style = "min-height:0",
                                       onclick = sprintf("Shiny.setInputValue('%s', {v: '%s', t: Date.now()}, {priority: 'event'})", ns("pick"), o$v),
                                       div(class = "hrow", style = "flex-wrap:nowrap;align-items:flex-start", span(class = "adv-radio"), span(class = "adv-t", o$t)),
                                       if (!is.null(o$vis)) o$vis else if (!is.null(o$ic)) div(class = "ico ig", style = "margin:4px 0", icon(o$ic, 18)),
-                                      div(class = "small", o$d))
+                                      NULL)
                         })),
-                    div(class = "hrow", style = "border-top:1px solid var(--line);padding-top:16px",
-                        if (i > 1) btn(ns("back"), "Back", "arrowl"),
-                        span(class = "small ml", "Click an answer to continue. You can change any answer later.")))),
+                    if (i > 1) div(class = "hrow", style = "border-top:1px solid var(--line);padding-top:16px", btn(ns("back"), "Back", "arrowl")))),
           div(class = "col",
-              div(class = "note i", icon("info", 16), div(tags$b("Why we ask"), br(), q$why)),
               answers_card()))
     })
 
@@ -201,7 +198,7 @@ advisor_server <- function(id, goto, set_method) {
                         div(class = "hrow", style = "flex-wrap:nowrap;align-items:flex-start;padding-bottom:18px",
                             div(class = "ico ig", style = "width:56px;height:56px;border-radius:14px", icon(r$icon, 26)),
                             div(style = "flex:1;min-width:0", pill("Recommended", "gold", "spark"),
-                                h2(class = "ct", style = "font-size:24px;margin-top:8px", r$name), p(class = "sub", style = "margin:4px 0 14px", r$sub),
+                                h2(class = "ct", style = "font-size:24px;margin:8px 0 14px", r$name),
                                 btn(ns("open"), sprintf("Open %s", sub(" \\(.*\\)$", "", r$name)), "arrowr", "bp"))),
                         div(class = "grid g2", style = "border-top:1px solid var(--line);padding-top:18px;align-items:start",
                             div(h3(class = "ct", style = "font-size:14px", "Why this fits"),
@@ -215,9 +212,8 @@ advisor_server <- function(id, goto, set_method) {
                                         div(class = "grid g2", style = "margin-top:10px",
                                             lapply(seq_along(r$also), function(j) { o <- r$also[[j]]
                                               tags$button(class = "adv-alt", onclick = sprintf("Shiny.setInputValue('%s', %d, {priority: 'event'})", ns("alt"), j),
-                                                          tags$b(o$name), div(class = "small", o$desc)) })))),
-          div(class = "col", answers_card("Your answers"),
-              note(kind = "g", ic = "book", tags$b("Tip"), br(), "Bring your data into Data Studio first; the analysis page will ask you to choose the dataset.")))
+                                                          tags$b(o$name)) })))),
+          div(class = "col", answers_card("Your answers")))
     }
     open_page <- function(o) {
       goto(list(page = o$page, paired = o$paired, t = Sys.time()))

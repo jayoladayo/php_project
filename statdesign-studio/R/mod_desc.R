@@ -80,7 +80,7 @@ desc_server <- function(id, store) {
       updateSelectizeInput(session, "grp", choices = c("None" = "", setNames(gc, gc)), selected = g)
     })
     output$subtitle <- renderUI({
-      d <- ds(); if (is.null(d)) return(span("Add a dataset in Data Studio, or open a class example."))
+      d <- ds(); if (is.null(d)) return(NULL)
       span(sprintf("Dataset: %s · %d rows", d$name, nrow(dat())))
     })
     num <- function(col) suppressWarnings(as.numeric(dat()[[col]]))
@@ -93,7 +93,6 @@ desc_server <- function(id, store) {
 
     output$body <- renderUI({
       if (is.null(ds())) return(kcard(div(class = "empty", icon("bar", 28), h3(class = "ct", "No data yet"),
-                                          p(class = "small", "Upload a file or open a class example, then come back."),
                                           tags$button(class = "btn-k bp", onclick = nav_js("data"), icon("database", 15), "Open Data Studio"))))
       v <- vars()
       if (!length(v)) return(note(kind = "w", ic = "alert", "Choose at least one numeric variable. If a column is missing, set its type to Number in Data Studio."))
