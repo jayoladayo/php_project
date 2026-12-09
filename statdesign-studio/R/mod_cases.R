@@ -114,7 +114,7 @@ cases_server <- function(id, store, show_crumb, open_analysis, open_data) {
           div(class = "col cl-an-cols", style = "gap:8px",
               h3(class = "ct", "What each column is"), tbl(paper_roles(x)),
               div(class = "kv-row", span("Significance level"), span(format(x$state$s$alpha %||% 0.05)))),
-          div(class = "hrow", tags$button(class = "btn-k bp", onclick = sprintf("Shiny.setInputValue('%s', {c: '%s', k: '%s', t: Math.random()}, {priority: 'event'})", ns("open_an"), cs$id, key),
+          div(class = "hrow", tags$button(class = "btn-k bp", onclick = sprintf("CL.unlock('%s',%d); Shiny.setInputValue('%s', {c: '%s', k: '%s', t: Math.random()}, {priority: 'event'})", cs$id, j, ns("open_an"), cs$id, key),
                                           icon("play", 15), "Solve it in the 5 steps"),
               span(class = "small", sprintf("Opens the %s page with the data, columns and settings of this case.", m_page))))
     }
@@ -157,16 +157,18 @@ cases_server <- function(id, store, show_crumb, open_analysis, open_data) {
                             tags$button(class = "btn-k bs bsm", onclick = sprintf("Shiny.setInputValue('%s', {c: '%s', f: '%s', t: Math.random()}, {priority: 'event'})", ns("to_studio"), cs$id, m$data), icon("database", 14), "Open in Data Studio")))),
                 lapply(m$keys, function(k) kcard(live_result(cs, k, j)))),
             div(class = "cl-qcol",
-                kcard(class = "cl-quiz", div(class = "hrow", ico_box("question", "ig", 18), div(h3(class = "ct", "Checkpoints"), span(class = "small", "Run the analysis below first, then answer. First try = 10 XP, a later try = 4 XP.")),
+                kcard(class = "cl-quiz", `data-gate` = sprintf("%s|%d", cs$id, j), div(class = "hrow", ico_box("question", "ig", 18), div(h3(class = "ct", "Checkpoints"), span(class = "small", "Run the analysis below first, then answer. First try = 10 XP, a later try = 4 XP.")),
                                               div(class = "ml cl-qprog", `data-qprog` = sprintf("%s|%d", cs$id, j))),
-                      lapply(seq_along(m$qs), function(qi) { q <- m$qs[[qi]]
+                      div(class = "cl-gate", icon("lock", 16), span("The checkpoints open once you have run the analysis."),
+                          tags$button(class = "btn-k bs bsm", onclick = sprintf("CL.unlock('%s',%d)", cs$id, j), "I have run it: unlock")),
+                      div(class = "cl-qbody", lapply(seq_along(m$qs), function(qi) { q <- m$qs[[qi]]
                         div(class = "cl-q", `data-q` = sprintf("%s|%d|%d", cs$id, j, qi),
                             div(class = "cl-qt", span(class = "cl-qn", qi), q$q),
                             div(class = "cl-opts", lapply(seq_along(q$opts), function(oi) tags$button(class = "cl-opt", `data-o` = oi, onclick = sprintf("CL.answer('%s',%d,%d,%d)", cs$id, j, qi, oi), span(class = "cl-ol", LETTERS[oi]), span(q$opts[oi])))),
                             div(class = "cl-why", `aria-live` = "polite"))
                       }),
                       div(class = "cl-hintbox", tags$button(class = "btn-k bs bsm", `data-hint` = sprintf("%s|%d", cs$id, j), onclick = sprintf("CL.hint('%s',%d)", cs$id, j), icon("wand", 14), "Show a hint (−5 XP)"),
-                          div(class = "cl-hint", `data-hint-text` = sprintf("%s|%d", cs$id, j), hidden = NA, icon("info", 14), span(m$hint)))),
+                          div(class = "cl-hint", `data-hint-text` = sprintf("%s|%d", cs$id, j), hidden = NA, icon("info", 14), span(m$hint))))),
                 div(class = "cl-reading", `data-reading` = sprintf("%s|%d", cs$id, j),
                     kcard(class = "cl-locked-card", div(class = "cl-lock", icon("lock", 18), div(tags$b("Expert reading"), span(class = "small", " Unlocks when you have answered every checkpoint."))),
                           div(class = "cl-reading-body", h3(class = "ct", icon("spark", 15), " Expert reading"), lapply(m$reading, function(s) p(class = "pp-p", s)),

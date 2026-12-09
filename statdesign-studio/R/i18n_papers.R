@@ -2,6 +2,10 @@
 # (like the statements of the textbook problems); the frame of the page, the steps and the verdicts are translated.
 
 ar_part_papers <- function() {
+ranks_ar <- c(Analyst = "محلل", Designer = "مصمم", Principal = "رئيسي", Professor = "بروفيسور")
+for (r in names(ranks_ar)) ar_rx(sprintf("([0-9]+) XP to %s", r), paste0("$1 نقطة خبرة للوصول إلى ", ranks_ar[[r]]))
+ar_rx("([0-9]+) XP", "$1 نقطة خبرة"); ar_rx("([0-9]+) XP earned", "$1 نقطة خبرة مكتسبة")
+ar_rx("You earned ([0-9]+) XP on this case( without a single hint)?\\.", "حصلت على $1 نقطة خبرة في هذه الحالة.")
 ar_add(
   "Paper Replications" = "إعادة إنتاج الأبحاث",
   "Case Lab" = "مختبر الحالات", "Solve real cases. Earn your rank." = "حلّ حالات حقيقية واكسب رتبتك.",

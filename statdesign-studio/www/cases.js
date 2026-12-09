@@ -3,7 +3,7 @@
 window.CL = (function () {
   var KEY = 'sds_caselab_v1', S = { ans: {}, hints: {} };
   try { var raw = localStorage.getItem(KEY); if (raw) S = JSON.parse(raw) || S; } catch (e) {}
-  S.ans = S.ans || {}; S.hints = S.hints || {};
+  S.ans = S.ans || {}; S.hints = S.hints || {}; S.seen = S.seen || {};
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function meta() { return window.CL_META || { ranks: [], cases: [], designs: [] }; }
   function q(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -59,6 +59,7 @@ window.CL = (function () {
     document.body.appendChild(box); setTimeout(function () { box.remove(); }, 2600);
   }
 
+  function unlock(c, m) { S.seen[c + '|' + m] = 1; save(); paint(); }
   function paint() {
     var M = meta(), xp = totalXp(), r = rank(xp);
     var set = function (id, txt) { var e = document.getElementById(id); if (e) e.textContent = txt; };
@@ -87,6 +88,8 @@ window.CL = (function () {
         q('[data-st="' + id + '"]').forEach(function (e) { e.className = 'cl-step-st' + (done ? ' done' : ''); e.textContent = done ? '✓' : ''; });
         q('[data-reading="' + id + '"]').forEach(function (e) { e.classList.toggle('open', done); });
         q('[data-qprog="' + id + '"]').forEach(function (e) { var n = 0; for (var i = 1; i <= mm.nq; i++) if (qdone(cs.id, m, i)) n++; e.textContent = n + ' / ' + mm.nq; });
+        var gate = document.querySelector('[data-gate="' + id + '"]');
+        if (gate) { var any = false; for (var g = 1; g <= mm.nq; g++) if (S.ans[key(cs.id, m, g)]) any = true; gate.classList.toggle('gated', !(S.seen[id] || any)); }
         var hb = document.querySelector('[data-hint="' + id + '"]'), ht = document.querySelector('[data-hint-text="' + id + '"]');
         if (hb && ht) { var used = !!S.hints[id]; ht.hidden = !used; hb.disabled = used; hb.lastChild.textContent = used ? 'Hint shown' : 'Show a hint (−5 XP)'; }
         for (var i = 1; i <= mm.nq; i++) {
@@ -131,7 +134,7 @@ window.CL = (function () {
   }
   function resetAll() {
     if (!window.confirm('Reset your Case Lab progress (XP, rank, badges and the passport) on this browser?')) return;
-    S = { ans: {}, hints: {} }; save(); paint(); toast('Progress reset.', '');
+    S = { ans: {}, hints: {}, seen: {} }; save(); paint(); toast('Progress reset.', '');
   }
 
   function init() {
@@ -143,5 +146,5 @@ window.CL = (function () {
     paint();
   }
   if (window.jQuery) jQuery(document).on('shiny:connected', init); else document.addEventListener('DOMContentLoaded', init);
-  return { answer: answer, hint: hint, filter: filter, startNext: startNext, resetAll: resetAll, paint: paint };
+  return { unlock: unlock, answer: answer, hint: hint, filter: filter, startNext: startNext, resetAll: resetAll, paint: paint };
 })();

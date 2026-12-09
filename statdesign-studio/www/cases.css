@@ -141,3 +141,7 @@
 .cl-xp-note { font-size: 11.5px; margin-top: 6px; opacity: .8; }
 /* the data preview shows its eight rows in full; the complete table scrolls */
 .cl-mcol .kcard > .ps-data { max-height: none; }
+
+.cl-gate { display: none; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--surface2); border: 1px dashed var(--input); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--muted); margin-top: 10px; }
+.cl-quiz.gated .cl-gate { display: flex; }
+.cl-quiz.gated .cl-qbody { display: none; }
