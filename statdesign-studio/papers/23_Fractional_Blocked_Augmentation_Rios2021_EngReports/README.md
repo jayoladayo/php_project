@@ -2,7 +2,7 @@
 
 **Paper.** Ríos et al. (2021). Engineering Reports. https://doi.org/10.1002/eng2.12289
 
-**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
+**Licence.** CC BY (Creative Commons Attribution) (open-access article; its own licence statement is printed in the PDF). The PDF is kept unmodified in `paper/`; the data are the published tables or the authors' supplement as stated below.
 
 **Design.** A 16-run, six-factor (A to F) resolution IV quarter fraction 2^(6-2) in eight blocks of two runs, followed by 10 added runs (26 runs, Table 4); the response is a published simulation. The CSV also holds three interaction columns (AB, AC, AD) and three noise factors (Z1 to Z3); `Stage` marks the initial or the augmented experiment.
 
@@ -30,6 +30,7 @@ The checks against the paper are limited to what the practice catalog states: th
 - The augmentation has unequal block sizes (block 4 gets three added runs, block 3 none), so the augmented experiment is not a standard design; it needs a model-matrix analysis like the one in the script rather than a balanced ANOVA table.
 
 ## Files in this folder
+- `paper/Rios2021_EngReports_blocked_fraction.pdf` (the paper)
 - `analysis/Rios2021_initial_16_run_fraction.sdsa`
 - `analysis/Rios2021_verify_fraction_rank_output.txt`
 - `analysis/StatDesign_app_output_initial_fraction.txt`

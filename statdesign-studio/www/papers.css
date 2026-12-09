@@ -101,3 +101,53 @@ html[dir="rtl"] .pp-back-l { margin-left: 0; margin-right: 8px; }
 html[dir="rtl"] .pp-banner { border-left: 1px solid var(--line); border-right: 4px solid var(--gold); }
 html[dir="rtl"] .pp-tally .pill { text-align: right; }
 html[dir="rtl"] .pp-pre { direction: ltr; text-align: left; }
+
+/* ---------- In-app PDF reader (www/paper_reader.js) ---------- */
+.pr-lock { overflow: hidden; }
+.pr-overlay { position: fixed; inset: 0; z-index: 10020; background: rgba(12, 18, 16, .62); display: flex; align-items: center; justify-content: center; padding: 18px; backdrop-filter: blur(2px); }
+.pr-overlay[hidden] { display: none; }
+.pr-dialog { width: min(1180px, 100%); height: min(94vh, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 70px rgba(0, 0, 0, .35); display: flex; flex-direction: column; overflow: hidden; }
+.pr-bar { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line2); flex-wrap: nowrap; }
+.pr-num { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--gold, #B8893A); white-space: nowrap; }
+.pr-num:empty { display: none; }
+.pr-title { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-bar .btn-k { text-decoration: none; flex-shrink: 0; }
+.pr-tools { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 12px; border-bottom: 1px solid var(--line2); background: var(--surface2, var(--surface)); }
+.pr-tools .btn-k:disabled { opacity: .35; cursor: default; }
+.pr-sep { width: 1px; height: 18px; background: var(--line); margin: 0 8px; }
+.pr-pg { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pr-pgin { width: 44px; text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 4px 2px; font: inherit; color: var(--ink); background: var(--surface); }
+.pr-zv { min-width: 46px; text-align: center; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pr-stage { position: relative; flex: 1; min-height: 0; background: var(--bg); display: flex; flex-direction: column; }
+.pr-scroll { flex: 1; min-height: 0; overflow: auto; padding: 16px; outline: none; scroll-behavior: auto; }
+.pr-scroll[hidden] { display: none; }
+.pr-pages { display: flex; flex-direction: column; align-items: center; gap: 12px; width: max-content; min-width: 100%; }
+.pr-page { position: relative; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .18), 0 6px 18px rgba(0, 0, 0, .10); flex-shrink: 0; }
+.pr-page canvas { display: block; }
+.pr-text { position: absolute; inset: 0; overflow: hidden; line-height: 1; opacity: .25; }
+.pr-text span, .pr-text br { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0 0; }
+.pr-text ::selection { background: #1f6fe0; color: transparent; }
+.pr-obj { width: 100%; flex: 1; border: 0; display: block; }
+.pr-loading { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; pointer-events: none; z-index: 1; }
+.pr-stage.loading .pr-loading { display: flex; }
+.pr-fallback { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 24px; }
+.pr-fallback[hidden] { display: none; }
+.pr-fb-t { font-weight: 600; color: var(--ink); }
+.pr-fb-s { color: var(--muted); font-size: 13px; max-width: 360px; }
+.pp-pdfbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pp-pdfbar .pp-pdf-meta { flex: 1; min-width: 180px; }
+.pp-pdfbar .pp-pdf-t { font-weight: 600; color: var(--ink); font-size: 14px; }
+.chip.pdf { color: var(--green, #1F7A5C); border-color: currentColor; background: transparent; font-weight: 600; }
+@media (max-width: 760px) {
+  .pr-overlay { padding: 0; }
+  .pr-dialog { height: 100%; width: 100%; border-radius: 0; border: 0; }
+  .pr-bar { padding: 8px 8px 8px 12px; gap: 6px; }
+  .pr-bar .btn-k span { display: none; }                  /* icon-only buttons on a phone */
+  .pr-num { display: none; }
+  .pr-scroll { padding: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pr-overlay:not([hidden]) { animation: pr-in .16s ease-out; }
+  @keyframes pr-in { from { opacity: 0; } to { opacity: 1; } }
+}
+html[dir="rtl"] .pr-bar { padding: 10px 16px 10px 12px; }

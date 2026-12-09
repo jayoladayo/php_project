@@ -2,7 +2,7 @@
 
 **Paper.** Łaźniewska-Piekarczyk, B., Miera, P., & Moskal, M. (2026). Air-Void Stability in Self-Compacting Concrete: Linking Fresh-Air Retention with Hardened Pore Structure Through a Synthetic Dispersion Approach. Materials, 19(13), 2730. https://doi.org/10.3390/ma19132730
 
-**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
+**Licence.** CC BY 4.0 (open-access article; its own licence statement is printed in the PDF). The PDF is kept unmodified in `paper/`; the data are the published tables or the authors' supplement as stated below.
 
 **Design.** 5x5 Graeco-Latin square: rows AEA dosage (0-0.20 %), columns binder type (5 cements), Latin letters w/b ratio (0.29-0.41), Greek letters paste ratio phi (1.1-1.5); 25 mixes, residual 8 df.
 
@@ -29,6 +29,7 @@ Each analysis was saved with *Share analysis* (`analysis/*.sdsa`) and pinned to 
 - A Graeco-Latin square assumes no interactions among the four factors; binder x AEA interaction is chemically plausible and cannot be tested here - worth stating as a limitation.
 
 ## Files in this folder
+- `paper/Lazniewska2026_Materials_SCC_air_voids.pdf` (the paper)
 - `analysis/Lazniewska2026_SCC_air_loss_graeco_latin.sdsa`
 - `analysis/Lazniewska2026_SCC_micropores_graeco_latin.sdsa`
 - `analysis/Lazniewska2026_verify_graeco_latin_output.txt`

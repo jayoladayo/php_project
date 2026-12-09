@@ -111,7 +111,8 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
              div(class = "meta ps-chips",
                  span(class = "chip", icon(PAPER_DESIGNS[[p$design]]$icon, 12), PAPER_DESIGNS[[p$design]]$label),
                  span(class = "chip", icon("flask", 12), plural(length(p$analyses), "analysis", "analyses")),
-                 span(class = "chip", icon("tag", 12), p$field)))
+                 span(class = "chip", icon("tag", 12), p$field),
+                 if (!is.na(p$pdf %||% NA)) span(class = "chip pdf", `data-tip` = "The PDF is in the app", icon("file", 12), "PDF")))
     }
     output$cards <- renderUI({
       d <- input$design %||% "all"; q <- tolower(trimws(input$q %||% "")); ft <- input$f_tally %||% ""; ff <- input$f_field %||% ""
@@ -163,7 +164,9 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
               pill(p$field, "neu", "tag"),
               div(class = "ml hrow", style = "gap:8px",
                   if (length(p$readme$doi)) tags$a(class = "btn-k bgh bsm", href = p$readme$doi, target = "_blank", rel = "noopener", icon("link", 14), "DOI"),
-                  if (!is.na(p$pdf %||% NA)) tags$a(class = "btn-k bs bsm", href = p$pdf, target = "_blank", rel = "noopener", icon("file", 14), "Paper (PDF)")
+                  if (!is.na(p$pdf %||% NA)) tagList(
+                    tags$button(class = "btn-k bp bsm", `data-pdf-view` = p$pdf, `data-pdf-title` = p$title, `data-pdf-num` = p$num, `aria-haspopup` = "dialog", icon("book", 14), "Read the paper"),
+                    tags$a(class = "btn-k bs bsm", href = p$pdf, download = basename(p$pdf), `aria-label` = "Download the paper (PDF)", `data-tip` = "Download the PDF", icon("download", 14)))
                   else if (!is.null(p$link)) tags$a(class = "btn-k bs bsm", href = p$link, target = "_blank", rel = "noopener", icon("globe", 14), "Paper (open access)"))))
     })
     output$stepper <- renderUI({
@@ -203,7 +206,13 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
       p <- cur(); n <- step(); rd <- p$readme
       switch(n,
         # 1. The paper
-        step_card(1, div(class = "split pp-s1",
+        step_card(1, tagList(
+          if (!is.na(p$pdf %||% NA)) kcard(class = "soft pp-pdfbar", style = "margin-bottom:16px",
+            ico_box("book", "ig", 18),
+            div(class = "pp-pdf-meta", div(class = "pp-pdf-t", "Read the paper without leaving the app"),
+                span(class = "small", sprintf("PDF · %s · opens in a reader on this page", paper_size(p$files$size[match(p$pdf, p$files$url)])))),
+            tags$button(class = "btn-k bp bsm", `data-pdf-view` = p$pdf, `data-pdf-title` = p$title, `data-pdf-num` = p$num, `aria-haspopup` = "dialog", icon("book", 14), "Read the paper")),
+          div(class = "split pp-s1",
           div(class = "col", style = "gap:16px",
               div(class = "pp-cite", icon("book", 16), div(paper_md_inline(rd$cite))),
               div(h3(class = "ct", "What the paper did"), p(class = "pp-p", paper_md_inline(rd$did))),
@@ -220,7 +229,7 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
                         div(class = "kv-row", span("Do the values tally?"), span(p$tally_note)),
                         div(class = "kv-row", span("Licence"), span(rd$licence)))),
               kcard(class = "soft", div(class = "hrow", ico_box(PAPER_DESIGNS[[p$design]]$icon, "ig", 18), div(h3(class = "ct", sprintf("Analysed on the %s page", PAPER_DESIGNS[[p$design]]$label)),
-                    span(class = "small", "Step 3 opens each saved analysis there, at the five steps.")))))) ),
+                    span(class = "small", "Step 3 opens each saved analysis there, at the five steps.")))))) )),
         # 2. Data
         step_card(2, {
           f <- p$files[p$files$dir == "data" & grepl("\\.csv$", p$files$name), ]
@@ -276,6 +285,7 @@ papers_server <- function(id, store, show_crumb, open_analysis, open_project, op
                     div(style = "margin-top:6px", lapply(seq_len(nrow(ff)), function(j) div(class = "list-row",
                       icon(switch(tolower(tools::file_ext(ff$name[j])), pdf = "file", csv = "table", xlsx = "sheet", sdsa = "link", py = "code", r = "code", txt = "file", md = "book", url = "globe", "file"), 15),
                       div(style = "flex:1;min-width:0;overflow-wrap:anywhere", ff$name[j]), span(class = "small", paper_size(ff$size[j])),
+                      if (grepl("\\.pdf$", ff$name[j], ignore.case = TRUE)) tags$button(class = "btn-k bgh bsm", `data-pdf-view` = ff$url[j], `data-pdf-title` = p$title, `data-pdf-num` = p$num, `aria-label` = paste("Read", ff$name[j]), `data-tip` = "Read in the app", icon("book", 14)),
                       tags$a(class = "btn-k bgh bsm", href = ff$url[j], download = ff$name[j], `aria-label` = paste("Download", ff$name[j]), icon("download", 14))))))
             })),
             note(kind = "i", ic = "info", "A saved analysis (.sdsa) also opens with Open shared analysis in the top bar. The Python checks need numpy, pandas and scipy and the R checks only base R: run the script from inside the scripts folder."))

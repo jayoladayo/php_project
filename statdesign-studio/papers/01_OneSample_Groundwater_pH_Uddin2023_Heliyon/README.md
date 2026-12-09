@@ -2,7 +2,7 @@
 
 **Paper.** Uddin, et al. (2023). Assessment of hydrogeochemistry in groundwater using water quality index model and indices approaches. Heliyon, 9(9), e19668. https://doi.org/10.1016/j.heliyon.2023.e19668
 
-**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
+**Licence.** CC BY 4.0 (open-access article; its own licence statement is printed in the PDF). The PDF is kept unmodified in `paper/`; the data are the published tables or the authors' supplement as stated below.
 
 **Design.** One sample: 18 groundwater pH values (9 sites, GW1 to GW9, each in the dry and the wet season) compared with the 8.5 upper guideline limit for pH (WHO and Bangladesh standards).
 
@@ -28,6 +28,7 @@ Each analysis was saved with *Share analysis* (`analysis/*.sdsa`). To reopen one
 - Wet-season pH is more uniform (7.66 to 7.98) than dry-season pH (6.90 to 8.27): a season effect is visible and could be tested with the Two samples page.
 
 ## Files in this folder
+- `paper/Uddin2023_Heliyon_groundwater_quality.pdf` (the paper)
 - `analysis/StatDesign_app_output_groundwater_pH.txt`
 - `analysis/Uddin2023_groundwater_pH_one_sample_t.sdsa`
 - `analysis/Uddin2023_verify_one_sample_output.txt`

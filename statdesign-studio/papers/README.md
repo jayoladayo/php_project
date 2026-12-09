@@ -6,7 +6,7 @@ Each numbered folder holds one paper and has the same layout:
 
 | Sub-folder | Contents |
 |---|---|
-| `paper/` | The open-access PDF, or a link file for the two large PDFs (12, 17) |
+| `paper/` | The paper as a PDF (19 of the 26 papers; the app shows it in a reader), and a link file with the citation and the journal page |
 | `data/` | Labelled CSV(s) used in the app (full column names with units); `source_supplement/` keeps the authors' original file where there was one |
 | `analysis/` | StatDesign Studio saved analyses (`.sdsa`), the app's ANOVA + assumption-check text, and the Python verification output |
 | `scripts/` | Independent Python re-computation (`*_verify_*.py` + shared `doe_anova.py`) |
@@ -53,4 +53,5 @@ Each numbered folder holds one paper and has the same layout:
 - The practice-catalog papers (05, 08, 10, 14, 17, 20, 23, 24, 25) were checked against the numbers the catalog states, not the printed tables; where the catalog gives no number the table says *Not compared*. Their PDFs are not included (the DOI or paper link opens the paper). Papers 19, 20 and 22 keep the PDF the group supplied (licence not recorded) and were checked against their printed tables: 20 reproduces every number of its Table 3; 19 reproduces Tables 2 and 3 but the means plotted in its Figures 2 to 7 do not match its Table 1; 22 reproduces Tables 2 to 5 except three misprints, but not the partial-confounding Table 6.
 - All papers with a PDF in their folder are open access (CC BY 4.0), apart from the three supplied PDFs (18, 19, 21).
 - The RCBD analysis of paper 03 was run in a fresh app session because the RCBD dataset list did not refresh in the first session; its data are also in the `.sdproj`.
+- Papers with a PDF in `paper/`: 01, 03, 04, 06, 09, 10, 11, 12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26. In the app, **Read the paper** opens the PDF in a reader (page and zoom controls, selectable text, Download and Open in a new tab) so nobody has to follow the link. The PDFs of 02, 05, 07, 08, 13, 14 and 25 are not included (paywalled, or no source available); those papers keep their link.
 - Python checks need numpy, pandas and scipy only: `cd <folder>/scripts && python3 <script>.py`.

@@ -70,7 +70,8 @@ ui <- page(
     tags$script(src = "app.js"),
     tags$script(src = "i18n.js"),
     tags$script(src = "share.js"),
-    tags$script(src = "tour.js")
+    tags$script(src = "tour.js"),
+    tags$script(src = "paper_reader.js")
   ),
   tags$a(class = "skip-link", href = "#main-content", "Skip to the content"),
   div(class = "app",

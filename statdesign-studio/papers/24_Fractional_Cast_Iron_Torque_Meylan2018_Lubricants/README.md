@@ -2,7 +2,7 @@
 
 **Paper.** Meylan, Saeidi & Wasmer (2018). Lubricants. https://www.mdpi.com/2075-4442/6/1/2
 
-**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
+**Licence.** CC BY 4.0 (open-access article; its own licence statement is printed in the PDF). The PDF is kept unmodified in `paper/`; the data are the published tables or the authors' supplement as stated below.
 
 **Design.** 2^(4-1) half fraction, I = ABCD (resolution IV), 8 texture runs (Table 2): feature depth A (10, 50 µm), feature diameter B (100, 300 µm), area fraction C (5, 10 %), sliding direction D (15°, 90°); response = run-level average maximum torque (N·m). The seven untextured reference samples are outside the fraction.
 
@@ -30,6 +30,7 @@ The checks against the paper are limited to what the practice catalog states: th
 - The app's variance check flags non-constant variance for this model (Breusch-Pagan p = 0.019), which is unsurprising with 8 runs and a pooled error.
 
 ## Files in this folder
+- `paper/Meylan2018_Lubricants_textured_cast_iron.pdf` (the paper)
 - `analysis/Meylan2018_torque_fraction.sdsa`
 - `analysis/Meylan2018_verify_fraction_output.txt`
 - `analysis/StatDesign_app_output_torque.txt`

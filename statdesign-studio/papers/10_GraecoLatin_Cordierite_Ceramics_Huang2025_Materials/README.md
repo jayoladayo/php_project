@@ -2,7 +2,7 @@
 
 **Paper.** Huang, Wei, Wang & Zhang (2025). Materials, 18(24), 5550. https://www.mdpi.com/1996-1944/18/24/5550
 
-**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
+**Licence.** CC BY 4.0 (open-access article; its own licence statement is printed in the PDF). The PDF is kept unmodified in `paper/`; the data are the published tables or the authors' supplement as stated below.
 
 **Design.** L16 orthogonal array read as a 4 × 4 Graeco-Latin square: sintering temperature (rows, 800, 900, 1000, 1150 °C), holding time (columns, 1 to 4 h), pore former (Latin letters, 0, 5, 10, 15 %) and sintering aid (Greek letters, 6, 9, 12, 15 %); 16 runs (Table 2) with porosity (%), compressive strength (MPa) and thermal shock cycles.
 
@@ -30,6 +30,7 @@ The checks against the paper are limited to what the practice catalog states: th
 - The paper itself uses range analysis, which ranks the factors but gives no p-values: the ANOVA here is an additional reading of Table 2.
 
 ## Files in this folder
+- `paper/Huang2025_Materials_cordierite_ceramics.pdf` (the paper)
 - `analysis/Huang2025_porosity_graeco_latin.sdsa`
 - `analysis/Huang2025_strength_graeco_latin.sdsa`
 - `analysis/Huang2025_verify_graeco_latin_output.txt`

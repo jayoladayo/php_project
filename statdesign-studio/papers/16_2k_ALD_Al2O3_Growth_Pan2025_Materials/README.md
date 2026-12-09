@@ -2,7 +2,7 @@
 
 **Paper.** Pan, D., & Lei, Y. (2025). Investigation and Optimization of Process Parameters on Growth Rate in Al2O3 Atomic Layer Deposition (ALD) Using Statistical Approach. Materials, 18(9), 1918. https://doi.org/10.3390/ma18091918
 
-**Licence.** Not recorded (see the journal page). The PDF is the copy the publisher or the authors' sponsor serve openly and is kept unmodified in `paper/`; the data are the published tables, entered by hand.
+**Licence.** CC BY 4.0 (open-access article; its own licence statement is printed in the PDF). The PDF is kept unmodified in `paper/`; the data are the published tables or the authors' supplement as stated below.
 
 **Design.** 2^4 full factorial with 2 replicates (32 runs): deposition temperature, argon flow, precursor pulse time, purge time; response growth per cycle (GPC).
 
@@ -31,6 +31,7 @@ Each analysis was saved with *Share analysis* (`analysis/*.sdsa`) and pinned to 
 - Residuals are non-normal (Shapiro-Wilk p = 0.0002), driven by a few replicate pairs that disagree (e.g. run 'c': 1.08 vs 1.00); a check of those runs would be the first step before any optimisation.
 
 ## Files in this folder
+- `paper/Pan2025_Materials_Al2O3_ALD.pdf` (the paper)
 - `analysis/Pan2025_ALD_Al2O3_2to4_factorial.sdsa`
 - `analysis/Pan2025_verify_2k_output.txt`
 - `analysis/StatDesign_app_output_ALD_growth_per_cycle.txt`
