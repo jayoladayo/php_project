@@ -282,21 +282,6 @@ server <- function(input, output, session) {
   # Sidebar badge with the number of datasets.
   observe(session$sendCustomMessage("badge", list(id = "data-count", n = length(store$datasets))))
 
-  # Home
-  output$home_ds <- renderUI({
-    dss <- store$datasets
-    if (!length(dss)) return(p(class = "small", style = "margin:8px 0 0", "Nothing yet. Upload a file or open a class example to begin."))
-    tagList(lapply(rev(dss), function(d) div(class = "list-row", icon("table", 16),
-      div(style = "flex:1;min-width:0", div(style = "font-weight:600", d$name),
-          div(class = "small", sprintf("%d rows · %d columns · %s", nrow(drop_empty_rows(d$data)), ncol(d$data), d$source))))))
-  })
-  observeEvent(input$home_ex, {
-    k <- input$home_ex
-    ds <- example_dataset(k)
-    store$datasets[[ds$id]] <- ds; store$active <- ds$id; store$grid_rev <- store$grid_rev + 1
-    goto(list(page = DESIGNS[[CLASS_EXAMPLES[[k]]$design]]$page, dataset = ds$id, t = Sys.time()))
-  })
-
   # Help
   observeEvent(input$help, showModal(modalDialog(
     title = "About StatDesign Studio", easyClose = TRUE, footer = modalButton("Close"),

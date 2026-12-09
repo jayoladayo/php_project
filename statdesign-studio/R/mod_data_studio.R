@@ -10,7 +10,7 @@ no_numbro_locales <- function(x) {
 data_studio_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    page_head("Data Studio", "Bring your data in once and use it in any analysis.",
+    page_head("Data Studio",
               tags$button(class = "btn-k bs bsm", onclick = sprintf("Shiny.setInputValue('%s', 'examples', {priority: 'event'})", ns("tab")),
                           icon("flask", 15), "Load a class example")),
     uiOutput(ns("tabbar")),

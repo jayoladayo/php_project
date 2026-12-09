@@ -83,7 +83,7 @@ plan_power <- function(design, t, n_per, dfe, delta, sigma, alpha = 0.05) {
 planner_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    page_head("Design Planner", "Plan and randomise your experiment before you collect any data."),
+    page_head("Design Planner"),
     div(class = "split plan",
         div(class = "col",
             kcard(div(class = "col", style = "gap:14px",

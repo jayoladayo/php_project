@@ -32,18 +32,9 @@ aims_card <- function() kcard(class = "tm-aims",
   p(class = "tm-aim", APP_AIM),
   tags$ol(class = "tm-obj", lapply(APP_OBJECTIVES, tags$li)))
 
-team_home_card <- function() kcard(class = "tm-home",
-  div(class = "hrow", ico_box("users", "io"), div(h2(class = "ct", "Project team"), div(class = "small", "Group 4 · KFUPM Experimental Design")),
-      div(class = "ml", tags$a(href = "#", class = "small ps-link", onclick = team_js(), "About the team"))),
-  div(class = "tm-list", lapply(TEAM, function(m)
-    tags$a(class = "tm-row", href = "#", onclick = team_js(m$id), title = sprintf("About %s", m$name),
-           team_avatar(m, "tm-av sm"),
-           div(class = "tm-who", div(class = "tm-name", m$name, if (!is.null(m$role)) span(class = "pill gold", icon("star", 11, 2.4), m$role)), div(class = "small", m$dept), div(class = "small tm-sid", paste("ID:", m$sid))),
-           icon("chev", 14)))))
-
 team_ui <- function() {
   tagList(
-    page_head("About the team", "Group 4 · KFUPM Experimental Design course project",
+    page_head("About the team",
               tags$button(class = "btn-k bs bsm", onclick = nav_js("home"), icon("arrowl", 15), "Back to Home")),
     kcard(class = "tm-intro",
           div(class = "tm-intro-row",

@@ -135,7 +135,7 @@ adv_recommend <- function(a) {
 
 advisor_ui <- function(id) {
   ns <- NS(id)
-  tagList(page_head("Test Advisor", uiOutput(ns("subtitle"), inline = TRUE), uiOutput(ns("head_btn"), inline = TRUE)),
+  tagList(page_head("Test Advisor", NULL, uiOutput(ns("head_btn"), inline = TRUE)),
           uiOutput(ns("body"), class = "rcol"))
 }
 
@@ -145,7 +145,6 @@ advisor_server <- function(id, goto, set_method) {
     a <- reactiveVal(list()); show_rec <- reactiveVal(FALSE)
     path <- reactive(adv_path(a()))
     current <- reactive({ p <- path(); un <- p[!p %in% names(a())]; if (length(un)) un[1] else NULL })
-    output$subtitle <- renderUI(span(if (show_rec()) "Here is the analysis that fits your experiment." else "Answer a few questions and we will open the right analysis with sensible settings."))
     output$head_btn <- renderUI(if (show_rec()) btn(ns("change"), "Change answers", "arrowl", size = "bsm")
                                 else if (length(a())) btn(ns("restart"), "Start again", "x", size = "bsm"))
     observeEvent(input$restart, { a(list()); show_rec(FALSE) })

@@ -127,7 +127,7 @@ problems_ui <- function(id, mode = NULL) {
   tabsetPanel(id = ns("views"), type = "hidden", selected = if (is.null(md)) "list" else "edit",
     # ---------- Problem list ----------
     tabPanelBody("list", if (is.null(md)) tagList(
-      page_head("Problem Sets", "Exercises from the course problem sheets with their complete data, solved with the step-by-step hypothesis-testing process.",
+      page_head("Problem Sets",
                 btn(ns("new_custom"), "Create custom problem", "plus", "bp", "bsm")),
       uiOutput(ns("resume")),
       kcard(class = "ps-toolbar", div(class = "hrow", style = "align-items:center",
@@ -156,16 +156,16 @@ problems_ui <- function(id, mode = NULL) {
                   tabPanelBody("13", uiOutput(ns("s13"))), tabPanelBody("14", uiOutput(ns("s14"))))),
     # ---------- Custom problem editor ----------
     tabPanelBody("edit",
-      if (is.null(md)) page_head("Custom problem", "Write or paste a problem, bring in its data and say what each column is. The steps then work as for the course problems.",
+      if (is.null(md)) page_head("Custom problem",
                 btn(ns("edit_back"), "Back to problems", "arrowl", "bs", "bsm"))
-      else page_head(md$title, md$sub),
+      else page_head(md$title),
       div(class = "split wide",
           div(class = "col",
               if (is.null(md)) kcard(div(class = "hrow", ico_box("edit", "ig", 18), h2(class = "ct", "Problem statement")),
                     div(style = "margin-top:12px", textInput(ns("c_title"), "Title", placeholder = "For example: Tensile strength of four mixing techniques")),
                     div(style = "margin-top:12px", textAreaInput(ns("c_statement"), "Statement and questions", rows = 7, width = "100%",
                                                                  placeholder = "Paste the full problem. Writing α (for example α = 0.01), μ0 = … or σ = … lets the steps fill them in."))),
-              kcard(div(class = "hrow", ico_box("database", "ig", 18), div(h2(class = "ct", "Your data"), span(class = "small", "Choose where the data come from, then check the table."))),
+              kcard(div(class = "hrow", ico_box("database", "ig", 18), div(h2(class = "ct", "Your data"))),
                     div(style = "margin-top:12px", seg_input(ns("c_src"), c(if (!is.null(md)) c("Data Studio" = "ds"), "Paste" = "paste", "Upload a file" = "upload", "Class example" = "example"), if (is.null(md)) "paste" else "ds")),
                     conditionalPanel("input.c_src == 'ds'", ns = ns, div(class = "hrow", style = "margin-top:12px;align-items:flex-end",
                       div(style = "flex:1;min-width:220px", selectInput(ns("c_ds"), NULL, character(0), width = "100%")),
@@ -179,16 +179,14 @@ problems_ui <- function(id, mode = NULL) {
                       div(style = "flex:1;min-width:220px", selectInput(ns("c_ex"), NULL, setNames(names(CLASS_EXAMPLES), vapply(CLASS_EXAMPLES, `[[`, "", "title")), width = "100%")),
                       btn(ns("c_use_ex"), "Load", "check", "bs", "bsm"))),
                     uiOutput(ns("c_wide")),
-                    div(style = "margin-top:12px", class = "gridbox", no_numbro_locales(rhandsontable::rHandsontableOutput(ns("c_grid")))),
-                    p(class = "small", style = "margin:8px 0 0", "Edit cells directly. Right-click the grid to add or remove rows.")),
+                    div(style = "margin-top:12px", class = "gridbox", no_numbro_locales(rhandsontable::rHandsontableOutput(ns("c_grid"))))),
               if (!is.null(md)) tags$details(class = "kcard setup-opt",
-                    tags$summary(ico_box("edit", "ip", 18), div(h2(class = "ct", "Your question (optional)"), span(class = "small", "A title and the wording of the problem. Writing α = 0.01, μ0 = … or σ = … fills those settings in.")), icon("chev", 16)),
+                    tags$summary(ico_box("edit", "ip", 18), div(h2(class = "ct", "Your question (optional)")), icon("chev", 16)),
                     div(class = "setup-opt-body", div(style = "margin-top:12px", textInput(ns("c_title"), "Title", placeholder = "For example: Tensile strength of four mixing techniques")),
                     div(style = "margin-top:12px", textAreaInput(ns("c_statement"), "What you want to find out", rows = 4, width = "100%",
                                                                  placeholder = "Paste the full problem. Writing α (for example α = 0.01), μ0 = … or σ = … lets the steps fill them in."))))),
           div(class = "col setup-side",
               kcard(div(class = "hrow", ico_box("columns", "ig", 18), h2(class = "ct", "What each column is")),
-                    p(class = "small", style = "margin:6px 0 12px", if (is.null(md)) "One sample: a Response only. Two or more groups: a Response and a Group (treatment). Paired data or a randomized block design: also the Block or pair ID. A Latin square needs Row and Column (and a Greek letter for a Graeco-Latin square). A factorial design needs Factor A and Factor B (and Factor C). The response is always a number." else md$need),
                     div(class = "col", style = "gap:12px",
                         selectInput(ns("c_response"), "Response (numeric)", NULL),
                         if (show_role("treatment")) selectInput(ns("c_treatment"), rlab("treatment", "Group, treatment or Factor A column"), NULL),
@@ -207,8 +205,7 @@ problems_ui <- function(id, mode = NULL) {
                         if (is.null(md) || length(intersect(md$roles, "treatment"))) uiOutput(ns("c_control_ui")),
                         if (is.null(md) || identical(mode, "one")) checkboxInput(ns("c_variance"), "The question is about a variance, not a mean (one sample)", FALSE))),
               uiOutput(ns("c_check")),
-              btn(ns("c_go"), if (is.null(md)) "Continue to the steps" else "Start the 5 steps", "arrowr", "bp", "blg"),
-              div(class = "setup-next", span(class = "small", "You will be guided through:"), five_steps_strip()))))
+              btn(ns("c_go"), if (is.null(md)) "Continue to the steps" else "Start the 5 steps", "arrowr", "bp", "blg"))))
   )
 }
 

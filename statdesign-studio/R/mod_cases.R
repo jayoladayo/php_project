@@ -26,7 +26,6 @@ cases_ui <- function(id) {
             div(class = "cl-hero-main",
                 span(class = "tag cl-tag", icon("flag", 13), "Case Lab"),
                 h1("Solve real cases. Earn your rank."),
-                p("Five practical scenarios from Industrial & Systems Engineering and Statistics. Read the brief, run the right design in the app, answer the checkpoints and earn XP. Every case crosses several designs: CRD, RCBD, Latin squares, factorials, split-plots and more."),
                 div(class = "hrow cl-hero-act",
                     tags$button(class = "btn-k bgld", onclick = "CL.startNext()", icon("play", 15), span(id = "cl-cta", "Start your first case")),
                     tags$button(class = "btn-k bghero", onclick = "CL.resetAll()", icon("x", 14), "Reset progress"))),
@@ -34,20 +33,20 @@ cases_ui <- function(id) {
                 div(class = "cl-rank-top", div(class = "cl-medal", icon("star", 26, 2)), div(div(class = "cl-rank-l", "Your rank"), div(class = "cl-rank-n", id = "cl-rank-name", "Apprentice"))),
                 div(class = "cl-xpbar", div(id = "cl-xp-fill", class = "cl-xp-fill")),
                 div(class = "cl-xp-row", span(id = "cl-xp", "0 XP"), span(id = "cl-next", "200 XP to Analyst")),
-                div(class = "cl-xp-note", "Saved in this browser only: a different browser or device starts from zero."))),
+                div(class = "cl-xp-note", "Saved in this browser"))),
         div(class = "cl-stats",
             div(class = "cl-stat", div(class = "cl-sv", id = "cl-s-cases", "0"), div(class = "cl-sl", "cases solved")),
             div(class = "cl-stat", div(class = "cl-sv", id = "cl-s-missions", "0"), div(class = "cl-sl", "missions complete")),
             div(class = "cl-stat", div(class = "cl-sv", id = "cl-s-designs", "0"), div(class = "cl-sl", "designs in your passport")),
             div(class = "cl-stat", div(class = "cl-sv", id = "cl-s-badges", "0"), div(class = "cl-sl", "badges earned"))),
-        kcard(class = "cl-passport", div(class = "hrow", ico_box("map", "ig", 18), div(h3(class = "ct", "Design passport"), span(class = "small", "A design lights up when you complete a mission that uses it.")),
+        kcard(class = "cl-passport", div(class = "hrow", ico_box("map", "ig", 18), h3(class = "ct", "Design passport"),
                                          div(class = "ml cl-pp-count", id = "cl-pp-count")),
               div(class = "cl-stamps", id = "cl-stamps")),
-        div(class = "hrow cl-filterbar", span(class = "cl-fl", "Show"),
+        div(class = "hrow cl-filterbar", 
             lapply(list(c("all", "All cases"), c("ise", "Industrial & Systems Eng."), c("stat", "Statistics")), function(f)
               tags$button(class = paste("cl-chipbtn", if (f[1] == "all") "on"), `data-f` = f[1], onclick = sprintf("CL.filter('%s')", f[1]), f[2]))),
         uiOutput(ns("cards")),
-        kcard(class = "cl-badges-card", div(class = "hrow", ico_box("star", "ig", 18), div(h3(class = "ct", "Badges"), span(class = "small", "Earned by what you do, not by clicking: a perfect mission, a case solved without hints, designs covered."))),
+        kcard(class = "cl-badges-card", div(class = "hrow", ico_box("star", "ig", 18), h3(class = "ct", "Badges")),
               div(class = "cl-badges", id = "cl-badges"))),
       tabPanelBody("detail", uiOutput(ns("detail"))))
   )
@@ -80,8 +79,6 @@ cases_server <- function(id, store, show_crumb, open_analysis, open_data) {
                onclick = sprintf("Shiny.setInputValue('%s', '%s', {priority: 'event'}); return false;", ns("pick"), cs$id),
                div(class = "cl-card-top", div(class = "cl-ic", icon(cs$icon, 22, 2)), div(class = "cl-card-tags", span(class = "pill neu", d$short), cl_stars(cs$level))),
                div(class = "cl-ct", cs$title), div(class = "cl-cf", cs$field),
-               div(class = "cl-cd", cs$tagline),
-               div(class = "cl-route", lapply(seq_along(cs$missions), function(j) tagList(if (j > 1) icon("arrowr", 12), span(class = "chip", cs$missions[[j]]$design)))),
                div(class = "cl-meta", span(icon("flag", 13), sprintf("%d missions", length(cs$missions))), span(icon("clock", 13), sprintf("~%d min", cs$minutes)), span(icon("star", 13), sprintf("up to %d XP", cs$xp))),
                div(class = "cl-prog", div(class = "cl-prog-fill", `data-fill` = cs$id)),
                div(class = "cl-card-go", span(`data-go` = cs$id, "Start case"), icon("arrowr", 15)))
@@ -115,8 +112,7 @@ cases_server <- function(id, store, show_crumb, open_analysis, open_data) {
               h3(class = "ct", "What each column is"), tbl(paper_roles(x)),
               div(class = "kv-row", span("Significance level"), span(format(x$state$s$alpha %||% 0.05)))),
           div(class = "hrow", tags$button(class = "btn-k bp", onclick = sprintf("CL.unlock('%s',%d); Shiny.setInputValue('%s', {c: '%s', k: '%s', t: Math.random()}, {priority: 'event'})", cs$id, j, ns("open_an"), cs$id, key),
-                                          icon("play", 15), "Solve it in the 5 steps"),
-              span(class = "small", sprintf("Opens the %s page with the data, columns and settings of this case.", m_page))))
+                                          icon("play", 15), "Solve it in the 5 steps")))
     }
     output$detail <- renderUI({
       cs <- C[[sel() %||% ""]]; req(cs); j <- mi(); m <- cs$missions[[j]]; d <- CASE_DEPT[[cs$dept]]
@@ -148,7 +144,7 @@ cases_server <- function(id, store, show_crumb, open_analysis, open_data) {
             div(class = "cl-mcol",
                 kcard(div(class = "hrow", span(class = "pill pass", sprintf("Mission %d of %d", j, length(cs$missions))), span(class = "pill neu", m$design), span(class = "pill gold", icon("star", 12), sprintf("%d XP", m$xp))),
                       h2(class = "cl-mt", m$title), p(class = "pp-p", m$brief)),
-                kcard(h3(class = "ct", icon("table", 15), " The data"), p(class = "small", sprintf("%s · simulated for teaching from a documented model; the company and the people are fictional.", m$data)),
+                kcard(h3(class = "ct", icon("table", 15), " The data"), p(class = "small", "Simulated data; fictional company."),
                       if (!is.null(df)) tagList(
                         div(class = "tscroll pp-preview ps-data", html_table(utils::head(df, 8))),
                         if (nrow(df) > 8) tags$details(class = "pp-more", tags$summary(sprintf("Show all %d rows", nrow(df))), div(class = "tscroll pp-preview ps-data", html_table(df))),
@@ -157,9 +153,9 @@ cases_server <- function(id, store, show_crumb, open_analysis, open_data) {
                             tags$button(class = "btn-k bs bsm", onclick = sprintf("Shiny.setInputValue('%s', {c: '%s', f: '%s', t: Math.random()}, {priority: 'event'})", ns("to_studio"), cs$id, m$data), icon("database", 14), "Open in Data Studio")))),
                 lapply(m$keys, function(k) kcard(live_result(cs, k, j)))),
             div(class = "cl-qcol",
-                kcard(class = "cl-quiz", `data-gate` = sprintf("%s|%d", cs$id, j), div(class = "hrow", ico_box("question", "ig", 18), div(h3(class = "ct", "Checkpoints"), span(class = "small", "Run the analysis below first, then answer. First try = 10 XP, a later try = 4 XP.")),
+                kcard(class = "cl-quiz", `data-gate` = sprintf("%s|%d", cs$id, j), div(class = "hrow", ico_box("question", "ig", 18), div(h3(class = "ct", "Checkpoints")),
                                               div(class = "ml cl-qprog", `data-qprog` = sprintf("%s|%d", cs$id, j))),
-                      div(class = "cl-gate", icon("lock", 16), span("The checkpoints open once you have run the analysis."),
+                      div(class = "cl-gate", icon("lock", 16), span("Run the analysis to open the checkpoints."),
                           tags$button(class = "btn-k bs bsm", onclick = sprintf("CL.unlock('%s',%d)", cs$id, j), "I have run it: unlock")),
                       div(class = "cl-qbody", lapply(seq_along(m$qs), function(qi) { q <- m$qs[[qi]]
                         div(class = "cl-q", `data-q` = sprintf("%s|%d|%d", cs$id, j, qi),
@@ -170,14 +166,14 @@ cases_server <- function(id, store, show_crumb, open_analysis, open_data) {
                       div(class = "cl-hintbox", tags$button(class = "btn-k bs bsm", `data-hint` = sprintf("%s|%d", cs$id, j), onclick = sprintf("CL.hint('%s',%d)", cs$id, j), icon("wand", 14), "Show a hint (−5 XP)"),
                           div(class = "cl-hint", `data-hint-text` = sprintf("%s|%d", cs$id, j), hidden = NA, icon("info", 14), span(m$hint))))),
                 div(class = "cl-reading", `data-reading` = sprintf("%s|%d", cs$id, j),
-                    kcard(class = "cl-locked-card", div(class = "cl-lock", icon("lock", 18), div(tags$b("Expert reading"), span(class = "small", " Unlocks when you have answered every checkpoint."))),
+                    kcard(class = "cl-locked-card", div(class = "cl-lock", icon("lock", 18), div(tags$b("Expert reading"))),
                           div(class = "cl-reading-body", h3(class = "ct", icon("spark", 15), " Expert reading"), lapply(m$reading, function(s) p(class = "pp-p", s)),
                               div(class = "hrow", style = "margin-top:10px",
                                   if (j < length(cs$missions)) tags$button(class = "btn-k bp", onclick = sprintf("Shiny.setInputValue('%s', %d, {priority: 'event'})", ns("mission"), j + 1L), "Next mission", icon("arrowr", 15))
                                   else tags$button(class = "btn-k bp", onclick = sprintf("Shiny.setInputValue('%s', Math.random(), {priority: 'event'})", ns("back")), "Back to all cases", icon("arrowr", 15))))))))
         ,
         div(class = "cl-debrief", `data-debrief` = cs$id,
-            kcard(class = "cl-victory", div(class = "cl-lock", icon("lock", 18), div(tags$b("Case debrief"), span(class = "small", " Complete every mission to unlock the debrief and the PhD challenge."))),
+            kcard(class = "cl-victory", div(class = "cl-lock", icon("lock", 18), div(tags$b("Case debrief"))),
                   div(class = "cl-victory-body", div(class = "cl-medal big", icon("star", 30, 2)), h2(class = "cl-title", "Case solved"), p(class = "pp-p", id = "cl-vic-xp", ""),
                       h3(class = "ct", "What the case teaches"), lapply(cs$debrief, function(s) p(class = "pp-p", s)),
                       div(class = "note i", icon("flask", 16), div(tags$b("Challenge. "), cs$challenge)),
@@ -209,15 +205,4 @@ cases_server <- function(id, store, show_crumb, open_analysis, open_data) {
                                      " The student answers checkpoint questions in the page and earns XP: help them reason with the assumptions and the design, and do not reveal the answers directly."))
       })
   })
-}
-
-cases_banner <- function() {
-  C <- tryCatch(cases_all(), error = function(e) list())
-  if (!length(C)) return(NULL)
-  tags$a(class = "kcard pp-banner cl-banner", href = "#", onclick = nav_js("cases"),
-         ico_box("flag", "ig", 22),
-         div(class = "pp-banner-txt", div(class = "pc-t", "Case Lab"),
-             div(class = "pc-d", sprintf("%d practical cases from Industrial & Systems Engineering and Statistics, each solved across several designs, with checkpoints, XP and ranks.", length(C)))),
-         div(class = "pp-banner-chips", lapply(c("Fractional", "2^k", "RCBD", "Latin", "Split-plot", "CRD"), function(s) span(class = "chip", s))),
-         span(class = "pc-go", "Enter the Case Lab", icon("arrowr", 15)))
 }

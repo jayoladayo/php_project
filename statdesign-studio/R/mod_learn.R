@@ -148,7 +148,7 @@ learn_server <- function(id, open_example, show) {
     observe(session$sendCustomMessage("learn_on", list(id = ns(""), k = cur())))
     output$head <- renderUI({
       L <- LEARN[[cur()]]
-      page_head(sprintf("Learn: %s", L$title), "When to use it, the model, the assumptions and a worked example from class.",
+      page_head(L$title,
                 btn(ns("open"), "Open the class example", "play", "bp", "bsm"))
     })
     observeEvent(input$open, open_example(LEARN[[cur()]]$open))

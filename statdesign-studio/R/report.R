@@ -369,7 +369,7 @@ report_xlsx <- function(pins, file) {
 report_ui <- function(id) {
   ns <- NS(id)
   tagList(
-    page_head("Report", "Pinned results become a report you can export and submit.",
+    page_head("Report",
               div(class = "hrow", btn(ns("preview"), "Preview", "eye", size = "bsm"),
                   downloadButton(ns("dl_top"), label = tagList(icon("download", 14), "Export"), icon = NULL, class = "btn-k bp bsm"))),
     div(class = "split rep",

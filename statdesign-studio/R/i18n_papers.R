@@ -8,6 +8,9 @@ ar_rx("([0-9]+) XP", "$1 نقطة خبرة"); ar_rx("([0-9]+) XP earned", "$1 ن
 ar_rx("You earned ([0-9]+) XP on this case( without a single hint)?\\.", "حصلت على $1 نقطة خبرة في هذه الحالة.")
 ar_add(
   "Paper Replications" = "إعادة إنتاج الأبحاث",
+  "Start" = "ابدأ", "Designs" = "التصاميم", "Tests" = "الاختبارات", "5 steps" = "٥ خطوات", "Practise" = "تمرّن",
+  "Saved in this browser" = "محفوظ في هذا المتصفح", "Run the analysis to open the checkpoints." = "شغّل التحليل لتفتح نقاط التحقق.",
+  "I have run it: unlock" = "شغّلته: افتح", "Simulated data; fictional company." = "بيانات محاكاة؛ شركة خيالية.",
   "Case Lab" = "مختبر الحالات", "Solve real cases. Earn your rank." = "حلّ حالات حقيقية واكسب رتبتك.",
   "Start your first case" = "ابدأ حالتك الأولى", "Continue your campaign" = "تابع رحلتك", "Reset progress" = "إعادة ضبط التقدم",
   "Your rank" = "رتبتك", "Apprentice" = "متدرب", "Analyst" = "محلل", "Designer" = "مصمم", "Principal" = "رئيسي", "Professor" = "بروفيسور",

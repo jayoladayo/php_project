@@ -76,12 +76,8 @@
   // ---------- one page at a time ----------
   var PAGE_TOURS = {
     home: function () { return [
-      { t: '.hero', place: 'bottom', title: 'Home', text: 'Two buttons start the most common jobs: <b>Start with your data</b> opens Data Studio, and <b>Practise with course problems</b> opens the Problem Sets. The panel on the right lists the 5 steps that every analysis follows.' },
-      { t: '.tm-aims', place: 'right', title: 'Aim and objectives', text: 'What the app is for: planning, analysing and reporting designed experiments correctly, step by step, without writing code.' },
-      { t: '.tm-home', place: 'left', title: 'The project team', text: 'Click any name to open the <b>About the team</b> page with the photos and departments of Group 4.' },
-      { t: '.tab-pane.active a.acard', place: 'bottom', title: 'Analysis cards', text: 'Each card opens an analysis: the designs under <b>Design of experiments</b> (including Factorial), and descriptive statistics and the one, two and k sample tests under <b>Explore and compare</b>.' },
-      { t: '#home_ds', place: 'left', title: 'Your datasets', text: 'Datasets you upload or open appear here. They are kept for the session; use <b>Save project</b> to keep them.' },
-      { t: '.tab-pane.active .btn-k.bgh.bsm', place: 'left', title: 'Class examples', text: 'Datasets from the course R scripts. <b>Open</b> loads one and takes you to the matching analysis.' }
+      { t: '.hero', place: 'bottom', title: 'Home', text: '<b>Start with your data</b> opens Data Studio; <b>Practise</b> opens the Problem Sets. Every analysis follows the 5 steps on the right.' },
+      { t: '.tab-pane.active a.tile', place: 'bottom', title: 'Tiles', text: 'Each tile opens a page: tools under <b>Start</b>, design analyses under <b>Designs</b> and classic tests under <b>Tests</b>.' }
     ]; },
     advisor: function () { return [
       { t: '.page-head', place: 'bottom', title: 'Test Advisor', text: 'Not sure which analysis to use? Answer a few questions about your data and it recommends one.' },
