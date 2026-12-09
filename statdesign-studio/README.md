@@ -170,6 +170,9 @@ The problem sheets supplied are Montgomery Chapter 2 (Simple Comparative Experim
 - **Second pass:** the step descriptions under each of the 14 step titles, the chapter blurbs, the export helper lines, the Data Studio helper lines and its duplicate start card and header button, and the Planner and Report helper lines were removed. The statistical explanations inside the steps (what a test shows, how to read a plot) stay: they are the teaching content.
 - Dead code removed: the home dataset list and class-example handlers, the two home banners, the team home card and the step strip/list helpers. Arabic strings follow the new labels.
 
+- Third pass: Test Advisor (question subtitles, option descriptions, hints, tip), Paper Replications (step subtitles, group and design blurbs, tile subtext), Problem Sets (group blurbs) and Descriptive statistics empty states no longer carry helper text.
+- Fourth pass: analysis steps lose their how-to-read paragraphs (effect definitions, plot guides, share/edit instructions, factor-pick hints, calculation captions, empty-result prompts). Interpretations of results, warnings and decisions stay.
+
 ## What is new in stage 24: the Case Lab
 - **A new page, Case Lab** (sidebar, Practice, between Problem Sets and Paper Replications; also a banner on the home page). Five practical cases, three from Industrial & Systems Engineering (Zero-Defect Reflow, The Pick-Path Showdown, Cutting-Edge Tool Life) and two from Statistics (The Potency Detective, The Drought Trial). Each case has a situation, a stakeholder, an objective and three missions (15 missions, 16 saved analyses).
 - **Designs crossed:** fractional factorial 2^(5-1), replicated 2^3, RCBD (three times), Latin square, Graeco-Latin square, two samples (Mann-Whitney), split-plot, confounded 2^3, one-sample variance, one sample, k samples (Welch), factorial in blocks, k samples on raw and square-root counts, and paired samples. A "design passport" lights up the designs the student has used.
@@ -281,6 +284,7 @@ Open `deploy.R` in RStudio, paste your account name, token and secret from shiny
 
 - `R/analysis.R`: the statistics engine. `R/plots.R`: charts. `R/results.R`: result text and tables. `R/codegen.R`: the R script.
 
+- `R/cases.R`, `R/mod_cases.R`, `www/cases.js`, `www/cases.css`: the Case Lab (`cases/` holds each case's data and saved analyses; `tools/build_cases.R` rebuilds them).
 - `app.R`: layout, navigation, save and open project.
 - `R/data_utils.R`: reading files, type detection, data health.
 - `R/designs.R`: roles per design and the design checks.
@@ -288,5 +292,9 @@ Open `deploy.R` in RStudio, paste your account name, token and secret from shiny
 - `R/examples.R`: class datasets from the course scripts.
 - `www/app.css`, `www/app.js`: styling and small browser helpers.
 
-- Third pass: Test Advisor (question subtitles, option descriptions, hints, tip), Paper Replications (step subtitles, group and design blurbs, tile subtext), Problem Sets (group blurbs) and Descriptive statistics empty states no longer carry helper text.
-- Fourth pass: analysis steps lose their how-to-read paragraphs (effect definitions, plot guides, share/edit instructions, factor-pick hints, calculation captions, empty-result prompts). Interpretations of results, warnings and decisions stay.
+## Handover
+
+- Run: `shiny::runApp()` from this folder (R 4.x; packages as in `deploy.R`).
+- The built-in AI key goes in `ai_key.txt` (copy `ai_key.example.txt`). The file is not in git; keep it private.
+- Checks: `paper_check()` re-runs every saved paper and case analysis and compares it with the saved numbers.
+- Known limits: Case Lab XP lives in the browser (`localStorage`) and can be edited by the student; RCBD and k samples appear in more than one case.
