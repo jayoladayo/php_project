@@ -175,6 +175,8 @@ The problem sheets supplied are Montgomery Chapter 2 (Simple Comparative Experim
 
 - **Case Lab progress is signed:** answers and hints are held by the server and stored in the browser as a signed token; XP, rank and badges are derived from it, so editing the stored data no longer changes them.
 
+- **Home shows the team:** a Team strip under Tests (photo and name for each member, each opening About the team).
+
 ## What is new in stage 24: the Case Lab
 - **A new page, Case Lab** (sidebar, Practice, between Problem Sets and Paper Replications; also a banner on the home page). Five practical cases, three from Industrial & Systems Engineering (Zero-Defect Reflow, The Pick-Path Showdown, Cutting-Edge Tool Life) and two from Statistics (The Potency Detective, The Drought Trial). Each case has a situation, a stakeholder, an objective and three missions (15 missions, 15 saved analyses).
 - **Designs crossed:** fractional factorial 2^(5-1), replicated 2^3, RCBD, Latin square (twice, in a warehouse and in a field), Graeco-Latin square, two samples (Mann-Whitney), split-plot, confounded 2^3, one-sample variance, one sample, k samples (Welch), two-factor factorial (CRD), factorial in blocks, and paired samples. The Statistics cases do not repeat a design. A "design passport" lights up the designs the student has used.

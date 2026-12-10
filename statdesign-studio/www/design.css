@@ -335,3 +335,9 @@ html[dir="rtl"] .hero-process .hp-row { text-align: right; }
 .hero-main h1 { margin: 14px 0 20px; }
 .hp-n { font-size: 12px; font-weight: 700; }
 @media (max-width: 900px) { .g4.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Home: the team strip under Tests */
+.tm-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.tm-tile .tm-av { width: 44px; height: 44px; }
+.tm-tile .at { min-width: 0; }
+@media (max-width: 900px) { .tm-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

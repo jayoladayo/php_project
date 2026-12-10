@@ -35,5 +35,9 @@ home_ui <- function() {
             tile_link("split", "layers", "Split-Plot"))),
     div(class = "col", h2(class = "ct home-h", "Tests"),
         div(class = "grid g4 tiles",
-            tile_link("desc", "bar", "Descriptive statistics"), tile_link("one", "target", "One sample"), tile_link("two", "columns", "Two samples"), tile_link("k", "layers", "k samples"))))
+            tile_link("desc", "bar", "Descriptive statistics"), tile_link("one", "target", "One sample"), tile_link("two", "columns", "Two samples"), tile_link("k", "layers", "k samples"))),
+    div(class = "col", h2(class = "ct home-h", "Team"),
+        div(class = "tm-strip", lapply(TEAM, function(m)
+          tags$a(class = "kcard acard tile tm-tile", href = "#", onclick = team_js(m$id), team_avatar(m), div(class = "at", m$name)))))
+  )
 }
